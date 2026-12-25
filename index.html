@@ -1,51 +1,53 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Go Deep tools</title>
 <meta name="description" content="Unofficial fan tools for Yeeps Go Deep: items and recipes, research and braincells, places and ore, mob stats, drop odds and a dress-up page.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap">
 <style>
-:root{--bg:#0b1117;--panel:#121b24;--line:#26364a;--ink:#e7eff6;--mute:#8da1b4;--amber:#ffb02e;--disp:"Chakra Petch","Arial Narrow",Arial,sans-serif;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+@font-face{font-family:Quantico;src:url(assets/Quantico-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Jaro;src:url(assets/Jaro-Regular.ttf) format("truetype");font-display:swap}
+:root{--bg:#0b1117;--panel:#121b24;--slot:#18232e;--line:#26364a;--ink:#e7eff6;--mute:#8da1b4;--amber:#ffb02e;--disp:Jaro,"Arial Narrow",Arial,sans-serif;--body:Quantico,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--body);padding:28px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 var(--body);font-synthesis:none;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:1040px;margin:0 auto}
-h1{font:700 clamp(30px,6vw,48px)/1 var(--disp);margin:0 0 10px}
-.sub{color:var(--mute);max-width:58ch;margin:0 0 26px}
+.hero{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:26px;margin-bottom:26px;border-bottom:2px solid var(--line)}
+.hero img{width:132px;height:auto;display:block;flex:none}
+.hero h1{font:400 clamp(30px,6vw,46px)/1 var(--disp);margin:0 0 8px;letter-spacing:.01em}
+.hero h1 span{color:var(--amber)}
+.hero p{margin:0;color:var(--mute);max-width:46ch}
+.hero div{min-width:0;flex:1 1 260px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-a.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
-a.card:hover{border-color:var(--amber)}
-a.card:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-a.card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;background:#18232e;border-bottom:2px solid var(--line)}
-.t{padding:12px 14px 16px}
-h2{font:700 21px/1.15 var(--disp);margin:0 0 4px}
-.t p{margin:0;color:var(--mute);font-size:14.5px}
-div.card.sug{display:flex;flex-direction:column;background:var(--panel);border:2px dashed var(--line);border-radius:12px;overflow:hidden;justify-content:center}
-.how{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.how a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:8px;color:var(--ink);font-weight:700;text-decoration:none;background:#18232e}
+.card{position:relative;background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card:hover,.card:focus-within{border-color:var(--amber)}
+.slots{display:flex;gap:8px}
+.slot{width:72px;height:72px;display:grid;place-items:center;background:var(--slot);border:2px solid var(--line);border-radius:10px}
+.slot img{display:block;max-width:56px;max-height:56px;width:auto;height:auto}
+.card h2{font:400 25px/1.1 var(--disp);margin:6px 0 0}
+.card h2 a{color:var(--ink);text-decoration:none}
+.card h2 a::after{content:"";position:absolute;inset:0;border-radius:10px}
+.card h2 a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chip{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:36px;padding:2px 12px;border:2px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px}
+.chip:hover{border-color:var(--amber);color:var(--amber)}
+.chip:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.sug{border-style:dashed;justify-content:center}
+.sug .plus{font:400 56px/1 var(--disp);color:var(--amber)}
+.how{display:flex;flex-wrap:wrap;gap:8px}
+.how a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:2px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--slot)}
 .how a:hover{border-color:var(--amber)}
 .how a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
-.how small{color:var(--mute);font-weight:500;font-size:12px}
-[hidden]{display:none!important}
-.sug .plus{display:grid;place-items:center;width:100%;aspect-ratio:8/5;border-bottom:2px dashed var(--line);font:700 64px/1 var(--disp);color:var(--amber);background:#0f171f}
 footer{margin-top:34px;color:var(--mute);font-size:13px;max-width:70ch}
-</style>
-</head>
-<body>
-<main>
-<h1>Go Deep tools</h1>
-<p class="sub">Handy pages for Yeeps Go Deep, built from the game's own files. Pick one.</p>
+</style></head>
+<body><main>
+<header class="hero"><img src="assets/logo-tight.png" alt="Go Deep" width="132" height="85"><div><h1>Fan <span>tools</span></h1><p>Pages for Yeeps Go Deep, built from the game's own files. Pick one.</p></div></header>
 <div class="grid">
-<a class="card" href="items/"><img src="img/crafting-table.jpg" alt="" loading="lazy"><div class="t"><h2>Items</h2><p>Crafting table, how to get any item, and a materials calculator.</p></div></a>
-<a class="card" href="research/"><img src="img/unlock-trees.jpg" alt="" loading="lazy"><div class="t"><h2>Research</h2><p>Unlock trees by age and every way to earn braincells.</p></div></a>
-<a class="card" href="places/"><img src="img/locations.jpg" alt="" loading="lazy"><div class="t"><h2>Places</h2><p>Every named place, ore per map, and a daily visit checklist.</p></div></a>
-<a class="card" href="stats/"><img src="img/stats.jpg" alt="" loading="lazy"><div class="t"><h2>Mob and item stats</h2><p>Health, damage and durability. Search anything and see how many hits it takes.</p></div></a>
-<a class="card" href="drop-odds/"><img src="img/drop-odds.jpg" alt="" loading="lazy"><div class="t"><h2>Drop odds</h2><p>Open crates, pots, mobs and ore deposits CS:GO-style, with the exact chance of each drop.</p></div></a>
-<a class="card" href="dress-up/"><img src="img/dress-up.jpg" alt="" loading="lazy"><div class="t"><h2>Yeep dress-up</h2><p>A 3D avatar with every cosmetic, hair style and colour. Save looks and see the shop.</p></div></a>
-<div class="card sug"><div class="plus" aria-hidden="true">+</div><div class="t"><h2>Suggest a page</h2><p>Got an idea for another tool? Send it in.</p><div class="how"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform" target="_blank" rel="noopener">Send a suggestion</a></div></div></div>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/crafting.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/pickaxe.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/copper.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="items/">Items</a></h2><p>Crafting table, how to get any item, and a materials list for anything you want to build.</p><div class="chips"><a class="chip" href="items/#crafting-table">Crafting table</a><a class="chip" href="items/#how-to-get-it">How to get it</a><a class="chip" href="items/#calc">Calculator</a></div></article>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/merit1.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/merit4.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="research/">Research</a></h2><p>The research trees by age, and every way to earn braincells.</p><div class="chips"><a class="chip" href="research/#unlock-trees">Unlock trees</a><a class="chip" href="research/#braincells">Braincells</a></div></article>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/keycard.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/beartkey.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/torch.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="places/">Places</a></h2><p>Every named place and what is in it, ore per map, and a checklist for today.</p><div class="chips"><a class="chip" href="places/#locations">Locations</a><a class="chip" href="places/#daily">Daily checklist</a></div></article>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/sword.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/bow.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/armor.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="stats/">Mob and item stats</a></h2><p>Health, damage and durability. Search anything and see how many hits it takes.</p></article>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/crate.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/supply.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/grenade.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="drop-odds/">Drop odds</a></h2><p>Open crates, pots, mobs and ore deposits with the exact chance of each drop.</p></article>
+<article class="card"><div class="slots"><span class="slot"><img src="assets/icons/cosmeticItem_bodyColor.png" alt="" width="56" height="56"></span><span class="slot"><img src="assets/icons/cosmeticItem_eyeColor.png" alt="" width="56" height="56"></span></div><h2><a class="main" href="dress-up/">Yeep dress-up</a></h2><p>A 3D Yeep with every cosmetic, hair style and colour. Save looks and see the shop.</p></article>
+<article class="card sug"><div class="plus" aria-hidden="true">+</div><h2>Suggest a page</h2><p>Got an idea for another tool? Send it in.</p><div class="how"><a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform" target="_blank" rel="noopener">Send a suggestion</a></div></article>
 </div>
 <footer>Unofficial fan projects, not made by or affiliated with the game's developers. Game data was read from a game build and can change in later updates. FYI this is very vibecoded, i'm sorry if that offends you but I wanted people to have a way to look for things they cant usually figure out easily. This is also why i'm not avidly promoting this anywhere.</footer>
-</main>
-</body>
-</html>
+</main></body></html>
