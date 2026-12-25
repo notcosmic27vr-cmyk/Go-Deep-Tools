@@ -29,11 +29,17 @@ h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
 .sortw{display:flex;gap:8px;align-items:center}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .count{color:var(--mute);font-size:14px;margin:0 0 10px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding:0;margin:0;list-style:none;align-items:stretch}
-.card{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.card>details{margin-top:auto}
-.card>details~details{margin-top:0}
-.card>.stats{align-content:flex-start}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));padding:0;margin:0;list-style:none;align-items:start}
+.card{background:var(--panel);border:2px solid var(--line);border-radius:12px;min-width:0}
+.card>details.cd{border-top:0;padding-top:0}
+.cd>summary{padding:14px;gap:12px;list-style:none;min-height:76px;border-radius:10px}
+.cd>summary::-webkit-details-marker{display:none}
+.cd>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin-left:auto;margin-right:4px;flex:none;transition:transform .15s}
+.cd[open]>summary::after{transform:rotate(-135deg)}
+.cd>summary:hover{background:var(--panel2)}
+.cb{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}
+.cb>.stats{align-content:flex-start}
+@media (prefers-reduced-motion:reduce){.cd>summary::after{transition:none}}
 .head{display:flex;gap:12px;align-items:center;min-width:0}
 .pic{width:48px;height:48px;flex:none;border-radius:8px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;font:700 20px var(--disp);color:var(--mute)}
 .pic img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
@@ -151,6 +157,13 @@ function pic(it) {
   return p;
 }
 
+function fold(li, open) {
+  const kids = [...li.children]; const head = kids.shift();
+  const d = el('details', 'cd'); if (open) d.open = true;
+  head.className = 'head'; const s = el('summary'); s.className = 'head'; while (head.firstChild) s.append(head.firstChild);
+  const body = el('div', 'cb'); kids.forEach(k => body.append(k));
+  d.append(s, body); li.textContent = ''; li.append(d); return li;
+}
 /* ---------- mobs ---------- */
 function mobAttack(a) {
   const [l, k] = a;
@@ -162,7 +175,7 @@ function mobCard(m, open) {
   const li = el('li', 'card');
   const h = el('div', 'head'); const t = el('div');
   const nm = el('h2', 'name', m.n); if (m.boss) nm.append(el('span', 'badge', 'Boss'));
-  t.append(nm); const pc = el('div', 'pic', m.n[0]); h.append(pc, t); li.append(h);
+  t.append(nm, el('div', 'type', m.hp + ' health')); const pc = el('div', 'pic', m.n[0]); h.append(pc, t); li.append(h);
   const hp = el('div', 'hp'); const b = el('b', '', String(m.hp)); b.append(el('small', '', 'health'));
   const bar = el('div', 'bar'); const f = el('i'); f.style.width = Math.max(2, m.hp / MAXHP * 100) + '%'; bar.append(f); hp.append(b, bar); li.append(hp);
   const ln = el('p', 'line');
@@ -181,7 +194,7 @@ function mobCard(m, open) {
   });
   tb.append(bd); sc.append(tb); d.append(sc);
   d.append(el('p', 'note', 'Bomb arrows also explode, which is not counted. Explosives are on the Explosives tab.'));
-  li.append(d); return li;
+  li.append(d); return fold(li, open);
 }
 function renderMobs() {
   const q = $('qm').value.trim().toLowerCase(), s = $('sm').value;
@@ -228,7 +241,7 @@ function itemCard(it, open) {
     if (TH[it.k][3]) d.append(el('p', 'note', 'Axe bonus +' + TH[it.k][3] + ' on trees, logs, plants and mushrooms. How it lowers the hits is not in the files.'));
     li.append(d);
   }
-  return li;
+  return fold(li, open);
 }
 function renderItems() {
   const q = $('qi').value.trim().toLowerCase(), s = $('si').value;
