@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><style>.gd-back{margin-bottom:12px;display:flex;align-items:center;min-height:44px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#0b1117;border-bottom:2px solid #26364a;font:700 15px/1 "Chakra Petch","Arial Narrow",Arial,sans-serif}.gd-back a{color:#e7eff6;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px}.gd-back a:hover{color:#ffb02e}.gd-back a:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}</style><nav class="gd-back" aria-label="Site"><a href="../">&larr; All tools</a></nav>
+<title>Braincell guide</title>
+<meta name="claude:search" content="Guide to every way of earning braincells, the research currency, in the VR game Go Deep: random chances from breaking blocks, ores, pots and killing mobs, one-time achievement rewards with a checklist, and the daily reward. Also called research points or research currency.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+/* Layout: title, filter chips, then a stack of location cards. Each card lists what is there and opens crate loot tables. Dark like the other Go Deep tools. */
+:root{--bg:#0b1117;--panel:#121b24;--panel2:#18232e;--line:#26364a;--ink:#e7eff6;--mute:#93a6b8;--amber:#ffb02e;--amberink:#1a1205;--teal:#5fd0c0;--red:#ff8a7a;--disp:"Chakra Petch","Arial Narrow",Arial,sans-serif;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--body);padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
+.sub{color:var(--mute);margin:8px 0 18px;max-width:64ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.list{display:grid;gap:14px}
+.loc{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.loc h2{font:700 22px/1.1 var(--disp);margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.reg{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.one{color:var(--mute);margin:6px 0 10px}
+.facts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.facts li{display:flex;gap:8px;align-items:baseline}
+.facts li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.b{flex:none;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 6px;border:1.5px solid var(--line);color:var(--mute);min-width:5.4em;text-align:center}
+.b.p{border-color:var(--teal);color:var(--teal)}
+details{border-top:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 18px var(--disp);color:var(--amber);width:16px}
+details[open]>summary::before{content:"−"}
+summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
+.tbl{display:grid;gap:4px;margin:0 0 8px;padding:0;list-style:none}
+.tbl li{display:flex;gap:10px;align-items:center;min-height:40px;min-width:0}
+.pic{width:32px;height:32px;flex:none;border-radius:6px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;font:700 14px var(--disp);color:var(--mute)}
+.pic img{width:100%;height:100%;object-fit:contain}
+.tbl .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.tbl .am{color:var(--mute);font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.tbl .pc{font:700 15px var(--disp);color:var(--amber);width:4.2em;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.hn{color:var(--mute);font-size:13px;margin:0 0 6px}
+.foot{color:var(--mute);font-size:13px;max-width:70ch;margin-top:26px}
+.foot a{color:var(--amber)}
+[hidden]{display:none!important}
+.sec{margin:26px 0 8px;font:700 22px/1.1 var(--disp)}
+.tab{width:100%;border-collapse:collapse}
+.tabw{overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:12px}
+.tab th,.tab td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab th{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tab tr:last-child td{border-bottom:0}
+.tab td.n{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+.tab td.nm{white-space:normal;min-width:9em}
+.ach{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ach li{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 12px;min-height:48px}
+.ach label{display:flex;gap:10px;align-items:center;flex:1 1 0;min-width:0;cursor:pointer;min-height:44px}
+.ach input{width:20px;height:20px;accent-color:#ffb02e;flex:none}
+.ach .pts{font:700 16px var(--disp);color:var(--amber);flex:none;font-variant-numeric:tabular-nums}
+.ach li.done .t{color:var(--mute);text-decoration:line-through}
+.tot{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;color:var(--mute)}
+.tot b{color:var(--amber);font:700 20px var(--disp)}
+.note{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px}
+.note b{color:var(--teal)}
+</style>
+<main>
+<h1>Braincell guide</h1>
+<p class="sub">Braincells are the research currency used to unlock things. Here is every source I found in the game files, from build 0.1.7 (79).</p>
+<h2 class="sec">Random drops</h2>
+<p class="note"><b>Chance</b> is the base chance per action. The game also applies a cooldown and a time-based adjustment that I could not read, so real rates may be lower. <b>Average</b> is chance times the middle of the range.</p>
+<div class="tabw"><table class="tab" id="g"><thead><tr><th>Source</th><th>Chance</th><th>Braincells</th><th>Average</th></tr></thead><tbody></tbody></table></div>
+<h2 class="sec">Achievements</h2>
+<p class="note">One-time rewards, worth <b id="all"></b> in total. Tick what you have done. Ticks stay on this device. The files do not say which currency pays out, but it is almost certainly braincells.</p>
+<div class="tot"><span>Collected <b id="got">0</b></span><span>Left <b id="left">0</b></span></div>
+<ul class="ach" id="a"></ul>
+<h2 class="sec">Daily reward</h2>
+<p class="note">There is a daily research currency reward with a cooldown timer, and it shows a random fact each time. I could not find how much it gives, because that code is not in the files.</p>
+<h2 class="sec">Not confirmed</h2>
+<p class="note">Merit Tokens (tiers 0 to 4) exist as items, and the new player crate gives one. I do not know if they turn into braincells. Paid packs in the shop give buttons, the other currency, not braincells.</p>
+<p class="foot">Know a source I missed or an amount I got wrong? Tell me through the suggestions form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform">suggest a change</a>.</p>
+</main>
+<script>
+const G=[["Place any block", 0.1, 1, 1], ["Farm crop", 0.1, 1, 1], ["Small natural block", 0.25, 1, 1], ["Medium natural block", 0.35, 1, 2], ["Large natural block", 0.5, 1, 3], ["Ore, hardness 2", 0.5, 2, 4], ["Ore, hardness 3", 0.66, 3, 5], ["Ore, hardness 4", 0.75, 4, 6], ["Pot", 0.33, 2, 3], ["Fallen log", 0.25, 1, 2], ["Fallen mushroom tree", 0.25, 1, 3], ["Chicken", 0.35, 1, 1], ["Alpaca", 0.35, 2, 3], ["Frog", 0.35, 2, 3], ["Jellyfish", 0.35, 1, 2], ["Crab", 0.1, 1, 1], ["Bear (boss)", 1, 10, 20], ["Shark (boss)", 1, 15, 25]];
+const A=[[10, "Craft your first pickaxe"], [10, "Smash your first wood and stone (3)"], [25, "Reach the Stone Age"], [25, "Chop down a big tree"], [25, "Store an item in a chest"], [25, "Place 10 Wood Blocks"], [75, "Make 5 different shapes in a Block Cutter"], [75, "Kill 5 Alpacas"], [25, "Smelt Wood to make Charcoal"], [100, "Discover Copper Ore"], [100, "Smelt Copper Ore in a furnace"], [50, "Reach the Bronze Age"], [25, "Discover Clay"], [25, "Discover Sand"], [100, "Discover Iron Ore"], [25, "Place 100 blocks in your base"], [25, "Open all 3 types of Loot Crates"], [25, "Revive another Yeep"], [50, "Harvest 10 Wheat"], [100, "Defeat the Bear"], [100, "Smelt Iron Ore in the Tier 2 Furnace"], [75, "Reach the Iron Age"], [25, "Discover Lead Ore"], [25, "Discover Sulfur Ore"], [25, "Shoot 10 Squid Missiles out of the air"], [100, "Defeat the Shark"], [25, "Store an item in Smart Storage"], [50, "Mix Sulfur and Charcoal together"]];
+const K='gd-bc';let done=new Set();
+try{done=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
+const pc=n=>Math.round(n*100)+'%';
+const avg=g=>g[1]*(g[2]+g[3])/2;
+document.querySelector('#g tbody').innerHTML=G.slice().sort((a,b)=>avg(b)-avg(a)).map(g=>'<tr><td class="nm">'+g[0]+'</td><td>'+pc(g[1])+'</td><td>'+(g[2]==g[3]?g[2]:g[2]+'–'+g[3])+'</td><td class="n">'+avg(g).toFixed(2)+'</td></tr>').join('');
+const tot=A.reduce((s,a)=>s+a[0],0);document.getElementById('all').textContent=tot.toLocaleString();
+const ul=document.getElementById('a');
+function draw(){let got=0;ul.innerHTML='';A.forEach((a,i)=>{const d=done.has(i);if(d)got+=a[0];const li=document.createElement('li');if(d)li.className='done';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=d;cb.id='a'+i;cb.onchange=()=>{cb.checked?done.add(i):done.delete(i);try{localStorage.setItem(K,JSON.stringify([...done]))}catch(e){}draw()};const t=document.createElement('span');t.className='t';t.textContent=a[1];lb.append(cb,t);const p=document.createElement('span');p.className='pts';p.textContent=a[0];li.append(lb,p);ul.append(li)});
+document.getElementById('got').textContent=got.toLocaleString();document.getElementById('left').textContent=(tot-got).toLocaleString()}
+draw();
+</script>
+
+</body></html>

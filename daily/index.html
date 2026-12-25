@@ -1,0 +1,107 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><style>.gd-back{margin-bottom:12px;display:flex;align-items:center;min-height:44px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#0b1117;border-bottom:2px solid #26364a;font:700 15px/1 "Chakra Petch","Arial Narrow",Arial,sans-serif}.gd-back a{color:#e7eff6;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px}.gd-back a:hover{color:#ffb02e}.gd-back a:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}</style><nav class="gd-back" aria-label="Site"><a href="../">&larr; All tools</a></nav>
+<title>Daily location checklist</title>
+<meta name="claude:search" content="A daily checklist for the VR game Go Deep: tick off which caves, arenas and points of interest you have visited today. The ticks clear themselves on a new day. Also called a daily run tracker or route checklist.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+/* Layout: title, filter chips, then a stack of location cards. Each card lists what is there and opens crate loot tables. Dark like the other Go Deep tools. */
+:root{--bg:#0b1117;--panel:#121b24;--panel2:#18232e;--line:#26364a;--ink:#e7eff6;--mute:#93a6b8;--amber:#ffb02e;--amberink:#1a1205;--teal:#5fd0c0;--red:#ff8a7a;--disp:"Chakra Petch","Arial Narrow",Arial,sans-serif;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--body);padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
+.sub{color:var(--mute);margin:8px 0 18px;max-width:64ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chips button{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.list{display:grid;gap:14px}
+.loc{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.loc h2{font:700 22px/1.1 var(--disp);margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.reg{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.one{color:var(--mute);margin:6px 0 10px}
+.facts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
+.facts li{display:flex;gap:8px;align-items:baseline}
+.facts li>span:last-child{min-width:0;overflow-wrap:anywhere}
+.b{flex:none;font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 6px;border:1.5px solid var(--line);color:var(--mute);min-width:5.4em;text-align:center}
+.b.p{border-color:var(--teal);color:var(--teal)}
+details{border-top:1px solid var(--line);padding-block:4px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 18px var(--disp);color:var(--amber);width:16px}
+details[open]>summary::before{content:"−"}
+summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
+.tbl{display:grid;gap:4px;margin:0 0 8px;padding:0;list-style:none}
+.tbl li{display:flex;gap:10px;align-items:center;min-height:40px;min-width:0}
+.pic{width:32px;height:32px;flex:none;border-radius:6px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;font:700 14px var(--disp);color:var(--mute)}
+.pic img{width:100%;height:100%;object-fit:contain}
+.tbl .nm{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.tbl .am{color:var(--mute);font-size:13px;flex:none;font-variant-numeric:tabular-nums}
+.tbl .pc{font:700 15px var(--disp);color:var(--amber);width:4.2em;text-align:right;flex:none;font-variant-numeric:tabular-nums}
+.hn{color:var(--mute);font-size:13px;margin:0 0 6px}
+.foot{color:var(--mute);font-size:13px;max-width:70ch;margin-top:26px}
+.foot a{color:var(--amber)}
+[hidden]{display:none!important}
+.sec{margin:26px 0 8px;font:700 22px/1.1 var(--disp)}
+.tab{width:100%;border-collapse:collapse}
+.tabw{overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:12px}
+.tab th,.tab td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab th{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tab tr:last-child td{border-bottom:0}
+.tab td.n{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+.tab td.nm{white-space:normal;min-width:9em}
+.ach{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ach li{display:flex;gap:10px;align-items:center;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:6px 12px;min-height:48px}
+.ach label{display:flex;gap:10px;align-items:center;flex:1 1 0;min-width:0;cursor:pointer;min-height:44px}
+.ach input{width:20px;height:20px;accent-color:#ffb02e;flex:none}
+.ach .pts{font:700 16px var(--disp);color:var(--amber);flex:none;font-variant-numeric:tabular-nums}
+.ach li.done .t{color:var(--mute);text-decoration:line-through}
+.tot{display:flex;gap:16px;flex-wrap:wrap;margin:0 0 10px;color:var(--mute)}
+.tot b{color:var(--amber);font:700 20px var(--disp)}
+.note{background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 8px}
+.note b{color:var(--teal)}
+.bar{height:10px;border-radius:5px;background:var(--panel2);overflow:hidden;margin:6px 0 16px}
+.bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+.top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.rs{min-height:44px;padding:4px 16px;border-radius:999px;border:2px solid var(--line);background:none;font-weight:700}
+.grp{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:20px 0 8px}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.cl li{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:4px 12px;min-height:52px;display:flex;align-items:center}
+.cl label{display:flex;gap:12px;align-items:center;flex:1 1 0;min-width:0;cursor:pointer;min-height:44px}
+.cl input{width:22px;height:22px;accent-color:#ffb02e;flex:none}
+.cl .t{min-width:0}.cl .t b{display:block}.cl .t span{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.cl li.done{border-color:var(--teal)}.cl li.done .t b{color:var(--mute);text-decoration:line-through}
+</style>
+<main>
+<h1>Daily location checklist</h1>
+<p class="sub">Tick each place you have been to today. Ticks stay on this device and clear on their own when the date changes.</p>
+<div class="top"><div><b id="n" style="font:700 22px var(--disp)">0 / 0</b> <span class="sub" id="d" style="margin:0"></span></div><button class="rs" id="rs">Clear today</button></div>
+<div class="bar"><i id="f"></i></div>
+<div id="c"></div>
+<p class="foot">The game's own daily reset time is not in the files, so this uses midnight where you are. Place details are on the <a href="../locations/">Locations</a> page.</p>
+</main>
+<script>
+const L=[["Surface", [["Surface base and starter crate", "Your base area and the new player supply crate"], ["Broken bridge cave", "Two tier 0 crates, copper vein to the left"], ["Frog swamp cave", "Two crates behind latches, frogs"]]], ["Lush Cave (upper caves)", [["Key puzzle cave", "Key spawner and two crates"], ["Lush Cave landmarks", "Large and medium caves, centre points of interest"], ["Bear arena", "Bear boss, seven crates, drops the Bear Crate Key"]]], ["Mushroom Cave (lower caves)", [["Shark arena", "Shark boss, mushroom tower, boomshrooms"], ["Keycard cave", "Vault, Green Keycard, tier 1 crates"], ["Squid cave", "Four supply crates and a tool crate, squid nest"], ["Mushroom Cave trenches", "Long trench caves with ore"]]]];
+const K='gd-daily';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let st={day:today(),done:[]};
+try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.day===today())st=s}catch(e){}
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+const all=L.flatMap(g=>g[1]);
+function draw(){
+if(st.day!==today()){st={day:today(),done:[]};save()}
+const c=document.getElementById('c');c.innerHTML='';
+L.forEach(g=>{const h=document.createElement('div');h.className='grp';h.textContent=g[0];const ul=document.createElement('ul');ul.className='cl';
+g[1].forEach(p=>{const d=st.done.includes(p[0]);const li=document.createElement('li');if(d)li.className='done';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=d;cb.onchange=()=>{st.done=cb.checked?[...st.done,p[0]]:st.done.filter(x=>x!==p[0]);save();draw()};const t=document.createElement('span');t.className='t';const b=document.createElement('b');b.textContent=p[0];const s=document.createElement('span');s.textContent=p[1];t.append(b,s);lb.append(cb,t);li.append(lb);ul.append(li)});
+c.append(h,ul)});
+const k=st.done.filter(x=>all.some(p=>p[0]===x)).length;
+document.getElementById('n').textContent=k+' / '+all.length;
+document.getElementById('f').style.width=(100*k/all.length)+'%';
+document.getElementById('d').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+document.getElementById('rs').onclick=()=>{st.done=[];save();draw()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
+draw();
+</script>
+
+</body></html>
