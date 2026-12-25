@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Go Deep tools</title>
+<meta name="description" content="Unofficial fan tools for Yeeps Go Deep: crafting table, unlock trees, how to get any item, drop odds and a dress-up page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{--bg:#0b1117;--panel:#121b24;--line:#26364a;--ink:#e7eff6;--mute:#8da1b4;--amber:#ffb02e;--disp:"Chakra Petch","Arial Narrow",Arial,sans-serif;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 var(--body);padding:28px max(16px,env(safe-area-inset-right)) 56px max(16px,env(safe-area-inset-left))}
+main{max-width:1040px;margin:0 auto}
+h1{font:700 clamp(30px,6vw,48px)/1 var(--disp);margin:0 0 10px}
+.sub{color:var(--mute);max-width:58ch;margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+a.card{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:12px;overflow:hidden;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--amber)}
+a.card:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+a.card img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;object-position:top;background:#18232e;border-bottom:2px solid var(--line)}
+.t{padding:12px 14px 16px}
+h2{font:700 21px/1.15 var(--disp);margin:0 0 4px}
+.t p{margin:0;color:var(--mute);font-size:14.5px}
+footer{margin-top:34px;color:var(--mute);font-size:13px;max-width:70ch}
+</style>
+</head>
+<body>
+<main>
+<h1>Go Deep tools</h1>
+<p class="sub">Handy pages for Yeeps Go Deep, built from the game's own files. Pick one.</p>
+<div class="grid">
+<a class="card" href="crafting-table/"><img src="img/crafting-table.jpg" alt="" loading="lazy"><div class="t"><h2>Crafting table</h2><p>Drag ingredients into the grid. Crafting table tiers, furnace, mixing table and block cutter, with a recipe book.</p></div></a>
+<a class="card" href="unlock-trees/"><img src="img/unlock-trees.jpg" alt="" loading="lazy"><div class="t"><h2>Unlock trees</h2><p>The main, colony and avatar research trees by age. Search, plan a path and unlock everything.</p></div></a>
+<a class="card" href="how-to-get-it/"><img src="img/how-to-get-it.jpg" alt="" loading="lazy"><div class="t"><h2>How to get it</h2><p>Search any item or block and see every way to get it, down to the raw materials. Copy-paste routes included.</p></div></a>
+<a class="card" href="drop-odds/"><img src="img/drop-odds.jpg" alt="" loading="lazy"><div class="t"><h2>Drop odds</h2><p>Open crates, pots, mobs and ore deposits CS:GO-style, with the exact chance of every drop.</p></div></a>
+<a class="card" href="dress-up/"><img src="img/dress-up.jpg" alt="" loading="lazy"><div class="t"><h2>Yeep dress-up</h2><p>A 3D avatar with every cosmetic, hair style and colour. Save looks and see what it costs.</p></div></a>
+</div>
+<footer>Unofficial fan project, not made by or affiliated with the game's developers. Game data was read from a game build and can change in later updates.</footer>
+</main>
+</body>
+</html>
