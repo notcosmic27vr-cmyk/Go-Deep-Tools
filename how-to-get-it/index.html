@@ -31,6 +31,8 @@ button:focus-visible,input:focus-visible,.n:focus-visible{outline:3px solid var(
 .lk img,.dt summary img{width:26px;height:26px;object-fit:contain}.dt summary .sq,.lk .sq{width:26px;height:26px;font-size:11px}
 .head{display:flex;align-items:center;gap:14px;margin-bottom:6px}.head img,.head .sq{width:64px;height:64px;font-size:26px}
 .head h2{margin:0;font:700 clamp(22px,4vw,30px)/1.1 Quantico,sans-serif}
+.odds{display:inline-flex;align-items:baseline;gap:6px;margin-left:6px;padding:1px 8px;border:2px solid var(--c);border-left-width:6px;border-radius:4px;background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap;vertical-align:middle}.odds b{font:700 14px var(--disp);color:var(--c);font-variant-numeric:tabular-nums}.odds em{font:500 12px var(--body);color:var(--mute);font-style:normal}.odds i{font:700 11px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--c);font-style:normal}
+.tiers{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 8px;color:var(--mute);font-size:12px}.tiers span{display:inline-flex;align-items:center;gap:6px}.tiers span::before{content:'';width:10px;height:10px;border-radius:2px;background:var(--c)}
 .tag{display:inline-block;font-size:12px;font-weight:700;color:var(--mute);border:2px solid var(--line);border-radius:3px;padding:0 6px;margin-right:6px;white-space:nowrap}
 .sec{margin-top:22px}.sec>h3{font:700 17px/1 Quantico,sans-serif;margin:0 0 8px;letter-spacing:.01em}
 .m{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:10px 12px;margin-bottom:8px}
@@ -76,6 +78,9 @@ const ico=id=>IC[id]?`<img src="data:image/png;base64,${IC[id]}" alt="">`:`<span
 const nm=id=>esc(E[id].n),lk=(id,n)=>`<button class="lk" data-go="${id}">${ico(id)}${n>1?n+'× ':''}${nm(id)}</button>`;
 const naBox=id=>{const b=blk(id);return `<div class="na"><b>Currently not able to be gotten in Go Deep</b>${b.length?`<div>Every way to make it needs something that can’t currently be gotten either:</div><div class="row">${b.slice(0,6).map(x=>lk(x)).join('')}</div>`:'<div>Nothing in the game files gives this item.</div>'}</div>`};
 const I=(id,n,d)=>d>=3?lk(id,n):`<details class="dt" data-id="${id}" data-d="${d}"><summary>${ico(id)}${n>1?n+'× ':''}${nm(id)}</summary><div class="nest"></div></details>`;
+const TIERS=[[.40,'Mil-Spec','#4b69ff'],[.08,'Restricted','#8847ff'],[.015,'Classified','#d32ce6'],[.0045,'Covert','#eb4b4b'],[0,'Rare Special','#ffd700']];
+const fp=x=>{const p=x*100;return (p>=10?Math.round(p*10)/10:p>=1?Math.round(p*100)/100:Math.round(p*1000)/1000)+'%'};
+const odds=(x,per)=>{if(x>=.995)return `<span class="odds" style="--c:#8da1b4"><b>100%</b><i>Guaranteed</i></span>`;const t=TIERS.find(t=>x>=t[0]);return `<span class="odds" style="--c:${t[2]}" title="about 1 in ${Math.round(1/x)}"><b>${fp(x)}</b><em>${per||''}</em><i>${t[1]}</i></span>`};
 const pct=x=>Math.round(x*100)+'%',rng=c=>c.lo===c.hi?c.lo:c.lo+'–'+c.hi;
 const cnts=g=>{const c={};g.flat().filter(Boolean).forEach(x=>c[x]=(c[x]||0)+1);return Object.entries(c)};
 function grid(m){const g=m.g.filter(r=>r.some(Boolean)),w=Math.max(...g.map(r=>r.length)),cs=[...Array(w).keys()].filter(c=>g.some(r=>r[c]));
@@ -98,8 +103,8 @@ function ml(m,d,top){
   case 'cave':return `<div class="m"><div class="mh">Spawns in caves</div>${m.w.map(w=>`<div class="mm">${esc(w.c)}: ${w.n} spot${w.n>1?'s':''}${w.ch!=null?`, ${pct(w.ch)} chance each${w.sh<1?`, ${pct(w.sh)} of those are this ore`:''}`:' (always)'}${w.mm?`, ${w.mm[0]}–${w.mm[1]} blocks`:''}</div>`).join('')}</div>`;
   case 'unlock':return `<div class="m"><div class="mh">Unlock on the ${esc(m.tree)} tree${m.age?' <span class="tag">'+m.age+'</span>':''}<span class="tag">${m.price?m.price.toLocaleString('en-US')+' '+m.cur:'free'}</span></div></div>`;
   case 'drop':{const c=m.c,src=m.sid?I(m.sid,1,d):`<b>${esc(m.src)}</b>`,how=m.how?m.how+' · ':'';
-    const tags=`${how}drops ${rng(c)}${m.roll<.995?` · ${pct(m.roll)} chance ${PER[m.st]||''}`:''}${c.none>.005?` · often nothing (${pct(c.none)})`:''}${m.lim!=null?(m.lim===0?' · capped at 0 a day, so it effectively never drops':` · capped at ${m.lim} a day`):''}${m.emp>.05?` · ${pct(m.emp)} of ${(PER[m.st]||'').replace('per ','')}s give nothing`:''}`;
-    return `<div class="m"><div class="mh">${src} ${m.st.toLowerCase()===m.src.toLowerCase()?'':`<span class="tag">${m.st}</span>`}</div><div class="mm" style="margin:0">${tags}</div>${m.sid&&d<2?farm(m.sid):''}${m.with.length?`<div class="row">Also drops: ${m.with.slice(0,4).map(x=>lk(x)).join('')}</div>`:''}${m.need.length?`<div class="row">Needs: ${m.need.map(x=>lk(x)).join('')}</div>`:''}${m.where.length?`<div class="mm">${m.st==='Ore deposit'?'Spawns in: ':'Found in: '}${esc(more(m.where.map(w=>typeof w==='string'?w:w.c),4))}</div>`:(m.st==='Ore deposit'?'<div class="mm">No cave in the data spawns this deposit.</div>':'')}</div>`}
+    const tags=`${how}drops ${rng(c)}${c.none>.005?` · often nothing (${pct(c.none)})`:''}${m.lim!=null?(m.lim===0?' · capped at 0 a day, so it effectively never drops':` · capped at ${m.lim} a day`):''}${m.emp>.05?` · ${pct(m.emp)} of ${(PER[m.st]||'').replace('per ','')}s give nothing`:''}`;
+    return `<div class="m"><div class="mh">${src} ${m.st.toLowerCase()===m.src.toLowerCase()?'':`<span class="tag">${m.st}</span>`}${odds(m.roll,PER[m.st])}</div><div class="mm" style="margin:0">${tags}</div>${m.sid&&d<2?farm(m.sid):''}${m.with.length?`<div class="row">Also drops: ${m.with.slice(0,4).map(x=>lk(x)).join('')}</div>`:''}${m.need.length?`<div class="row">Needs: ${m.need.map(x=>lk(x)).join('')}</div>`:''}${m.where.length?`<div class="mm">${m.st==='Ore deposit'?'Spawns in: ':'Found in: '}${esc(more(m.where.map(w=>typeof w==='string'?w:w.c),4))}</div>`:(m.st==='Ore deposit'?'<div class="mm">No cave in the data spawns this deposit.</div>':'')}</div>`}
   }return ''}
 const ORD=[['craft','Crafting'],['smelt','Smelting'],['mix','Mixing'],['cut','Block cutter'],['drop','Drops and loot'],['tool','Farming and block changes',['tool','other','grow']],['cave','Found in caves'],['unlock','Research']];
 function sections(id,d,top){const ms=by[id]||[];let h='';
@@ -107,7 +112,7 @@ function sections(id,d,top){const ms=by[id]||[];let h='';
     if(k==='drop')l=l.slice().sort((a,b)=>(a.st==='Plant / rock')-(b.st==='Plant / rock')||b.roll-a.roll||b.c.hi-a.c.hi);
     const lim=top?(k==='drop'?6:12):(k==='drop'?3:4);let body=l.slice(0,lim).map(m=>ml(m,d,top)).join('');
     if(l.length>lim)body+=`<details class="more"><summary>Show ${l.length-lim} more</summary>${l.slice(lim).map(m=>ml(m,d,top)).join('')}</details>`;
-    h+=top?`<div class="sec"><h3>${title}</h3>${body}</div>`:body}
+    h+=top?`<div class="sec"><h3>${title}</h3>${k==='drop'?`<div class="tiers" title="Colours follow how likely the drop is, like case tiers">${TIERS.map(t=>`<span style="--c:${t[2]}">${t[1]} ${t[0]?'from '+fp(t[0]):'under '+fp(TIERS[3][0])}</span>`).join('')}</div>`:''}${body}</div>`:body}
   return h}
 function ways(id){const ms=by[id]||[],w=[],z=x=>E[x].n,cn=g=>cnts(g).map(([x,n])=>(n>1?n+'x ':'')+z(x)).join(', ');
   const cr=ms.filter(m=>m.k==='craft');if(cr.length)w.push('craft from '+cn(cr[0].g)+(cr.length>1?` (or ${cr.length-1} other recipe${cr.length>2?'s':''})`:''));
