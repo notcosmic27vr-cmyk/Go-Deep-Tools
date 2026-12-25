@@ -43,12 +43,15 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 .foot{color:var(--mute);font-size:13px;max-width:70ch;margin-top:26px}
 .foot a{color:var(--amber)}
 [hidden]{display:none!important}
+.ore{margin-top:26px}.ore h2{font:700 22px/1.1 var(--disp);margin:0 0 6px}.ore p{color:var(--mute);margin:0 0 10px;max-width:68ch}
+.ow{overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:12px}.ot{width:100%;border-collapse:collapse}.ot th,.ot td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}.ot tr:last-child td{border-bottom:0}.ot th{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}.ot td+td{font:700 16px var(--disp);color:var(--amber);font-variant-numeric:tabular-nums}
 </style>
 <main>
 <h1>Locations</h1>
 <p class="sub">Every named place I could find in the game files, what is in it, and what the crates can hold. Notes tagged <b>Player</b> come from people who have been there, since the files cannot show those.</p>
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div class="list" id="list"></div>
+<section class="ore"><h2>Ore per map</h2><p>How many blocks of each resource the map generator is set to place. Coal is only 3 blocks, about one small vein. Ore placed inside cave files (like the Mushroom Cave treasure caves) comes on top of this. I could not read the placement code, so where each one lands is not known.</p><div class="ow"><table class="ot"><thead><tr><th>Resource</th><th>Blocks</th></tr></thead><tbody><tr><td>Copper</td><td>32</td></tr><tr><td>Iron</td><td>32</td></tr><tr><td>Clay</td><td>32</td></tr><tr><td>Sand</td><td>16</td></tr><tr><td>Sulfur</td><td>16</td></tr><tr><td>Lead</td><td>16</td></tr><tr><td>Coal</td><td>3</td></tr><tr><td>Pots</td><td>41</td></tr></tbody></table></div></section>
 <p class="foot">Read from game build 0.1.7 (79). Loot chances are per crate. The game calls the upper caves Lush Cave and the lower caves Mushroom Cave, from the names in its files. Cave names come from the game's cave files, so a few names are my best match for what players call them. Seen something that is wrong or missing? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform" target="_blank" rel="noopener">Send a suggestion</a>. Unofficial fan project.</p>
 </main>
 <script>
