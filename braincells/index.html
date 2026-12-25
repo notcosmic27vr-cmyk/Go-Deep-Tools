@@ -66,14 +66,17 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 <h1>Braincell guide</h1>
 <p class="sub">Braincells are the research currency used to unlock things. Here is every source I found in the game files, from build 0.1.7 (79).</p>
 <h2 class="sec">Random drops</h2>
-<p class="note"><b>Chance</b> is the base chance per action. The game also applies a cooldown and a time-based adjustment that I could not read, so real rates may be lower. <b>Average</b> is chance times the middle of the range.</p>
+<p class="note"><b>Chance</b> is the base chance per action. The game also applies a cooldown and a time-based adjustment that I could not read (see Cooldowns below), so real rates may be lower. <b>Average</b> is chance times the middle of the range.</p>
 <div class="tabw"><table class="tab" id="g"><thead><tr><th>Source</th><th>Chance</th><th>Braincells</th><th>Average</th></tr></thead><tbody></tbody></table></div>
 <h2 class="sec">Achievements</h2>
 <p class="note">One-time rewards, worth <b id="all"></b> in total. Tick what you have done. Ticks stay on this device. The files do not say which currency pays out, but it is almost certainly braincells.</p>
 <div class="tot"><span>Collected <b id="got">0</b></span><span>Left <b id="left">0</b></span></div>
 <ul class="ach" id="a"></ul>
 <h2 class="sec">Daily reward</h2>
-<p class="note">Once a day you can claim <b>100</b> braincells. It has a cooldown timer and shows a random fact each time. The 100 comes from a player; the files do not state the amount.</p>
+<p class="note">Once a day you can claim <b>100</b> braincells. It has a cooldown timer (see Cooldowns below) and shows a random fact each time. The 100 comes from a player; the files do not state the amount.</p>
+<h2 class="sec">Cooldowns</h2>
+<p class="note"><b>Daily reward:</b> yes. The game shows a counter that reads "Next daily braincells in" followed by the time left. The length is not in the files. "Daily" suggests 24 hours, but I cannot tell if it counts 24 hours from your last claim or resets at a set time of day.</p>
+<p class="note"><b>Random drops:</b> yes. The game's own note on these drops says a manager checks eligibility, a cooldown and a time-based chance adjustment on top of the base chance. That manager is hidden in the files, so I cannot give the cooldown length or how the adjustment works. Mining or killing the same thing over and over likely pays less than the table shows.</p>
 <h2 class="sec">Not confirmed</h2>
 <p class="note">Merit Tokens (tiers 0 to 4) exist as items, and the new player crate gives one. I do not know if they turn into braincells. Paid packs in the shop give buttons, the other currency, not braincells.</p>
 <p class="foot">Know a source I missed or an amount I got wrong? Tell me through the suggestions form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform">suggest a change</a>.</p>
