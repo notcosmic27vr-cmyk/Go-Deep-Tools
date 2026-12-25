@@ -2,6 +2,6 @@
 
 Static site (no build step). Open `index.html`, or host the folder on GitHub Pages.
 
-Pages: `crafting-table/`, `unlock-trees/`, `how-to-get-it/`, `drop-odds/`, `dress-up/`, `stats/`, `calc/`, `locations/`, `braincells/`, `daily/`.
+Pages: `items/` (crafting table, how to get it, materials calculator), `research/` (unlock trees, braincell guide), `places/` (locations, daily checklist), `stats/`, `drop-odds/`, `dress-up/`. The grouped pages show the tool folders (`crafting-table/`, `how-to-get-it/`, `calc/`, `unlock-trees/`, `braincells/`, `locations/`, `daily/`) in tabs, and those folders still work on their own.
 
 Deploy: Settings -> Pages -> Deploy from a branch -> `main` / `(root)` -> Save.

@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Go Deep Places</title><meta name="description" content="Every named place and what is in it, plus a checklist for what you have visited today.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=Chakra+Petch:wght@600;700&display=swap">
+<style>
+:root{--bg:#0b1117;--line:#26364a;--ink:#e7eff6;--mute:#8da1b4;--amber:#ffb02e;--disp:"Chakra Petch","Arial Narrow",Arial,sans-serif;--body:Archivo,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:500 15px/1.4 var(--body);display:flex;flex-direction:column}
+.bar{flex:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding:4px max(16px,env(safe-area-inset-right)) 4px max(16px,env(safe-area-inset-left))}
+.bar a{color:var(--ink);text-decoration:none;font:700 15px var(--disp);min-height:44px;display:inline-flex;align-items:center;padding:0 12px 0 0}
+.bar a:hover{color:var(--amber)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tabs button{font:700 14px var(--body);color:var(--ink);background:none;border:2px solid var(--line);border-radius:999px;min-height:40px;padding:2px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+iframe{flex:1 1 auto;width:100%;border:0;min-height:0;background:var(--bg)}
+</style></head><body>
+<div class="bar"><a href="../">&larr; All tools</a><div class="tabs" role="tablist" aria-label="Places"></div></div>
+<iframe id="f" title="Places"></iframe>
+<noscript><p style="padding:16px">Open the pages directly: <a href="../locations/">Locations</a> <a href="../daily/">Daily checklist</a></p></noscript>
+<script>
+var T=[["locations", "Locations", "../locations/"], ["daily", "Daily checklist", "../daily/"]];var tabs=document.querySelector(".tabs"),f=document.getElementById("f");
+function show(id){var t=T.filter(function(x){return x[0]===id})[0]||T[0];
+f.src=t[2];document.title="Go Deep "+t[1];
+[].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.id===t[0])});
+try{history.replaceState(null,"","#"+t[0])}catch(e){}}
+T.forEach(function(t){var b=document.createElement("button");b.textContent=t[1];b.dataset.id=t[0];b.setAttribute("role","tab");b.onclick=function(){show(t[0])};tabs.appendChild(b)});
+show(location.hash.slice(1));
+window.addEventListener("hashchange",function(){show(location.hash.slice(1))});
+</script></body></html>
