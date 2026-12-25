@@ -65,6 +65,11 @@ h1{font:700 clamp(26px,5vw,38px)/1 var(--disp);letter-spacing:.01em;margin:0 0 6
 .bar{grid-column:1/-1;height:4px;background:var(--panel2);border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
 .notes{color:var(--mute);font-size:13px;margin:12px 0 0}.notes p{margin:6px 0}
 .leg{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px;font-size:12px;color:var(--mute)}.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:5px}
+.g>summary{list-style:none;cursor:pointer}.g>summary::-webkit-details-marker{display:none}.g.single .tr{cursor:default}
+.cv{width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);flex:none;margin:0 3px 0 2px;transition:transform .15s}.g.single .cv{visibility:hidden}.g[open]>summary .cv{transform:rotate(45deg)}
+.tr.sb{width:100%;box-sizing:border-box;padding-top:6px;padding-bottom:6px;background:var(--panel)}.tr.sb .sr{color:var(--ink);font-size:13px;overflow-wrap:anywhere}.mu{color:var(--mute);font-size:12px;margin-left:4px}
+@media (max-width:620px){.tr.sb{grid-template-areas:"sr pc" "sr am"}.tr.sb>span:first-child{display:none}.tr.sb .sr{grid-area:sr}}
+@media (prefers-reduced-motion:reduce){.cv{transition:none}}
 .tbl{margin-top:4px}
 .tr{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2fr) 90px minmax(0,1.3fr);gap:10px;align-items:center;padding:8px 10px 8px 8px;border-bottom:1px solid var(--line);border-left:4px solid var(--c)}
 .tr.h{border-left-color:transparent;color:var(--mute);font:700 12px var(--disp);letter-spacing:.06em;text-transform:uppercase;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5}
@@ -89,7 +94,7 @@ h1{font:700 clamp(26px,5vw,38px)/1 var(--disp);letter-spacing:.01em;margin:0 0 6
 <div class="tot" id="tot"></div>
 </section>
 <section id="p1" role="tabpanel" aria-labelledby="tb1" hidden>
-<div class="bar2"><input class="find" id="iq" type="search" placeholder="Search an item or source, e.g. iron, bear, pot…" aria-label="Search drops" autocomplete="off"><select id="isort" aria-label="Sort"><option value="n">Item A–Z</option><option value="p">Highest chance</option><option value="s">Source A–Z</option></select></div>
+<div class="bar2"><input class="find" id="iq" type="search" placeholder="Search an item or source, e.g. iron, bear, pot…" aria-label="Search drops" autocomplete="off"><select id="isort" aria-label="Sort"><option value="n">Item A–Z</option><option value="p">Highest chance</option><option value="c">Most sources</option></select></div>
 <div class="leg" id="leg"></div>
 <div class="tbl" id="tbl"></div>
 </section>
@@ -166,10 +171,18 @@ function sheet(s){const L=s.ent.map(e=>({e,x:eff(e)})).sort((a,b)=>b.x-a.x);cons
 function closeSheet(){$('ov').hidden=true;const q=$('qb');if(q)q.focus()}
 /* table */
 const ROWS=[];S.forEach(s=>s.ent.forEach(e=>{const x=eff(e);if(x>0)ROWS.push({s,e,x,n:nm(e.o)})}));
+const GROUPS={};ROWS.forEach(r=>{const g=GROUPS[r.e.o]=GROUPS[r.e.o]||{o:r.e.o,n:r.n,L:{}};const k=fp(r.x)+'|'+amt(r.e);const l=g.L[k]=g.L[k]||{x:r.x,e:r.e,S:[]};l.S.push(r.s.nm)});
+const GL=Object.values(GROUPS).map(g=>({o:g.o,n:g.n,L:Object.values(g.L).sort((a,b)=>b.x-a.x)}));
+GL.forEach(g=>{g.best=g.L[0].x;g.ns=g.L.reduce((a,l)=>a+l.S.length,0)});
 function drawTbl(){const q=$('iq').value.trim().toLowerCase(),so=$('isort').value;
-  let L=ROWS.filter(r=>!q||r.n.toLowerCase().includes(q)||r.s.nm.toLowerCase().includes(q));
-  L.sort(so==='p'?(a,b)=>b.x-a.x||a.n.localeCompare(b.n):so==='s'?(a,b)=>a.s.nm.localeCompare(b.s.nm)||b.x-a.x:(a,b)=>a.n.localeCompare(b.n)||b.x-a.x);
-  $('tbl').innerHTML=`<div class="tr h"><span>Item</span><span>Source</span><span style="text-align:right">Chance</span><span>Amount</span></div>`+(L.length?L.map(r=>`<div class="tr" style="--c:${rc(r.x)}"><span class="it">${img(r.e.o)}<span>${esc(r.n)}</span></span><span class="sr">${esc(r.s.nm)}</span><span class="pc">${fp(r.x)}</span><span class="am">${amt(r.e)}</span></div>`).join(''):'<p class="empty" style="padding:12px 0">Nothing matches.</p>')}
+  let G=[];GL.forEach(g=>{if(!q||g.n.toLowerCase().includes(q)){G.push(g);return}const L=g.L.map(l=>({x:l.x,e:l.e,S:l.S.filter(s=>s.toLowerCase().includes(q))})).filter(l=>l.S.length);if(L.length)G.push({o:g.o,n:g.n,L,best:L[0].x,ns:L.reduce((a,l)=>a+l.S.length,0)})});
+  G.sort(so==='p'?(a,b)=>b.best-a.best||a.n.localeCompare(b.n):so==='c'?(a,b)=>b.ns-a.ns||a.n.localeCompare(b.n):(a,b)=>a.n.localeCompare(b.n));
+  const op=q&&G.length<=6;
+  $('tbl').innerHTML=`<div class="tr h"><span>Item</span><span>Source</span><span style="text-align:right">Chance</span><span>Amount</span></div>`+(G.length?G.map(g=>{const one=g.L.length===1;const l0=g.L[0];const src=g.ns===1?esc(l0.S[0]):g.ns+' sources';
+    const head=`<summary class="tr" style="--c:${rc(g.best)}"><span class="it"><i class="cv"></i>${img(g.o)}<span>${esc(g.n)}</span></span><span class="sr">${one&&g.ns>1?src:g.ns===1?src:src+' <span class="mu">best '+fp(g.best)+'</span>'}</span><span class="pc">${g.ns>1&&!one?'up to ':''}${fp(g.best)}</span><span class="am">${one?amt(l0.e):''}</span></summary>`;
+    if(g.ns===1)return `<div class="g single">${head.replace('<summary','<div').replace('</summary>','</div>')}</div>`;
+    const subs=g.L.map(l=>`<div class="tr sb" style="--c:${rc(l.x)}"><span></span><span class="sr">${l.S.map(esc).join(', ')}</span><span class="pc">${fp(l.x)}</span><span class="am">${amt(l.e)}</span></div>`).join('');
+    return `<details class="g"${op?' open':''}>${head}${subs}</details>`}).join(''):'<p class="empty" style="padding:12px 0">Nothing matches.</p>')}
 $('leg').innerHTML=RAR.map(r=>`<span style="--c:var(${r[2]})">${r[1]}</span>`).join('')+'<span style="--c:transparent">Colour follows the chance to get at least one</span>';
 /* wiring */
 document.addEventListener('click',e=>{const t=e.target;
