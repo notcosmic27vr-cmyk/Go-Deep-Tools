@@ -73,6 +73,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <button class="tab" role="tab" id="t-mobs" data-tab="mobs" aria-selected="true" type="button">Mobs</button>
 <button class="tab" role="tab" id="t-items" data-tab="items" aria-selected="false" type="button">Items</button>
 <button class="tab" role="tab" id="t-explosives" data-tab="explosives" aria-selected="false" type="button">Explosives</button>
+<button class="tab" role="tab" id="t-despawn" data-tab="despawn" aria-selected="false" type="button">Despawn</button>
 <button class="tab" role="tab" id="t-damage" data-tab="damage" aria-selected="false" type="button">Damage list</button>
 </div>
 
@@ -98,6 +99,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <p class="note" style="margin-bottom:10px">One explosion at full damage. Armor, knockback and falloff are not counted.</p>
 <div class="wide scroll"><table id="tk"><thead></thead><tbody></tbody></table></div>
 <p class="note" style="margin-top:10px">Bomb Arrow also explodes after it lands. Its direct hit is 75 damage, and I did not find its blast size.</p>
+</div>
+
+<div id="v-despawn" hidden>
+<p class="note" style="margin-bottom:10px">How long things stay in the world, from the lifetime values saved in each prefab. The files do not name a unit. These look like seconds, so 1800 is 30 minutes. They also do not say whether the clock starts when the thing spawns or when it dies or is dropped.</p>
+<div class="wide scroll"><table id="tz"><thead><tr><th>Thing</th><th class="n">Lifetime</th><th>Kind</th></tr></thead><tbody></tbody></table></div>
+<p class="note" style="margin-top:10px">Bear and Shark have no fixed lifetime, only the 30 second expire value. Items not listed here either have no timer in their prefab or use the game's default, which I could not read. Crafting hammers store 20 but do not switch on a fixed lifetime, so that value may not apply.</p>
 </div>
 
 <div id="v-damage" hidden>
@@ -251,6 +258,24 @@ function renderExplosives() {
   });
 }
 
+/* ---------- despawn ---------- */
+const DESPAWN = [
+ ['Death backpack', 1800, 'Dropped on death', 'The file marks it as not damageable.'],
+ ['Hot Potato', 200, 'Thrown item'],
+ ['Arrows (stone, iron, bomb, grappling, flaming)', 60, 'Projectile'],
+ ['Alpaca', 60, 'Mob'], ['Worm (small and old)', 60, 'Mob'], ['Long log (1x1x8)', 60, 'World object'],
+ ['Chicken, Frog, Crab, Jellyfish, Spider, Squid, Firefly', 30, 'Mob'],
+ ['Basketball', 30, 'Item'], ['Marshmallow', 30, 'Item'], ['Skewer Stick', 30, 'Item'], ['Tag Flag', 30, 'Item'],
+ ['Glowstick', 15, 'Item'], ['Handheld Radio', 15, 'Item'], ['Head', 15, 'Item'],
+ ['Cosmetic item', 5, 'Item'], ['Grenade pin', 5, 'Item']
+];
+function fmtT(s) { return s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : (s / 60) + ' min') : s + ' s' }
+function renderDespawn() {
+  const tb = document.querySelector('#tz tbody'); tb.textContent = '';
+  DESPAWN.forEach(r => { const tr = el('tr'); const c = el('td', '', r[0]); if (r[3]) c.append(el('div', 'note', r[3]));
+    tr.append(c, el('td', 'n', fmtT(r[1])), el('td', '', r[2])); tb.append(tr) });
+}
+
 /* ---------- global search ---------- */
 const score = (name, key, q) => { const n = name.toLowerCase(); if (n === q) return 0; if (n.startsWith(q)) return 1; if (n.split(/\s+/).some(w => w.startsWith(q))) return 2; if (n.includes(q) || (key && key.toLowerCase().includes(q))) return 3; return 9 };
 function renderSearch() {
@@ -271,14 +296,14 @@ $('gx').addEventListener('click', () => { $('gq').value = ''; renderSearch(); $(
 
 /* ---------- tabs ---------- */
 function show(tab) {
-  if (!['mobs', 'items', 'explosives', 'damage'].includes(tab)) tab = 'mobs';
-  ['mobs', 'items', 'explosives', 'damage'].forEach(t => { $('v-' + t).hidden = t !== tab; $('t-' + t).setAttribute('aria-selected', t === tab) });
+  if (!['mobs', 'items', 'explosives', 'despawn', 'damage'].includes(tab)) tab = 'mobs';
+  ['mobs', 'items', 'explosives', 'despawn', 'damage'].forEach(t => { $('v-' + t).hidden = t !== tab; $('t-' + t).setAttribute('aria-selected', t === tab) });
 }
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { show(b.dataset.tab); try { history.replaceState(null, '', '#' + b.dataset.tab) } catch { } }));
 window.addEventListener('hashchange', () => show(location.hash.slice(1)));
 $('qm').addEventListener('input', renderMobs); $('sm').addEventListener('change', renderMobs);
 $('qi').addEventListener('input', renderItems); $('si').addEventListener('change', renderItems);
-renderChips(); renderMobs(); renderItems(); renderDamage(); renderExplosives(); show(location.hash.slice(1));
+renderChips(); renderMobs(); renderItems(); renderDamage(); renderExplosives(); renderDespawn(); show(location.hash.slice(1));
 </script>
 
 </body></html>
