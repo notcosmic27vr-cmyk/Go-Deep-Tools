@@ -75,14 +75,14 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 </style>
 <main>
 <h1>Daily location checklist</h1>
-<p class="sub">Tick each place you have been to today. Ticks stay on this device and clear on their own when the date changes.</p>
+<p class="sub">Tick each place you have been to today, and each ore once you have mined all of it. Ticks stay on this device and clear on their own when the date changes.</p>
 <div class="top"><div><b id="n" style="font:700 22px var(--disp)">0 / 0</b> <span class="sub" id="d" style="margin:0"></span></div><button class="rs" id="rs">Clear today</button></div>
 <div class="bar"><i id="f"></i></div>
 <div id="c"></div>
 <p class="foot">The game's own daily reset time is not in the files, so this uses midnight where you are. Place details are on the <a href="../places/#locations" target="_top">Locations</a> page.</p>
 </main>
 <script>
-const L=[["Surface", [["Surface base and starter crate", "Your base area and the new player supply crate"], ["Broken bridge cave", "Two tier 0 crates, copper vein to the left"], ["Frog swamp cave", "Two crates behind latches, frogs"]]], ["Lush Cave (upper caves)", [["Key puzzle cave", "Key spawner and two crates"], ["Lush Cave landmarks", "Large and medium caves, centre points of interest"], ["Bear arena", "Bear boss, seven crates, drops the Bear Crate Key"]]], ["Mushroom Cave (lower caves)", [["Shark arena", "Shark boss, mushroom tower, boomshrooms"], ["Keycard cave", "Vault, Green Keycard, tier 1 crates"], ["Squid cave", "Four supply crates and a tool crate, squid nest"], ["Mushroom Cave trenches", "Long trench caves with ore"]]]];
+const L=[["Surface", [["Surface base and starter crate", "Your base area and the new player supply crate"], ["Broken bridge cave", "Two tier 0 crates, copper vein to the left"], ["Frog swamp cave", "Two crates behind latches, frogs"]]], ["Lush Cave (upper caves)", [["Key puzzle cave", "Key spawner and two crates"], ["Lush Cave landmarks", "Large and medium caves, centre points of interest"], ["Bear arena", "Bear boss, seven crates, drops the Bear Crate Key"]]], ["Mushroom Cave (lower caves)", [["Shark arena", "Shark boss, mushroom tower, boomshrooms"], ["Keycard cave", "Vault, Green Keycard, tier 1 crates"], ["Squid cave", "Four supply crates and a tool crate, squid nest"], ["Mushroom Cave trenches", "Long trench caves with ore"]]], ["Finished ores (all of it mined)", [["Copper finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Iron finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Clay finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Sand finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Sulfur finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Lead finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Coal finished", "3 ore blocks on the map from the generator, plus any in cave prefabs"]]]];
 const K='gd-daily';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 let st={day:today(),done:[]};
