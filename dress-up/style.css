@@ -53,3 +53,5 @@ h3{font-size:16px;letter-spacing:0;text-transform:none;color:var(--ink)}
   .status{margin-top:6px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 }
+
+.plain{list-style:none;margin:8px 0 18px;padding:0;display:grid;gap:6px}.plain li{line-height:1.45}.shoprow{display:flex;gap:12px;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding:8px 0}.amt{font-weight:700;color:var(--amber);white-space:nowrap;font-variant-numeric:tabular-nums}

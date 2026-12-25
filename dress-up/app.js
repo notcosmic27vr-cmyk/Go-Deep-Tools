@@ -1,7 +1,7 @@
 /* Wardrobe state, controls and pictures. The 3D model code (geo, init, paint, meshes) is inline in index.html and runs first. */
 const KEY = 'yeep-dress-up';
 const BODY0 = 'bodyColor_blue', EYE0 = 'eyeColor_yellow';
-const TABS = [['sets', 'Outfits'], ['pieces', 'Pieces'], ['hair', 'Hair'], ['color', 'Colours'], ['looks', 'Saved']];
+const TABS = [['sets', 'Outfits'], ['pieces', 'Pieces'], ['hair', 'Hair'], ['color', 'Colours'], ['shop', 'Shop'], ['looks', 'Saved']];
 const PIECE_SLOTS = [...CLOTH, 'zipper'];
 const NO_PRICE = 'Not on the tree';
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -73,6 +73,36 @@ function price() {
   return { total, cash, unpriced, parts };
 }
 
+
+/* ---------- shop: prices, paid bundles and what clashes ---------- */
+function shopPanel() {
+  const setOf = id => DATA.sets.find(s => s.ids.includes(id));
+  const priceOf = p => (setOf(p.id)?.tag) || p.tag || '';
+  const paid = DATA.sets.filter(s => usd(s.tag) !== null);
+  const rows = []; // [name, kind, coins]
+  DATA.sets.forEach(s => { const c = coins(s.tag); if (c !== null) rows.push([s.n, 'Outfit', c, s.ids.length + ' pieces']) });
+  DATA.pieces.forEach(p => { if (setOf(p.id)) return; const c = coins(p.tag); if (c !== null) rows.push([p.n, SLOTS[p.slot], c, '']) });
+  let csum = 0;
+  [['Fabric colours', DATA.colors.body], ['Eye colours', DATA.colors.eye]].forEach(([l, a]) => { const L = a.filter(c => c.p); if (L.length) { csum += L.reduce((t, c) => t + c.p, 0); rows.push([l, L.length + ' colours', L[0].p, L.map(c => c.n).join(', '), 1]) } });
+  const sum = rows.filter(r => !r[4]).reduce((t, r) => t + r[2], 0) + csum;
+  const none = [...DATA.sets.filter(s => usd(s.tag) === null && coins(s.tag) === null).map(s => [s.n, 'Outfit', s.ids.length + ' pieces']),
+    ...DATA.pieces.filter(p => !setOf(p.id) && !priceOf(p)).map(p => [p.n, SLOTS[p.slot], ''])];
+  /* pieces in different slots that use the same body spot */
+  const clash = {}; DATA.pieces.forEach(p => (p.z || []).forEach(z => (clash[z] = clash[z] || []).push(p)));
+  const lines = Object.values(clash).filter(L => new Set(L.map(p => p.slot)).size > 1).map(L => {
+    const by = {}; L.forEach(p => (by[p.slot] = by[p.slot] || []).push(p.n));
+    return `<li><b>${Object.keys(by).map(s => esc(SLOTS[s])).join(' and ')}</b> share a spot, so wearing one takes off the other. <span class="note">${Object.values(by).map(n => esc(n.join(', '))).join(' / ')}</span></li>`;
+  });
+  const row = r => `<li class="shoprow"><span><b>${esc(r[0])}</b> <span class="note">${esc(r[1])}${r[3] ? ', ' + esc(r[3]) : ''}</span></span><span class="amt">${r[4] ? 'each ' : ''}${r[2].toLocaleString()} coins</span></li>`;
+  return `<h3>Paid bundles</h3><p class="note">Bought with real money in the game store. These are not on the research tree.</p>`
+    + `<div class="grid big">${paid.map(s => card(`data-set="${s.id}"`, jpg(s.t), s.n, s.tag)).join('')}</div>`
+    + `<ul class="plain">${paid.map(s => `<li><b>${esc(s.n)}</b> <span class="note">includes ${s.ids.map(i => esc(PC[i].n.replace(s.n + ' ', ''))).join(', ')}</span></li>`).join('')}</ul>`
+    + `<h3>Coin prices</h3><ul class="plain shoplist">${rows.sort((x, y) => y[2] - x[2] || x[0].localeCompare(y[0])).map(row).join('')}</ul>`
+    + `<p class="note">Everything with a coin price adds up to ${sum.toLocaleString()} coins.</p>`
+    + `<h3>No price found</h3><p class="note">Not on the research tree, so the files give no price.</p><ul class="plain shoplist">${none.map(r => `<li class="shoprow"><span><b>${esc(r[0])}</b> <span class="note">${esc(r[1])}${r[2] ? ', ' + esc(r[2]) : ''}</span></span></li>`).join('')}</ul>`
+    + `<h3>What you can wear together</h3><ul class="plain"><li>One piece per slot. A new jacket replaces the old jacket.</li>${lines.join('')}</ul>`;
+}
+
 /* ---------- controls ---------- */
 const card = (attr, img, name, tag) => `<button class="it" ${attr}><img src="${img}" alt=""><b>${esc(name)}</b><small>${esc(tag)}</small></button>`;
 const jpg = t => 'data:image/jpeg;base64,' + t;
@@ -86,6 +116,7 @@ function panel() {
       + have.filter(s => filter === 'all' || filter === s).map(s => `<h3>${esc(SLOTS[s])}</h3><div class="grid">${DATA.pieces.filter(p => p.slot === s).map(p => card(`data-p="${p.id}"`, jpg(p.t), p.n, p.tag || '')).join('')}</div>`).join('');
   }
   else if (st.tab === 'hair') h = `<div class="grid">${DATA.pieces.filter(p => p.slot === 'hair').map(p => card(`data-p="${p.id}"`, jpg(p.t), p.n, p.tag || NO_PRICE)).join('')}</div><p class="note" style="margin-top:10px">Hair and hats share the head spot, so wearing one takes off the other, like in the game.</p>`;
+  else if (st.tab === 'shop') h = shopPanel();
   else if (st.tab === 'color') h = `<h3>Fabric</h3><div class="sw">${DATA.colors.body.map(c => swatch(`data-b="${c.id}"`, c)).join('')}</div><h3>Eyes</h3><div class="sw">${DATA.colors.eye.map(c => swatch(`data-e="${c.id}"`, c)).join('')}<button data-e="" style="--c:#1d3a9e"><i></i>Raw model<small>No eye colour</small></button></div>`;
   else h = looks.length ? `<div class="grid big">${looks.map((l, i) => `<div class="look">${card(`data-l="${i}"`, l.img, l.name, '')}<button class="del" data-d="${i}" aria-label="Delete ${esc(l.name)}">×</button></div>`).join('')}</div>`
     : `<p class="empty">No saved looks yet. Dress your Yeep, then press <b>Save look</b> to keep it here.</p>`;
