@@ -1,0 +1,98 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><style>.gd-back{margin-bottom:12px;display:flex;align-items:center;min-height:44px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#0b1117;border-bottom:2px solid #26364a;font:700 15px/1 Jaro,"Arial Narrow",Arial,sans-serif}.gd-back a{color:#e7eff6;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px}.gd-back a:hover{color:#ffb02e}.gd-back a:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}</style><nav class="gd-back" aria-label="Site"><a href="../">&larr; <img class="gd-logo" src="../assets/logo-tight.png" alt="Go Deep" width="34" height="22"> All tools</a></nav><script>if(window.top!==window){var n=document.querySelector(".gd-back");if(n)n.style.display="none"}</script>
+<title>Game mechanics</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta property="og:title" content="Game mechanics"><meta property="og:description" content="Unofficial fan tools for Yeeps Go Deep."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/mechanics/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Plain-language explainer of how the block-digging VR game Go Deep works: block hardness levels and which tool breaks what, hits to break, tool and weapon damage, hits to kill, durability, explosives, despawn timers, daily limits, loot chances and braincell cooldowns. Like a game wiki mechanics page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>@font-face{font-family:Quantico;src:url(../assets/Quantico-Regular.ttf) format("truetype");font-display:swap}@font-face{font-family:Jaro;src:url(../assets/Jaro-Regular.ttf) format("truetype");font-display:swap}html{font-synthesis:none}.gd-logo{height:22px;width:auto;display:block}</style>
+<style>
+:root{--bg:#0b1117;--panel:#121b24;--panel2:#18232e;--line:#26364a;--ink:#e7eff6;--mute:#93a6b8;--amber:#ffb02e;--disp:Jaro,"Arial Narrow",Arial,sans-serif;--body:Quantico,"Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 var(--body);padding-block:22px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:820px;margin:0 auto}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
+.sub{color:var(--mute);margin:8px 0 14px;max-width:64ch}
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:0;list-style:none}
+.toc a{display:inline-flex;align-items:center;min-height:40px;padding:2px 14px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.toc a:hover{border-color:var(--amber);color:var(--amber)}
+section{margin-top:28px;scroll-margin-top:12px}
+h2{font:700 25px/1.1 var(--disp);margin:0 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+.rule{background:var(--panel);border:2px solid var(--line);border-left:5px solid var(--amber);border-radius:10px;padding:10px 14px;margin:0 0 12px;max-width:68ch}
+.rule b{color:var(--amber)}
+.unk{color:var(--mute);font-size:14px}
+.unk::before{content:"Not in the files: ";font-weight:700;color:var(--ink)}
+.tabw{overflow-x:auto;background:var(--panel);border:2px solid var(--line);border-radius:12px;margin:0 0 12px}
+.tab{width:100%;border-collapse:collapse}
+.tab th,.tab td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+.tab th{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tab tr:last-child td{border-bottom:0}
+.tab td.n{font-variant-numeric:tabular-nums;color:var(--amber);font-weight:700}
+.tab td.nm{white-space:normal;min-width:8em}
+details{margin:0 0 12px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font:700 18px var(--disp);color:var(--amber);width:16px}
+details[open]>summary::before{content:"−"}
+.ex{color:var(--mute);font-size:14px}
+a{color:var(--amber)}
+.foot{color:var(--mute);font-size:13px;max-width:70ch;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<h1>Game mechanics</h1>
+<p class="sub">How the numbers on the other pages work, in plain words. Everything here is read from game build 0.1.7 (79). Where the files do not say, the page says so.</p>
+<ul class="toc"><li><a href="#hardness">Hardness</a></li><li><a href="#damage">Damage</a></li><li><a href="#durability">Durability</a></li><li><a href="#explosives">Explosives</a></li><li><a href="#despawn">Despawn</a></li><li><a href="#loot">Loot and daily caps</a></li><li><a href="#braincells">Braincells</a></li></ul>
+
+<section id="hardness"><h2>Hardness</h2>
+<p class="rule"><b>The rule:</b> every block has a hardness from 1 to 4. Every tool has a max hardness. A tool can break a block only if its max hardness is at least the block's hardness. A tool that is too weak does not break it.</p>
+<p>So a Wooden Pickaxe (max 1) cannot mine copper (hardness 2), and you need an Iron Pickaxe (max 4) for coal, lead and sulfur.</p>
+<div class="tabw"><table class="tab"><thead><tr><th>Hardness</th><th>Lowest tool</th><th>Examples</th></tr></thead><tbody><tr><td class="n">1</td><td class="nm">Wooden Pickaxe</td><td class="nm">Wheat crop (grown), Small plants, ferns, flowers, Bushes, cattails, light plants, Surface mushrooms, Small rocks, Large rocks and slabs…</td></tr><tr><td class="n">2</td><td class="nm">Stone Pickaxe or Axe</td><td class="nm">Copper ore, Sand, Lush Cave small rocks, Lush Cave large rocks, Cave mushrooms (small), Mushroom Cave walls…</td></tr><tr><td class="n">3</td><td class="nm">Bronze Pickaxe, Axe or Hoe</td><td class="nm">Clay, Iron ore, Mushroom sapling, Mushroom sprig and stump, Mushroom tree</td></tr><tr><td class="n">4</td><td class="nm">Iron Pickaxe, Axe or Sledge Hammer</td><td class="nm">Coal ore, Lead ore, Sulfur ore</td></tr></tbody></table></div>
+<div class="tabw"><table class="tab"><thead><tr><th>Tool</th><th>Max hardness</th><th>Axe bonus</th></tr></thead><tbody><tr><td class="nm">Wooden Pickaxe</td><td class="n">1</td><td class="n">–</td></tr><tr><td class="nm">Stone Pickaxe</td><td class="n">2</td><td class="n">–</td></tr><tr><td class="nm">Stone Axe</td><td class="n">2</td><td class="n">2</td></tr><tr><td class="nm">Bronze Pickaxe</td><td class="n">3</td><td class="n">–</td></tr><tr><td class="nm">Colony Pickaxe</td><td class="n">3</td><td class="n">–</td></tr><tr><td class="nm">Bronze Axe</td><td class="n">3</td><td class="n">4</td></tr><tr><td class="nm">Bronze Hoe</td><td class="n">3</td><td class="n">–</td></tr><tr><td class="nm">Iron Pickaxe</td><td class="n">4</td><td class="n">–</td></tr><tr><td class="nm">Iron Axe</td><td class="n">4</td><td class="n">8</td></tr><tr><td class="nm">Sledge Hammer</td><td class="n">4</td><td class="n">–</td></tr></tbody></table></div>
+<p><b>Hits to break</b> is the base number read from each block. Axes have a bonus (Stone 2, Bronze 4, Iron 8) that applies to trees, logs, plants and mushrooms.</p>
+<p class="unk">How the axe bonus changes the hit count, and what plain dirt and terrain need. The tables show base hits.</p>
+<details><summary>Every block: hardness and hits</summary><div class="tabw"><table class="tab"><thead><tr><th>Block</th><th>Hardness</th><th>Hits</th></tr></thead><tbody><tr><td class="nm">Wheat crop (grown)</td><td class="n">1</td><td class="n">1</td></tr><tr><td class="nm">Small plants, ferns, flowers</td><td class="n">1</td><td class="n">3</td></tr><tr><td class="nm">Bushes, cattails, light plants</td><td class="n">1</td><td class="n">6</td></tr><tr><td class="nm">Surface mushrooms</td><td class="n">1</td><td class="n">3</td></tr><tr><td class="nm">Small rocks</td><td class="n">1</td><td class="n">3 to 6</td></tr><tr><td class="nm">Large rocks and slabs</td><td class="n">1</td><td class="n">12</td></tr><tr><td class="nm">Oak and pine sapling</td><td class="n">1</td><td class="n">4</td></tr><tr><td class="nm">Wood debris</td><td class="n">1</td><td class="n">4</td></tr><tr><td class="nm">Oak and pine sprig</td><td class="n">1</td><td class="n">8</td></tr><tr><td class="nm">Stump and fallen log</td><td class="n">1</td><td class="n">8</td></tr><tr><td class="nm">Oak and pine tree</td><td class="n">1</td><td class="n">16</td></tr><tr><td class="nm">Copper ore</td><td class="n">2</td><td class="n">3</td></tr><tr><td class="nm">Sand</td><td class="n">2</td><td class="n">3</td></tr><tr><td class="nm">Lush Cave small rocks</td><td class="n">2</td><td class="n">3 to 6</td></tr><tr><td class="nm">Lush Cave large rocks</td><td class="n">2</td><td class="n">12</td></tr><tr><td class="nm">Cave mushrooms (small)</td><td class="n">2</td><td class="n">3</td></tr><tr><td class="nm">Mushroom Cave walls</td><td class="n">2</td><td class="n">8 to 32</td></tr><tr><td class="nm">Mushroom Cave floors</td><td class="n">2</td><td class="n">16 to 48</td></tr><tr><td class="nm">Clay</td><td class="n">3</td><td class="n">3</td></tr><tr><td class="nm">Iron ore</td><td class="n">3</td><td class="n">3</td></tr><tr><td class="nm">Mushroom sapling</td><td class="n">3</td><td class="n">16</td></tr><tr><td class="nm">Mushroom sprig and stump</td><td class="n">3</td><td class="n">32</td></tr><tr><td class="nm">Mushroom tree</td><td class="n">3</td><td class="n">64</td></tr><tr><td class="nm">Coal ore</td><td class="n">4</td><td class="n">3</td></tr><tr><td class="nm">Lead ore</td><td class="n">4</td><td class="n">3</td></tr><tr><td class="nm">Sulfur ore</td><td class="n">4</td><td class="n">3</td></tr></tbody></table></div></details>
+</section>
+
+<section id="damage"><h2>Damage and hits to kill</h2>
+<p class="rule"><b>The rule:</b> the game stores damage as a multiplier. Damage = multiplier × 25, the game's base hit. Hits to kill = health ÷ damage, rounded up.</p>
+<p class="ex">Example: the Iron Sword has multiplier 2, so it does 50. A Chicken has 50 health, so 1 hit. An Alpaca has 200 health, so 4 hits. The Bronze Sword is multiplier 1, so 25 damage: 2 hits for a Chicken, 8 for an Alpaca. An Iron Pickaxe is 0.75, so 18.75 damage.</p>
+<p class="unk">Armor, critical hits and knockback are not counted in any hits-to-kill number on this site.</p>
+<p>Search any mob or item on the <a href="../stats/">stats page</a> to see its health or damage and the hits it takes.</p>
+</section>
+
+<section id="durability"><h2>Durability</h2>
+<p>Every tool and weapon has a durability number saved on the item, for example Wooden Pickaxe 128, Stone 256, Bronze 512 and Iron 1024. It is the amount the item has before it is used up.</p>
+<p class="unk">How much one swing, hit or block uses.</p>
+</section>
+
+<section id="explosives"><h2>Explosives</h2>
+<p>Each explosive has a blast size. The blast size sets both the damage and the radius. The damage listed is the value at the center.</p>
+<p class="unk">How damage drops off with distance, and the blast size of a Bomb Arrow after it lands. A direct hit from a Bomb Arrow is 75.</p>
+<p>Numbers for every explosive are on the Explosives tab of the <a href="../stats/">stats page</a>.</p>
+</section>
+
+<section id="despawn"><h2>Despawn timers</h2>
+<p>Things that drop or spawn in the world have a lifetime saved in their prefab. The numbers look like seconds, so 1800 is 30 minutes. Bear and Shark have no fixed lifetime, only a 30 second expire value.</p>
+<p class="unk">The unit, and whether the clock starts when the thing spawns, dies or is dropped. Items with no timer in their prefab may use a default I could not read.</p>
+<p>The list is on the Despawn tab of the <a href="../stats/">stats page</a>.</p>
+</section>
+
+<section id="loot"><h2>Loot chances and daily caps</h2>
+<p class="rule"><b>The rule:</b> a chance is the game's own number, per crate, pot, kill, deposit or harvest, and means the chance of getting at least one of that item.</p>
+<p>Some lines drop together as one bundle and share a single roll. Plain terrain you dig is not in the loot data.</p>
+<p>A loot table can have a daily cap, shown as "Capped at N a day". The cap is stored with the loot table, so every source that uses that table shares it: all iron deposits, all frogs and crabs, all pots of one kind.</p>
+<p class="unk">Whether a cap counts per player or per world, whether it counts drops or items, and the game's daily reset time. The <a href="../daily/">daily checklist</a> uses midnight where you are.</p>
+<p>Ore placed on each map is a fixed count: Copper 32, Iron 32, Clay 32, Sand 16, Sulfur 16, Lead 16 and Coal 3, plus 41 pots. Coal is only 3 blocks, about one small vein. Ore inside cave files comes on top of this. See <a href="../locations/">Locations</a> and <a href="../drop-odds/">Drop odds</a>.</p>
+</section>
+
+<section id="braincells"><h2>Braincells</h2>
+<p>Braincells are the research currency. Random drops from breaking blocks, ores, pots and killing mobs use a base chance. The game's own note says a manager also checks eligibility, a cooldown and a time-based chance adjustment, so doing the same thing over and over likely pays less than the table shows.</p>
+<p>The daily reward is 100 braincells, with a cooldown counter in the game.</p>
+<p class="unk">The cooldown lengths and how the adjustment works. "Daily" suggests 24 hours, but I cannot tell if it counts from your last claim or resets at a set time.</p>
+<p>All sources are on the <a href="../braincells/">braincell guide</a>.</p>
+</section>
+
+<p class="foot">Unofficial fan project, not made by the game's developers. Read from game build 0.1.7 (79). Missing a mechanic? Send it through the suggestions form on the home page.</p>
+</main>
+</body></html>
