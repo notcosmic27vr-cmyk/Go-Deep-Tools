@@ -174,12 +174,14 @@ Object.keys(SD.i).forEach(k=>{if(!E[k])E[k]={n:SD.i[k].n,t:'Item'};if(SD.ic[k]&&
 const dmg=k=>SD.dm[k]*BASE,opts=k=>(SD.dk[k]||[]).map(([l,x])=>({l,d:dmg(x)}));
 const TH={};SD.th.forEach(x=>TH[x[1]]=x);
 const sp=(v,l)=>`<div class="sp"><b>${v}</b><span>${l}</span></div>`;
+const PR={armor_bronze_chest:[0.20833333,'Chest'],armor_bronze_arms:[0.125,'Arms']},pc=v=>String(Math.round(v*1000)/10)+'%';
 function statsHtml(id){
   const it=SD.i[id];if(!it)return '';
   const o=opts(id),p=[],th=TH[id],ex=SD.ex[id];
   p.push(sp(it.t,'Category'));
   o.forEach(x=>p.push(sp(num(x.d),o.length>1||x.l!=='Hit'?x.l+' damage':'Damage')));
   if(ex){p.push(sp(num(ex.r),'Blast radius'));if(ex.f&&ex.f!=='?')p.push(sp(esc(ex.f),'Fuse'))}
+  if(PR[id]){p.push(sp(PR[id][1],'Worn on'));p.push(sp(pc(PR[id][0]),'Max damage absorbed'))}
   if(it.d)p.push(sp(it.d,'Durability'));
   if(it.f)p.push(sp(it.f,'Fuel value'));
   p.push(sp(it.s?'Yes':'No','Stacks'));
@@ -187,6 +189,7 @@ function statsHtml(id){
   if(th)p.push(sp(th[2],'Max block hardness'));
   let h=`<div class="sg">${p.join('')}</div>`;
   if(SD.note[id])h+=`<p class="mm">${esc(SD.note[id])}</p>`;
+  if(PR[id])h+=`<p class="mm"><b>What it does:</b> while you wear it, this piece absorbs up to ${pc(PR[id][0])} of the damage dealt to you. The game calls this its maximum protection, where 0 is none and 1 is all. It starts with ${it.d} durability. Each piece uses its own body slot.</p><p class="mm">Not in the files: how the pieces add up when worn together, and how durability wears down when you take a hit. A bronze helmet exists in the game files (26.4%), but it is not in the item folder, so I don't know if it can be obtained.</p>`;
   if(o.length){
     h+=`<details><summary>Hits to kill</summary><div class="scroll"><table><thead><tr><th>Mob</th><th class="n">Health</th>${o.map(x=>`<th class="n">${o.length>1?esc(x.l):'Hits'}</th>`).join('')}</tr></thead><tbody>`+
       SD.mobs.slice().sort((a,b)=>a[1]-b[1]).map(m=>`<tr><td>${esc(m[0])}</td><td class="n">${m[1]}</td>${o.map(x=>`<td class="n">${Math.ceil(m[1]/x.d)}</td>`).join('')}</tr>`).join('')+`</tbody></table></div><p class="mm">Health divided by damage, rounded up. Armor, crits and knockback are not counted.</p></details>`}

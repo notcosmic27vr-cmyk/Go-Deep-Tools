@@ -42,7 +42,7 @@ a{color:var(--amber)}
 <main>
 <h1>Game mechanics</h1>
 <p class="sub">How the numbers on the other pages work, in plain words. Everything here is read from game build 0.1.7 (79). Where the files do not say, the page says so.</p>
-<ul class="toc"><li><a href="#hardness">Hardness</a></li><li><a href="#damage">Damage</a></li><li><a href="#durability">Durability</a></li><li><a href="#explosives">Explosives</a></li><li><a href="#despawn">Despawn</a></li><li><a href="#loot">Loot and daily caps</a></li><li><a href="#braincells">Braincells</a></li></ul>
+<ul class="toc"><li><a href="#hardness">Hardness</a></li><li><a href="#damage">Damage</a></li><li><a href="#armor">Armor</a></li><li><a href="#durability">Durability</a></li><li><a href="#explosives">Explosives</a></li><li><a href="#despawn">Despawn</a></li><li><a href="#loot">Loot and daily caps</a></li><li><a href="#braincells">Braincells</a></li></ul>
 
 <section id="hardness"><h2>Hardness</h2>
 <p class="rule"><b>The rule:</b> every block has a hardness from 1 to 4. Every tool has a max hardness. A tool can break a block only if its max hardness is at least the block's hardness. A tool that is too weak does not break it.</p>
@@ -60,6 +60,13 @@ a{color:var(--amber)}
 <p class="ex">Example: the Iron Sword has multiplier 2, so it does 50. A Chicken has 50 health, so 1 hit. An Alpaca has 200 health, so 4 hits. The Bronze Sword is multiplier 1, so 25 damage: 2 hits for a Chicken, 8 for an Alpaca. An Iron Pickaxe is 0.75, so 18.75 damage.</p>
 <p class="unk">Armor, critical hits and knockback are not counted in any hits-to-kill number on this site.</p>
 <p>Search any mob or item on the <a href="../stats/">stats page</a> to see its health or damage and the hits it takes.</p>
+</section>
+
+<section id="armor"><h2>Armor</h2>
+<p class="rule"><b>The rule:</b> each armor piece has a damage protection value. While you wear it, the piece absorbs up to that share of the damage dealt to you. 0 means none and 1 means all.</p>
+<div class="tabw"><table class="tab"><thead><tr><th>Piece</th><th>Worn on</th><th>Max damage absorbed</th><th>Durability</th></tr></thead><tbody><tr><td class="nm">Bronze Chestplate</td><td class="nm">Chest</td><td class="n">20.8%</td><td class="n">1000</td></tr><tr><td class="nm">Bronze Gauntlets</td><td class="nm">Arms</td><td class="n">12.5%</td><td class="n">1000</td></tr></tbody></table></div>
+<p class="ex">Example: a hit of 40 damage on you, with only the chestplate on, has up to 20.8% absorbed, which is about 8.3, so you take about 31.7.</p>
+<p class="unk">How several pieces add up when worn together, and how durability wears down when you are hit. A bronze helmet is in the game files at 26.4%, but it is not in the item folder, so I do not know if it can be obtained. Armor is not counted in any hits-to-kill number on this site, since those are about damage you deal.</p>
 </section>
 
 <section id="durability"><h2>Durability</h2>

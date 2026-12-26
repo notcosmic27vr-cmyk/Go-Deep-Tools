@@ -244,6 +244,9 @@ function renderMobs() {
 /* ---------- items ---------- */
 const TYPES = ['All', 'Melee', 'Ranged', 'Ammo', 'Explosive', 'Tool', 'Armor', 'Resource', 'Key', 'Token', 'Other', 'Removed'];
 let typeSel = 'All';
+const RESKIN = { pickaxe_bronze_colony: 'pickaxe_bronze', spear_bronze_mineStaff: 'spear_bronze' };
+const ALSO = {}; Object.keys(RESKIN).forEach(k => { const r = DATA.items.find(x => x.k === k); if (r) (ALSO[RESKIN[k]] = ALSO[RESKIN[k]] || []).push(r.n) });
+const PROT = { armor_bronze_chest: [0.20833333, 'Chest'], armor_bronze_arms: [0.125, 'Arms'] };
 function itemCard(it, open) {
   const li = el('li', 'card'); li.dataset.k = 'i:' + it.k;
   const h = el('div', 'head'); const t = el('div');
@@ -251,6 +254,7 @@ function itemCard(it, open) {
   t.append(nm, el('div', 'type', it.t)); h.append(pic(it), t); li.append(h);
   const st = el('div', 'stats');
   opts(it).forEach(o => st.append(pill(num(o.d), opts(it).length > 1 || o.l !== 'Hit' ? o.l + ' damage' : 'Damage')));
+  if (PROT[it.k]) { st.append(pill(PROT[it.k][1], 'Worn on')); st.append(pill(Math.round(PROT[it.k][0] * 1000) / 10 + '%', 'Max damage absorbed')) }
   if (it.d) st.append(pill(String(it.d), 'Durability'));
   if (it.f) st.append(pill(String(it.f), 'Fuel'));
   if (!it.x && it.s) st.append(pill('Stacks', 'Inventory'));
@@ -260,6 +264,8 @@ function itemCard(it, open) {
   li.append(st);
   if (!it.x) { const wl = el('p', 'note'); const wa = el('a', 'xl', 'Open the wiki page: recipe and how to get it'); wa.href = WIKI + encodeURIComponent(it.k); wl.append(wa); li.append(wl) }
   if (DATA.note[it.k]) li.append(el('p', 'note', DATA.note[it.k]));
+  if (ALSO[it.k]) li.append(el('p', 'note', 'Same numbers as the ' + ALSO[it.k].join(' and ') + ' (reskin).'));
+  if (PROT[it.k]) li.append(el('p', 'note', 'While worn, it absorbs up to ' + Math.round(PROT[it.k][0] * 1000) / 10 + '% of the damage dealt to you. Not in the files: how pieces add up and how durability wears down.'));
   if (it.x) li.append(el('p', 'note', 'In build 0.0.17, not in 0.1.7.'));
   const o = opts(it);
   if (o.length) {
@@ -283,7 +289,7 @@ function itemCard(it, open) {
 }
 function renderItems() {
   const q = $('qi').value.trim().toLowerCase(), s = $('si').value;
-  let l = DATA.items.filter(it => (typeSel === 'All' ? !it.x : typeSel === 'Removed' ? it.x : (it.t === typeSel && !it.x)) && (!q || it.n.toLowerCase().includes(q) || it.k.toLowerCase().includes(q)));
+  let l = DATA.items.filter(it => (typeSel === 'All' ? !it.x : typeSel === 'Removed' ? it.x : (it.t === typeSel && !it.x)) && !RESKIN[it.k] && (!q || it.n.toLowerCase().includes(q) || it.k.toLowerCase().includes(q) || (ALSO[it.k] || []).some(n => n.toLowerCase().includes(q))));
   const cmp = { n: (a, b) => a.n.localeCompare(b.n), dmg: (a, b) => best(b) - best(a) || a.n.localeCompare(b.n), dur: (a, b) => (b.d || 0) - (a.d || 0) || a.n.localeCompare(b.n), t: (a, b) => a.t.localeCompare(b.t) || a.n.localeCompare(b.n) }[s];
   l.sort(cmp);
   const g = $('gi'); g.textContent = ''; l.forEach(it => g.append(itemCard(it))); mount(g);
@@ -380,7 +386,7 @@ function renderSearch() {
   $('tabarea').hidden = !!q; box.hidden = !q; $('gx').hidden = !q;
   if (!q) return;
   const ms = DATA.mobs.map(m => ({ m, s: score(m.n, '', q) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s);
-  const its = DATA.items.map(it => ({ it, s: score(it.n, it.k, q) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.it.n.localeCompare(b.it.n));
+  const its = DATA.items.filter(it => !RESKIN[it.k]).map(it => ({ it, s: Math.min(score(it.n, it.k, q), ...(ALSO[it.k] || []).map(n => score(n, '', q))) })).filter(x => x.s < 9).sort((a, b) => a.s - b.s || a.it.n.localeCompare(b.it.n));
   box.textContent = '';
   if (!ms.length && !its.length) { box.append(el('p', 'empty', 'Nothing matches "' + $('gq').value.trim() + '". Try part of a name, like "sword" or "bear".')); return }
   const few = ms.length + its.length <= 3;
