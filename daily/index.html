@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><style>.gd-back{margin-bottom:12px;display:flex;align-items:center;min-height:44px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#0b1117;border-bottom:2px solid #26364a;font:700 15px/1 Jaro,"Arial Narrow",Arial,sans-serif}.gd-back a{color:#e7eff6;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px}.gd-back a:hover{color:#ffb02e}.gd-back a:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}</style><nav class="gd-back" aria-label="Site"><a href="../">&larr; <img class="gd-logo" src="../assets/logo-tight.png" alt="Go Deep" width="34" height="22"> All tools</a></nav><script>if(window.top!==window){var n=document.querySelector(".gd-back");if(n)n.style.display="none"}</script>
-<title>Daily location checklist</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta property="og:title" content="Daily location checklist"><meta property="og:description" content="Unofficial fan tools for Yeeps Go Deep."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/daily/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>Daily checklist</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta property="og:title" content="Daily checklist"><meta property="og:description" content="Unofficial fan tools for Yeeps Go Deep."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/daily/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="A daily checklist for the VR game Go Deep: tick off which caves, arenas and points of interest you have visited today. The ticks clear themselves on a new day. Also called a daily run tracker or route checklist.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>@font-face{font-family:Quantico;src:url(../assets/Quantico-Regular.ttf) format("truetype");font-display:swap}@font-face{font-family:Jaro;src:url(../assets/Jaro-Regular.ttf) format("truetype");font-display:swap}html{font-synthesis:none}.gd-logo{height:22px;width:auto;display:block}</style>
@@ -71,35 +71,53 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 .cl label{display:flex;gap:12px;align-items:center;flex:1 1 0;min-width:0;cursor:pointer;min-height:44px}
 .cl input{width:22px;height:22px;accent-color:#ffb02e;flex:none}
 .cl .t{min-width:0}.cl .t b{display:block}.cl .t span{color:var(--mute);font-size:13px;overflow-wrap:anywhere}
-.cl li.done{border-color:var(--teal)}.cl li.done .t b{color:var(--mute);text-decoration:line-through}
+.cl li.done{border-color:var(--teal)}
+.cl li{position:relative;flex-wrap:wrap;gap:4px 12px}
+.cl li.has label{flex:1 1 100%}
+.ctr{display:flex;align-items:center;gap:6px;margin-left:34px;padding:0 0 8px}
+.ctr button{min-width:44px;min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--panel2);color:var(--ink);font:700 16px var(--body);cursor:pointer}
+.ctr button:hover{border-color:var(--amber)}
+.ctr .v{min-width:64px;text-align:center;font:700 15px var(--body);font-variant-numeric:tabular-nums}
+.cl li.done .ctr .v{color:var(--teal)}
+.pb{position:absolute;left:0;bottom:0;height:3px;background:var(--amber);border-radius:0 0 8px 8px;max-width:100%}
+.cl li.done .pb{background:var(--teal)}.cl li.done .t b{color:var(--mute);text-decoration:line-through}
 </style>
 <main>
-<h1>Daily location checklist</h1>
-<p class="sub">Tick each place you have been to today, and each ore once you have mined all of it. Ticks stay on this device and clear on their own when the date changes.</p>
+<h1>Daily checklist</h1>
+<p class="sub">Tick off today’s places, daily rewards, kills, pots, crates and ores. Items with a counter tick themselves when you reach the daily cap. Ticks stay on this device and clear on their own when the date changes.</p>
 <div class="top"><div><b id="n" style="font:700 22px var(--disp)">0 / 0</b> <span class="sub" id="d" style="margin:0"></span></div><button class="rs" id="rs">Clear today</button></div>
 <div class="bar"><i id="f"></i></div>
 <div id="c"></div>
 <p class="foot">The game's own daily reset time is not in the files, so this uses midnight where you are. Place details are on the <a href="../places/#locations" target="_top">Locations</a> page.</p>
 </main>
 <script>
-const L=[["Surface", [["Surface base and starter crate", "Your base area and the new player supply crate"], ["Broken bridge cave", "Two tier 0 crates, copper vein to the left"], ["Frog swamp cave", "Two crates behind latches, frogs"]]], ["Lush Cave (upper caves)", [["Key puzzle cave", "Key spawner and two crates"], ["Lush Cave landmarks", "Large and medium caves, centre points of interest"], ["Bear arena", "Bear boss, seven crates, drops the Bear Crate Key"]]], ["Mushroom Cave (lower caves)", [["Shark arena", "Shark boss, mushroom tower, boomshrooms"], ["Keycard cave", "Vault, Green Keycard, tier 1 crates"], ["Squid cave", "Four supply crates and a tool crate, squid nest"], ["Mushroom Cave trenches", "Long trench caves with ore"]]], ["Finished ores (all of it mined)", [["Copper finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Iron finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Clay finished", "32 ore blocks on the map from the generator, plus any in cave prefabs"], ["Sand finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Sulfur finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Lead finished", "16 ore blocks on the map from the generator, plus any in cave prefabs"], ["Coal finished", "3 ore blocks on the map from the generator, plus any in cave prefabs"]]]];
+const L=[["Daily rewards", [["Claim daily braincells", "Claim 100 braincells once a day. The wait time is not in the game files."], ["Buttcoin quests", "Tick when done. Quests are not in the game files, so I have no details on them."]]],["Surface", [["Surface base and starter crate", "Your base area and the new player supply crate"], ["Broken bridge cave", "Two tier 0 crates, copper vein to the left"], ["Frog swamp cave", "Two crates behind latches, frogs"]]], ["Lush Cave (upper caves)", [["Key puzzle cave", "Key spawner and two crates"], ["Lush Cave landmarks", "Large and medium caves, centre points of interest"], ["Bear arena", "Bear boss, seven crates, drops the Bear Crate Key"]]], ["Mushroom Cave (lower caves)", [["Shark arena", "Shark boss, mushroom tower, boomshrooms"], ["Keycard cave", "Vault, Green Keycard, tier 1 crates"], ["Squid cave", "Four supply crates and a tool crate, squid nest"], ["Mushroom Cave trenches", "Long trench caves with ore"]]], ["Kills (loot stops at the daily cap)", [["Bear kills", "Boss. Loot is capped at 5 a day.", 5], ["Shark kills", "Boss. Loot is capped at 5 a day.", 5], ["Chicken kills", "Loot is capped at 50 a day.", 50], ["Alpaca kills", "Loot is capped at 25 a day.", 25], ["Crab, frog and spider kills", "They drop soil. Loot is capped at 25 a day.", 25], ["Jellyfish kills", "Loot is capped at 25 a day.", 25]]], ["Pots and crates (daily caps)", [["Pots smashed", "Loot is capped at 41 a day.", 41], ["Supply crates (tier 0)", "Capped at 9 a day.", 9], ["Tool crates (tier 0)", "Capped at 4 a day.", 4], ["Weapon crates (tier 0)", "Capped at 3 a day.", 3], ["Supply crate (tier 1)", "Capped at 1 a day.", 1], ["Tool crates (tier 1)", "Capped at 2 a day.", 2], ["Weapon crate (tier 1)", "Capped at 1 a day.", 1], ["Locked bear-arena crate", "Capped at 1 a day.", 1]]], ["Finished ores (all of it mined)", [["Copper finished", "32 ore deposits a day. The cap is shared by every source, cave structures included"], ["Iron finished", "32 ore deposits a day. The cap is shared by every source, cave structures included"], ["Clay finished", "32 ore deposits a day. The cap is shared by every source, cave structures included"], ["Sand finished", "16 ore deposits a day. The cap is shared by every source, cave structures included"], ["Sulfur finished", "16 ore deposits a day. The cap is shared by every source, cave structures included"], ["Lead finished", "16 ore deposits a day. The cap is shared by every source, cave structures included"], ["Coal finished", "3 ore deposits a day. The cap is shared by every source, cave structures included"]]]];
 const K='gd-daily';
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-let st={day:today(),done:[]};
+let st={day:today(),done:[],cnt:{}};
 try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.day===today())st=s}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
 const all=L.flatMap(g=>g[1]);
+function cap(p){return p[2]||(/ finished$/.test(p[0])?parseInt(p[1]):0)}
+function setN(k,tot,n){n=Math.max(0,n);st.cnt[k]=n;st.done=n>=tot?[...st.done.filter(x=>x!==k),k]:st.done.filter(x=>x!==k);save();draw()}
 function draw(){
-if(st.day!==today()){st={day:today(),done:[]};save()}
+if(st.day!==today()){st={day:today(),done:[],cnt:{}};save()}if(!st.cnt)st.cnt={};
 const c=document.getElementById('c');c.innerHTML='';
 L.forEach(g=>{const h=document.createElement('div');h.className='grp';h.textContent=g[0];const ul=document.createElement('ul');ul.className='cl';
-g[1].forEach(p=>{const d=st.done.includes(p[0]);const li=document.createElement('li');if(d)li.className='done';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=d;cb.onchange=()=>{st.done=cb.checked?[...st.done,p[0]]:st.done.filter(x=>x!==p[0]);save();draw()};const t=document.createElement('span');t.className='t';const b=document.createElement('b');b.textContent=p[0];const s=document.createElement('span');s.textContent=p[1];t.append(b,s);lb.append(cb,t);li.append(lb);ul.append(li)});
+g[1].forEach(p=>{const d=st.done.includes(p[0]);const li=document.createElement('li');if(d)li.className='done';const lb=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=d;cb.onchange=()=>{const tt=cap(p);if(tt)st.cnt[p[0]]=cb.checked?Math.max(tt,st.cnt[p[0]]||0):0;st.done=cb.checked?[...st.done.filter(x=>x!==p[0]),p[0]]:st.done.filter(x=>x!==p[0]);save();draw()};const t=document.createElement('span');t.className='t';const b=document.createElement('b');b.textContent=p[0];const s=document.createElement('span');s.textContent=p[1];t.append(b,s);lb.append(cb,t);li.append(lb);
+const tot=cap(p);
+if(tot){li.classList.add('has');const n=st.cnt[p[0]]||0;const ct=document.createElement('div');ct.className='ctr';
+const mk=(txt,lab,dv)=>{const x=document.createElement('button');x.type='button';x.textContent=txt;x.setAttribute('aria-label',lab+' '+p[0].replace(' finished',''));x.onclick=()=>setN(p[0],tot,(st.cnt[p[0]]||0)+dv);return x};
+const v=document.createElement('span');v.className='v';v.textContent=n+' / '+tot;
+ct.append(mk('−','Remove one',-1),v,mk('+','Add one',1),mk('+5','Add five',5));li.append(ct);
+const bar=document.createElement('i');bar.className='pb';bar.style.width=Math.min(100,100*n/tot)+'%';li.append(bar)}
+ul.append(li)});
 c.append(h,ul)});
 const k=st.done.filter(x=>all.some(p=>p[0]===x)).length;
 document.getElementById('n').textContent=k+' / '+all.length;
 document.getElementById('f').style.width=(100*k/all.length)+'%';
 document.getElementById('d').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
-document.getElementById('rs').onclick=()=>{st.done=[];save();draw()};
+document.getElementById('rs').onclick=()=>{st.done=[];st.cnt={};save();draw()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)draw()});
 draw();
 </script>
