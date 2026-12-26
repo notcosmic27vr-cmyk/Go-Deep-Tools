@@ -208,4 +208,34 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 const h0=fromHash();if(h0&&E[h0])go(h0,false);
 })();
 </script>
+<style id="wiki-dark">
+:root,:root[data-theme="light"],:root[data-theme="dark"]{--bg:#0b1117;--card:#121b24;--ink:#e7eff6;--mute:#8da1b4;--line:#26364a;--acc:#ffb02e;--res:#ffb02e;--slot:#18232e;--slotb:#2c4057;--ok:#7fcf84;--b0:#2c2a20;--b1:#262c31;--b2:#33291f;--b3:#202b37;--b4:#1c313a;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:Quantico,"Helvetica Neue",Arial,sans-serif}
+h1,h2,h3{font-family:Jaro,"Arial Narrow",Arial,sans-serif;letter-spacing:.01em}
+h1{color:var(--ink)}
+.find input,.find .bar input{background:var(--card);color:var(--ink);border-color:var(--slotb)}
+.cb{background:var(--acc)!important;color:#1b1303!important;border-color:var(--acc)!important}
+#wiki-browse{display:grid;gap:18px;margin-top:6px}
+#wiki-browse h2{font-size:20px;margin:0 0 8px;color:var(--ink)}
+#wiki-browse .ct{color:var(--mute);font-family:Quantico,sans-serif;font-size:13px;margin-left:6px}
+#wiki-browse .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+#wiki-browse .g button{display:flex;align-items:center;gap:8px;min-width:0;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:5px 8px 5px 5px;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+#wiki-browse .g button:hover{border-color:var(--acc)}
+#wiki-browse .g img,#wiki-browse .g .sq{width:30px;height:30px;flex:none;object-fit:contain}
+#wiki-browse .g span.t{min-width:0;overflow-wrap:anywhere}
+#wiki-browse details>summary{cursor:pointer;font:700 20px/1.2 Jaro,"Arial Narrow",Arial,sans-serif;margin-bottom:8px}
+</style>
+<script>
+(function(){
+const TY={"arrow_bomb":"Ammo","arrow_grappling":"Ammo","arrow_iron":"Ammo","arrow_stone":"Ammo","assaultRifle":"Ranged","assaultRifleMagazine":"Ammo","axe_bronze":"Tool","axe_iron":"Tool","axe_stone":"Tool","boomshroomBomb":"Explosive","bow":"Ranged","bucket_bronze":"Other","club_wooden":"Melee","craftingHammer_tier0":"Other","craftingHammer_tier1":"Other","craftingHammer_tier2":"Other","craftingHammer_tier3":"Other","craftingHammer_tier4":"Other","crossbow":"Ranged","explosiveGrenade":"Explosive","explosiveKeg":"Explosive","handheldRadio":"Other","hoe_bronze":"Tool","InGameCamera":"Other","key_lootCrate_bear":"Key","key_newPlayerSupplyCrate":"Key","keycard_green":"Key","marshmallow":"Other","meritToken_tier0":"Token","meritToken_tier1":"Token","meritToken_tier2":"Token","meritToken_tier3":"Token","meritToken_tier4":"Token","musket":"Ranged","musketball":"Ammo","pickaxe_bronze":"Tool","pickaxe_bronze_colony":"Tool","pickaxe_iron":"Tool","pickaxe_stone":"Tool","pickaxe_wooden":"Tool","playerHead":"Other","playerHeart":"Other","resource_blackPowder":"Resource","resource_brick":"Resource","resource_charcoal":"Resource","resource_clay":"Resource","resource_cloth":"Resource","resource_coal":"Resource","resource_glass":"Resource","resource_ingot_bronze":"Resource","resource_ingot_iron":"Resource","resource_ingot_lead":"Resource","resource_nugget_iron":"Resource","resource_nugget_lead":"Resource","resource_ore_copper":"Resource","resource_ore_iron":"Resource","resource_ore_lead":"Resource","resource_ore_sulfur":"Resource","resource_sand":"Resource","resource_smelted_sulfur":"Resource","resource_smoothStone":"Resource","resource_soil":"Resource","resource_stick":"Resource","resource_stone":"Resource","resource_string":"Resource","resource_wheat":"Resource","resource_wood":"Resource","rifleRound":"Ammo","skewerStick":"Melee","sledgeHammer":"Tool","spear_bronze":"Melee","spear_bronze_mineStaff":"Melee","spear_stone":"Melee","spear_wooden":"Melee","sword_bronze":"Melee","sword_iron":"Melee","tagFlag":"Other","armor_bronze_arms":"Armor","armor_bronze_chest":"Armor"};const cats={};Object.keys(E).forEach(id=>{const sd=TY[id]?{t:TY[id]}:null;const c=E[id].t==='Block'?'Blocks':(sd&&sd.t)||'Materials';(cats[c]=cats[c]||[]).push(id)});
+const order=Object.keys(cats).filter(c=>c!=='Blocks'&&c!=='Materials').sort().concat(cats.Materials?['Materials']:[]);
+const cell=id=>`<button data-go="${id}">${ico(id)}<span class="t">${nm(id)}</span></button>`;
+const srt=a=>a.slice().sort((x,y)=>E[x].n.localeCompare(E[y].n));
+home=function(){
+  $('out').innerHTML=`<p class="try">Try: ${['resource_wheat','resource_soil','resource_ingot_iron','crossbow','resource_gunpowder','key_newPlayerSupplyCrate'].filter(i=>E[i]).map(i=>`<button data-go="${i}">${esc(E[i].n)}</button>`).join('')}</p>`+
+  `<div id="wiki-browse">`+order.map(c=>`<section><h2>${esc(c)}<span class="ct">${cats[c].length}</span></h2><div class="g">${srt(cats[c]).map(cell).join('')}</div></section>`).join('')+
+  (cats.Blocks?`<details><summary>Blocks<span class="ct">${cats.Blocks.length}</span></summary><div class="g">${srt(cats.Blocks).map(cell).join('')}</div></details>`:'')+`</div>`};
+if(!location.hash||location.hash==='#')home();
+})();
+</script>
 </body></html>
