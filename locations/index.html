@@ -21,6 +21,7 @@ h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
 .loc h2{font:700 22px/1.1 var(--disp);margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .reg{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .one{color:var(--mute);margin:6px 0 10px}
+.ph{display:block;width:100%;height:auto;border-radius:8px;margin:10px 0 0;background:#0b1117}
 .facts{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:6px}
 .facts li{display:flex;gap:8px;align-items:baseline}
 .facts li>span:last-child{min-width:0;overflow-wrap:anywhere}
@@ -48,7 +49,7 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 </style>
 <main>
 <h1>Locations</h1>
-<p class="sub">Every named place I could find in the game files, what is in it, and what the crates can hold. Notes tagged <b>Player</b> come from people who have been there, since the files cannot show those.</p>
+<p class="sub">Every named place I could find in the game files, what is in it, and what the crates can hold. Notes tagged <b>Player</b> come from people who have been there, since the files cannot show those. The pictures are drawn from the game files with the ceiling cut away. The layout and placed objects come straight from the files. Ground colors and small bumps are approximate, and plants grow in random spots.</p>
 <div class="chips" id="chips" role="group" aria-label="Show"></div>
 <div class="list" id="list"></div>
 <section class="ore"><h2>Ore per map</h2><p>How many blocks of each resource the map generator is set to place. Coal is only 3 blocks, about one small vein. Ore placed inside cave files (like the Mushroom Cave treasure caves) comes on top of this. I could not read the placement code, so where each one lands is not known.</p><div class="ow"><table class="ot"><thead><tr><th>Resource</th><th>Blocks</th></tr></thead><tbody><tr><td>Copper</td><td>32</td></tr><tr><td>Iron</td><td>32</td></tr><tr><td>Clay</td><td>32</td></tr><tr><td>Sand</td><td>16</td></tr><tr><td>Sulfur</td><td>16</td></tr><tr><td>Lead</td><td>16</td></tr><tr><td>Coal</td><td>3</td></tr><tr><td>Pots</td><td>41</td></tr></tbody></table></div></section>
@@ -73,7 +74,7 @@ const LOC = [
     facts: [['f', 'Two crates in a tunnel behind latches.'], ['f', 'A frog spawner in the cave.'], ['f', 'Two copper deposits and two sand deposits.']] },
   { id: 'key', n: 'Key puzzle cave', r: 'b0', one: 'A wooden treasure cave with a loot crate key spawner.',
     crates: [['supply0', 1], ['tool0', 1]],
-    facts: [['f', 'A key spawner for the loot crate key. The crates are probably locked.'], ['f', 'Two copper deposits and two sand deposits.']] },
+    facts: [['f', 'The supply crate on the wooden platform is locked. Its key spawns about 10 blocks up, above the cave ceiling, so you likely have to dig up to reach it. The orange line in the picture shows where.'], ['f', 'Two copper deposits and two sand deposits.']] },
   { id: 'poi0', n: 'Lush Cave landmarks', r: 'b0', one: 'The regular caves in the Lush Cave.',
     crates: [],
     facts: [['f', 'Six big caves have a centre landmark with pots, a tree or rock clusters.'], ['f', 'Copper and sand deposits show up in them.'], ['f', 'Others are plain caves and tunnels. They hold no crates.']] },
@@ -108,7 +109,7 @@ function crate(pool, n) {
 }
 function card(l) {
   const boss = l.boss ? `<details><summary>${esc(l.boss[1].split(':')[0])} drops<span class="n"></span></summary><p class="hn">${esc(l.boss[1])}</p>${rows(POOLS.boss[l.boss[0]])}</details>` : '';
-  return `<section class="loc" data-r="${l.r}"><h2>${esc(l.n)}<span class="reg">${esc(REGIONS.find(x => x[0] === l.r)[1])}</span></h2><p class="one">${esc(l.one)}</p>`
+  return `<section class="loc" data-r="${l.r}"><h2>${esc(l.n)}<span class="reg">${esc(REGIONS.find(x => x[0] === l.r)[1])}</span></h2><img class="ph" src="../assets/locations/${l.id}.webp" alt="${esc(l.n)} seen from above with the ceiling cut away" width="960" height="600" loading="lazy"><p class="one">${esc(l.one)}</p>`
     + `<ul class="facts">${l.facts.map(([k, t]) => `<li><span class="b${k === 'p' ? ' p' : ''}">${k === 'p' ? 'Player' : 'Files'}</span><span>${esc(t)}</span></li>`).join('')}</ul>`
     + l.crates.map(([p, n]) => crate(p, n)).join('') + boss + '</section>';
 }
