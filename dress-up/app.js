@@ -60,17 +60,18 @@ function randomLook() {
 }
 /* Cost of the look: whole priced outfits, priced single items and colours. */
 function price() {
-  let total = 0, cash = 0; const covered = new Set(), parts = [];
+  let total = 0, cash = 0; const covered = new Set(), parts = [], lines = [];
   for (const S of DATA.sets) {
     const c = coins(S.tag), u = usd(S.tag), n = setWorn(S);
-    if (c !== null && n === S.ids.length) { total += c; S.ids.forEach(i => covered.add(i)) }
+    if (c !== null && n === S.ids.length) { total += c; lines.push(`${S.n} outfit ${c.toLocaleString()}`); S.ids.forEach(i => covered.add(i)) }
     if (u !== null && n) { S.ids.forEach(i => covered.add(i)); if (n === S.ids.length) cash += u; else parts.push(`${S.n} bundle $${u}`) }
   }
   let unpriced = 0;
-  for (const id of Object.values(st.slots)) { if (covered.has(id)) continue; const c = coins(PC[id].tag); if (c !== null) total += c; else if (!/free/i.test(PC[id].tag || '')) unpriced++ }
-  total += DATA.colors.body.find(c => c.id === st.body)?.p || 0;
-  total += DATA.colors.eye.find(c => c.id === st.eye)?.p || 0;
-  return { total, cash, unpriced, parts };
+  for (const id of Object.values(st.slots)) { if (covered.has(id)) continue; const c = coins(PC[id].tag); if (c !== null) { total += c; lines.push(`${PC[id].n} ${c.toLocaleString()}`) } else if (!/free/i.test(PC[id].tag || '')) unpriced++ }
+  const bc = DATA.colors.body.find(c => c.id === st.body), ec = DATA.colors.eye.find(c => c.id === st.eye);
+  if (bc?.p) { total += bc.p; lines.push(`${bc.n} body colour ${bc.p.toLocaleString()}`) }
+  if (ec?.p) { total += ec.p; lines.push(`${ec.n} eye colour ${ec.p.toLocaleString()}`) }
+  return { total, cash, unpriced, parts, lines };
 }
 
 
@@ -139,12 +140,15 @@ function ui() {
   document.querySelectorAll('[data-e]').forEach(b => press(b, (st.eye || '') === b.dataset.e));
   document.querySelectorAll('[data-l]').forEach(b => press(b, same(looks[b.dataset.l], snap())));
   $('undo').disabled = !past.length; $('redo').disabled = !next.length;
-  const { total, cash, unpriced, parts } = price(), bits = [];
+  const { total, cash, unpriced, parts, lines } = price(), bits = [];
   if (total) bits.push(total.toLocaleString() + ' coins'); if (cash) bits.push('$' + cash + ' bundle');
   $('cost').textContent = bits.length ? bits.join(' + ') : parts.length || unpriced ? 'No price' : 'Free';
-  $('costmore').textContent = [...parts.map(p => `part of the ${p}`), unpriced ? `${unpriced} ${unpriced > 1 ? 'pieces' : 'piece'} not on the tree` : ''].filter(Boolean).join(' · ');
+  $('costmore').textContent = [lines.length > 1 ? lines.join(' + ') : '', ...parts.map(p => `part of the ${p}`), unpriced ? `${unpriced} ${unpriced > 1 ? 'pieces' : 'piece'} not on the tree` : ''].filter(Boolean).join(' · ');
   const ids = [...PIECE_SLOTS, 'hair'].map(s => st.slots[s]).filter(Boolean);
   $('worn').innerHTML = ids.length ? ids.map(id => `<button class="chip" data-x="${id}" aria-label="Take off ${esc(PC[id].n)}">${esc(PC[id].n)}<span aria-hidden="true">×</span></button>`).join('') : '<span class="bare">Nothing on yet. Tap an outfit to start.</span>';
+  const bc = DATA.colors.body.find(c => c.id === st.body), ec = DATA.colors.eye.find(c => c.id === st.eye);
+  if (bc?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="body" aria-label="Back to the free body colour">${esc(bc.n)} body colour<span aria-hidden="true">×</span></button>`);
+  if (ec?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="eye" aria-label="Back to the free eye colour">${esc(ec.n)} eye colour<span aria-hidden="true">×</span></button>`);
 }
 let sayT; function say(t) { $('say').textContent = t; clearTimeout(sayT); sayT = setTimeout(() => $('say').textContent = '', 3500) }
 function tab(k, focus) { st.tab = k; panel(); ui(); if (focus) $('tab-' + k).focus() }
@@ -239,6 +243,7 @@ document.addEventListener('click', e => {
   else if (d.view) live3d && look(d.view);
   else if (d.set) wearSet(d.set);
   else if (d.p || d.x) wear(d.p || d.x);
+  else if (d.xc) change(() => { if (d.xc === 'body') st.body = BODY0; else st.eye = null });
   else if (d.b) change(() => { st.body = d.b });
   else if (d.e !== undefined) change(() => { st.eye = d.e || null });
   else if (d.l) change(() => Object.assign(st, tidy(looks[d.l])));

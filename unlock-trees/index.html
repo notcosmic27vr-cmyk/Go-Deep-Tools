@@ -78,6 +78,10 @@ const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;
 const NS='http://www.w3.org/2000/svg',fmt=n=>n.toLocaleString('en-US');
 let T,N,AG,root,total,ALW,un,sel,tf={x:0,y:0,k:1},ti=0;
 const st=D.trees.map(t=>({un:new Set(t.always?[]:[t.nodes.findIndex(n=>n.free)]),sel:t.always?0:t.nodes.findIndex(n=>n.free),tf:null}));
+let startTree=0;const SAVEKEY='gd-unlock-trees-v1',nk=n=>(n.k||'')+'|'+n.n;
+function loadSave(){try{const o=JSON.parse(localStorage.getItem(SAVEKEY)||'null');if(!o||!o.t)return;D.trees.forEach((t,k)=>{const names=o.t[t.key];if(!Array.isArray(names))return;const set=new Set(names);t.nodes.forEach((n,i)=>{if(set.has(nk(n)))st[k].un.add(i)})});if(Number.isInteger(o.ti)&&o.ti>=0&&o.ti<D.trees.length)startTree=o.ti}catch(e){}}
+function saveNow(){try{const t={};D.trees.forEach((tr,k)=>{t[tr.key]=[...st[k].un].map(i=>nk(tr.nodes[i]))});localStorage.setItem(SAVEKEY,JSON.stringify({ti,t}))}catch(e){}}
+loadSave();
 const avail=i=>!un.has(i)&&(ALW||N[i].nb.some(j=>un.has(j)));
 function pathTo(t){const d=N.map((_,i)=>un.has(i)?0:Infinity),pr=N.map(()=>-1),done=new Set();
   while(true){let a=-1;d.forEach((v,i)=>{if(!done.has(i)&&v<Infinity&&(a<0||v<d[a]))a=i});if(a<0||a===t)break;done.add(a);
@@ -89,7 +93,7 @@ function build(){let h=(AG||[]).map((a,i)=>`<rect fill="var(--b${i})" x="-500" y
   N.forEach((n,i)=>{const sp=n.n.lastIndexOf(' ',13),lines=n.n.length>13?[n.n.slice(0,sp>0?sp:13),n.n.slice(sp>0?sp+1:13)]:[n.n],ic=IC[n.k];
     h+=`<g class="n" data-i="${i}" tabindex="0" role="button" aria-label="${esc(n.n)}" transform="translate(${n.x*S} ${-n.y*S})"><rect x="${-W/2}" y="${-W/2}" width="${W}" height="${W}" rx="8"/>${ic?`<image href="data:image/png;base64,${ic}" x="-24" y="-30" width="48" height="48"/><text y="23" style="font-size:9px">${esc(n.n.length>15?n.n.slice(0,14)+'…':n.n)}</text>`:n.c?`<rect class="sw" x="-18" y="-26" width="36" height="26" rx="5" fill="${n.c}"/><text y="14">${esc(lines[0])}</text>`:`<text y="-6">${lines.map((l,j)=>`<tspan x="0" dy="${j?12:-2}">${esc(l)}</tspan>`).join('')}</text>`}<text class="pr" y="${ic||n.c?31:24}"></text></g>`});
   $('vp').innerHTML=h}
-function paint(){st[ti].sel=sel;document.querySelectorAll('.n').forEach(g=>{const i=+g.dataset.i,u=un.has(i),a=avail(i);
+function paint(){saveNow();st[ti].sel=sel;document.querySelectorAll('.n').forEach(g=>{const i=+g.dataset.i,u=un.has(i),a=avail(i);
     g.classList.toggle('un',u);g.classList.toggle('av',a);g.classList.toggle('lock',!u&&!a);g.classList.toggle('sel',i===sel);
     g.querySelector('.pr').textContent=u?'':(N[i].p?N[i].p:'free');let c=g.querySelector('.ck');if(u&&!c){c=document.createElementNS(NS,'text');c.setAttribute('class','ck');c.setAttribute('x',22);c.setAttribute('y',-22);c.textContent='✓';g.appendChild(c)}if(!u&&c)c.remove()});
   document.querySelectorAll('.e').forEach(e=>e.classList.toggle('on',un.has(+e.dataset.a)&&un.has(+e.dataset.b)));
@@ -108,7 +112,7 @@ function fit(){const b=$('bd').getBoundingClientRect(),xs=N.map(n=>n.x*S),ys=N.m
 function focus(i){const b=$('bd').getBoundingClientRect();tf.k=Math.max(tf.k,.8);tf.x=b.width/2-N[i].x*S*tf.k;tf.y=b.height/2+N[i].y*S*tf.k;apply()}
 function zoom(f,cx,cy){const b=$('bd').getBoundingClientRect();cx=cx??b.width/2;cy=cy??b.height/2;const k=Math.min(Math.max(tf.k*f,.15),3),r=k/tf.k;tf.x=cx-(cx-tf.x)*r;tf.y=cy-(cy-tf.y)*r;tf.k=k;apply()}
 function setTree(i){ti=i;T=D.trees[i];N=T.nodes;AG=T.bands;ALW=T.always;root=ALW?-1:N.findIndex(n=>n.free);total=N.reduce((a,n)=>a+n.p,0);un=st[i].un;sel=st[i].sel;
-  $('q').value='';build();$('nt').textContent=ALW?'Every item in this tree can be bought directly, with nothing to unlock first. Prices are coins.':'A node can be unlocked when it touches an unlocked one, starting from the free first node. That is my reading of the data, since the game’s unlock code isn’t visible.'+(T.cur==='research'?' Prices are research currency.':' Prices are coins.');
+  $('q').value='';build();$('nt').textContent=ALW?'Every item in this tree can be bought directly, with nothing to unlock first. Prices are coins.':'A node can be unlocked when it touches an unlocked one, starting from the free first node. That is my reading of the data, since the game’s unlock code isn’t visible.'+(T.cur==='research'?' Prices are research currency.':' Prices are coins.')+' Your progress is saved in this browser.';
   $('tr').innerHTML=D.trees.map((t,k)=>`<button role="tab" data-tree="${k}" aria-selected="${k===i}">${t.name}<small>${t.nodes.length}</small></button>`).join('');
   paint();st[i].tf?(tf={...st[i].tf},apply()):fit()}
 $('tr').addEventListener('click',e=>{const b=e.target.closest('[data-tree]');if(b)setTree(+b.dataset.tree)});
@@ -143,7 +147,7 @@ $('q').addEventListener('keydown',e=>{const o=[...$('res').querySelectorAll('.ro
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!o.length)return;act=(act+(e.key==='ArrowDown'?1:-1)+o.length)%o.length;o.forEach((r,i)=>r.classList.toggle('act',i===act));o[act].scrollIntoView({block:'nearest'})}
   else if(e.key==='Enter'){e.preventDefault();go(act>=0?act:0)}else if(e.key==='Escape'){$('res').hidden=true}});
 document.addEventListener('click',e=>{const ro=e.target.closest('.ro');if(ro){e.preventDefault();go(+ro.dataset.h);return}if(!e.target.closest('.find'))$('res').hidden=true});
-setTree(0);addEventListener('resize',fit);
+setTree(startTree);addEventListener('resize',fit);
 </script>
 </body>
 </html>
