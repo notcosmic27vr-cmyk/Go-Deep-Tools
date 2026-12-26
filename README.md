@@ -4,6 +4,18 @@ Go Deep blocks, sounds and textures in Minecraft 26.3 (Fabric). Unofficial fan p
 
 ![The 50 blocks added in 1.14.0](new-blocks.png)
 
+## Testing: Go Deep shader
+
+![Test renders of the shader](shader/preview.png)
+
+A remake of Go Deep's look for Iris. The sky, fog and light colors are from Go Deep 0.1.7. The shader code is new, because the game's own is not in the export. The picture is from a test scene, not from Minecraft. **Not tested in Minecraft yet.**
+
+1. Install Iris and Sodium for Minecraft 26.3.
+2. Put `releases/GoDeep-Shader.zip` in your `shaderpacks` folder without unzipping it.
+3. In game: Options > Video Settings > Shader Packs, then pick it and press Apply.
+
+Fog, brightness, shine, shadows and cave colors can be changed in the pack's settings. If it fails to load, send `logs/latest.log`.
+
 ## Install
 
 1. Install Fabric Loader 0.20.1 or newer and Fabric API for Minecraft 26.3.

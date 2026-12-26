@@ -1,0 +1,13 @@
+option.FOG_AMOUNT=Fog Amount
+option.FOG_AMOUNT.comment=How much the fog hides distant blocks. 0 leaves only the edge of the world foggy.
+option.FOG_DISTANCE=Fog Distance
+option.BRIGHTNESS=Brightness
+option.BRIGHTNESS.comment=Turn this up if caves are too dark.
+option.SHINE=Block Shine
+option.CAVE_COLORS=Cave Colors
+option.CAVE_COLORS.comment=Teal caves near the surface, purple caves deep down.
+option.HELD_LIGHT=Held Light
+option.HELD_LIGHT.comment=Torches and lanterns light the area around you while you hold them.
+option.SHADOWS=Shadows
+option.shadowMapResolution=Shadow Quality
+option.shadowDistance=Shadow Distance
