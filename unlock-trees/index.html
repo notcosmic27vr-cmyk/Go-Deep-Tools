@@ -23,9 +23,9 @@ button:focus-visible,input:focus-visible,.n:focus-visible{outline:3px solid var(
 .bar button{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:6px 12px;font-weight:700}
 .bar input{flex:1 1 180px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:4px;padding:7px 12px}
 .stat{margin-left:auto;font-weight:700}.stat span{color:var(--res)}
-.board{position:relative;height:min(64vh,620px);background:var(--card);border:2px solid var(--line);border-radius:4px;overflow:hidden;touch-action:none;cursor:grab}
+.board{position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;height:min(64vh,620px);background:var(--card);border:2px solid var(--line);border-radius:4px;overflow:hidden;touch-action:none;cursor:grab}
 .board:active{cursor:grabbing}
-svg{width:100%;height:100%;display:block}
+svg{width:100%;height:100%;display:block}#vp{will-change:transform}
 .e{stroke:var(--line);stroke-width:3}.e.on{stroke:var(--acc);stroke-width:4}
 .n{cursor:pointer}.n rect{fill:var(--slot);stroke:var(--slotb);stroke-width:3}
 .n.lock{opacity:.5}
@@ -106,7 +106,7 @@ function detail(){const n=N[sel],u=un.has(sel),a=avail(sel),pt=!u&&!a?pathTo(sel
   <p class="${n.r?'':'mute'}">${n.r?'<b>Crafting recipe:</b> '+esc(n.r):'No crafting recipe in the data for this one.'}</p>
   ${n.nb.length?`<p class="mute" style="margin-bottom:4px">Touches:</p><div class="chips">${n.nb.map(j=>`<button data-go="${j}">${un.has(j)?'✓ ':''}${esc(N[j].n)}</button>`).join('')}</div>`:''}
   <div class="act">${a?`<button data-do="u">Unlock for ${n.p?fmt(n.p):'free'}</button>`:''}${pt&&pt.path.length?`<button data-do="p">Unlock path for ${fmt(pt.cost)} (${pt.path.length} nodes)</button>`:''}${u&&sel!==root?`<button class="alt" data-do="l">Lock again</button>`:''}</div>`}
-function apply(){tf.k=Math.min(Math.max(tf.k,.15),3);$('vp').setAttribute('transform',`translate(${tf.x} ${tf.y}) scale(${tf.k})`);st[ti].tf={...tf}}
+function apply(){tf.k=Math.min(Math.max(tf.k,.15),3);$('vp').style.transform=`translate(${tf.x}px,${tf.y}px) scale(${tf.k})`;st[ti].tf={...tf}}
 function fit(){const b=$('bd').getBoundingClientRect(),xs=N.map(n=>n.x*S),ys=N.map(n=>-n.y*S),w=Math.max(...xs)-Math.min(...xs)+140,h=Math.max(...ys)-Math.min(...ys)+140;
   tf.k=Math.min(b.width/w,AG?1:b.height/h,1.2);tf.x=b.width/2-((Math.max(...xs)+Math.min(...xs))/2)*tf.k;tf.y=AG?40:b.height/2-((Math.max(...ys)+Math.min(...ys))/2)*tf.k;apply()}
 function focus(i){const b=$('bd').getBoundingClientRect();tf.k=Math.max(tf.k,.8);tf.x=b.width/2-N[i].x*S*tf.k;tf.y=b.height/2+N[i].y*S*tf.k;apply()}
@@ -121,11 +121,11 @@ $('rs').onclick=()=>{un.clear();if(!ALW)un.add(root);sel=ALW?0:root;paint()};
 $('ua').onclick=()=>{N.forEach((_,i)=>un.add(i));paint()};
 $('bd').addEventListener('wheel',e=>{e.preventDefault();const b=$('bd').getBoundingClientRect();zoom(e.deltaY<0?1.12:1/1.12,e.clientX-b.left,e.clientY-b.top)},{passive:false});
 const ptr=new Map();let moved=false,pd=0;
-$('bd').addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(ptr.size===2){const[a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
+$('bd').addEventListener('pointerdown',e=>{ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});moved=false;if(ptr.size===2){const[a,b]=[...ptr.values()];pd=Math.hypot(a.x-b.x,a.y-b.y)}});
 $('bd').addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);if(!p)return;
-  if(ptr.size===2){ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=$('bd').getBoundingClientRect();if(pd)zoom(d/pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pd=d;moved=true;return}
-  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(Math.abs(dx)+Math.abs(dy)>3)moved=true;if(moved){tf.x+=dx;tf.y+=dy;apply()}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY})});
-const up=e=>{ptr.delete(e.pointerId);pd=0};$('bd').addEventListener('pointerup',up);$('bd').addEventListener('pointercancel',up);
+  if(ptr.size===2){ptr.set(e.pointerId,{...p,x:e.clientX,y:e.clientY});const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y),r=$('bd').getBoundingClientRect();if(pd)zoom(d/pd,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pd=d;moved=true;return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;if(!moved&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)>6)moved=true;if(moved){tf.x+=dx;tf.y+=dy;apply()}ptr.set(e.pointerId,{...p,x:e.clientX,y:e.clientY})});
+const up=e=>{ptr.delete(e.pointerId);pd=0};['pointerup','pointercancel'].forEach(t=>{$('bd').addEventListener(t,up);addEventListener(t,up)});addEventListener('blur',()=>{ptr.clear();pd=0});
 $('bd').addEventListener('click',e=>{if(moved)return;const g=e.target.closest('.n');if(g){sel=+g.dataset.i;paint()}});
 $('bd').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.n');if(g){e.preventDefault();sel=+g.dataset.i;paint()}}});
 $('dt').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){sel=+g.dataset.go;paint();focus(sel);return}
