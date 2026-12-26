@@ -1,6 +1,6 @@
 import json,os,shutil,tarfile,glob,re,zipfile
 J='/home/claude/b/jar'; shutil.rmtree(J,ignore_errors=True); shutil.copytree('/home/claude/ym',J); shutil.copytree('res',J,dirs_exist_ok=True)
-for c in glob.glob('cls/lukas/yeepmod/G*Deep*.class')+['cls/lukas/yeepmod/FlameBlock.class']+glob.glob('cls/lukas/yeepmod/GoDeep*'): shutil.copy(c,J+'/lukas/yeepmod/')
+for c in glob.glob('cls/lukas/yeepmod/*.class'): shutil.copy(c,J+'/lukas/yeepmod/')
 # older blocks: send their sound lookups to the Go Deep set
 p=J+'/lukas/yeepmod/YeepMod.class'; b=open(p,'rb').read()
 a=b'net/minecraft/world/level/block/SoundType'; o=b'\x01'+len(a).to_bytes(2,'big')+a; n=b'lukas/yeepmod/GoDeepSounds'
@@ -65,8 +65,8 @@ ax['values']+=['yeepmod:'+n for n,s in sd.items() if s=='wood']; json.dump(ax,op
 old=['dark_furnace','sandstone_furnace','smart_storage','smart_storage_input','smart_storage_output','copper_chest','warp_beacon']
 json.dump({'values':['yeepmod:'+n for n,s in sd.items() if s in('metal','stone')]+['yeepmod:'+n for n in old if 'yeepmod:'+n not in ax['values']]},open(T+'pickaxe.json','w'))
 sv=json.load(open(T+'shovel.json')); sv['values']+=['yeepmod:'+n for n,s in sd.items() if s=='dirt']; json.dump(sv,open(T+'shovel.json','w'))
-m=json.load(open(J+'/fabric.mod.json')); m['version']='1.14.0'; m['entrypoints']['main'].append('lukas.yeepmod.GoDeepExtras'); json.dump(m,open(J+'/fabric.mod.json','w'))
-os.makedirs('/mnt/user-data/outputs',exist_ok=True); out='/mnt/user-data/outputs/yeepmod-1.14.0.jar'
+m=json.load(open(J+'/fabric.mod.json')); m['version']='1.14.1'; m['entrypoints']['main'].append('lukas.yeepmod.GoDeepExtras'); json.dump(m,open(J+'/fabric.mod.json','w'))
+os.makedirs('/mnt/user-data/outputs',exist_ok=True); out='/mnt/user-data/outputs/yeepmod-1.14.1.jar'
 z=zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=9)
 z.write(J+'/META-INF/MANIFEST.MF','META-INF/MANIFEST.MF')
 for r,_,fs in os.walk(J):

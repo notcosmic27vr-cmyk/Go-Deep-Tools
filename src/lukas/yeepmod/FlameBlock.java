@@ -1,6 +1,7 @@
 package lukas.yeepmod;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -22,7 +23,8 @@ public class FlameBlock extends ShapeBlock {
     public void animateTick(BlockState s, Level level, BlockPos pos, RandomSource r) {
         if (s.getValue(PART) != 0) return;
         double a = x, b = z;
-        int turns = switch (s.getValue(FACING)) { case WEST -> 1; case NORTH -> 2; case EAST -> 3; default -> 0; };
+        Direction f = s.getValue(FACING);
+        int turns = f == Direction.WEST ? 1 : f == Direction.NORTH ? 2 : f == Direction.EAST ? 3 : 0;
         for (int i = 0; i < turns; i++) { double t = 1 - b; b = a; a = t; }
         double px = pos.getX() + a, py = pos.getY() + y, pz = pos.getZ() + b;
         int n = big ? 4 : 1;

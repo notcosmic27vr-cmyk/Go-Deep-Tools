@@ -7,7 +7,7 @@ Go Deep blocks, sounds and textures in Minecraft 26.3 (Fabric). Unofficial fan p
 ## Install
 
 1. Install Fabric Loader 0.20.1 or newer and Fabric API for Minecraft 26.3.
-2. Put `releases/yeepmod-1.14.0.jar` in your `mods` folder.
+2. Put `releases/yeepmod-1.14.1.jar` in your `mods` folder.
 3. Optional: put `releases/GoDeep-Textures-26.3-CTM-v3.zip` in your `resourcepacks` folder.
 
 ## New in 1.14.0
@@ -18,7 +18,7 @@ Go Deep blocks, sounds and textures in Minecraft 26.3 (Fabric). Unofficial fan p
 - 471 recipes (made up for Minecraft, not Go Deep's own)
 - Right-click a boomshroom and it blows up, without breaking blocks
 
-1.14.0 was tested against Minecraft 26.2 code, not yet in the 26.3 game.
+1.14.1 fixes a crash when placing a Go Deep torch, wall torch or campfire. Do not use 1.14.0.
 
 ## What's here
 
