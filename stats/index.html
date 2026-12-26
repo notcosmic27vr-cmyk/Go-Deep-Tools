@@ -126,7 +126,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 <div id="v-despawn" hidden>
 <p class="note" style="margin-bottom:10px">How long things stay in the world, from the lifetime values saved in each prefab. The files do not name a unit. These look like seconds, so 1800 is 30 minutes. They also do not say whether the clock starts when the thing spawns or when it dies or is dropped.</p>
 <div class="wide scroll"><table id="tz"><thead><tr><th>Thing</th><th class="n">Lifetime</th><th>Kind</th></tr></thead><tbody></tbody></table></div>
-<p class="note" style="margin-top:10px">Bear and Shark have no fixed lifetime, only the 30 second expire value. Items not listed here either have no timer in their prefab or use the game's default, which I could not read. Crafting hammers store 20 but do not switch on a fixed lifetime, so that value may not apply.</p>
+<p class="note" style="margin-top:10px">Bear and Shark have no fixed lifetime, only the 30 second expire value. Items not listed here have no timer of their own, so they use the game's default lifetime (the item code says: if not set, the item uses the default). That includes tools and weapons. I could not find the default's value. Crafting hammers store 20 but do not switch on a fixed lifetime, so that value may not apply.</p>
 </div>
 
 <div id="v-damage" hidden>
