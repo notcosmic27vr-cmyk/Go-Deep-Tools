@@ -65,7 +65,7 @@ input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(
 .tabs button[aria-selected="true"],.tiers button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
 .tiers{display:flex;gap:6px;flex-wrap:wrap;width:100%;justify-content:center}
 .tiers button{font-weight:500;padding:5px 10px;font-size:13px}
-.slots{display:flex;gap:14px;align-items:flex-end}
+.slots{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;justify-content:center;--s:clamp(56px,17vw,76px)}
 .lab{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
 .lab .slot{--s:72px}
 .cut{background:var(--card);border:2px solid var(--line);border-radius:4px;padding:18px}
@@ -125,7 +125,7 @@ function view(){
       else if(fh<rc.h)msg=`Fuel is too weak: this needs heat ${rc.h}, ${nm(f)} gives ${fh}.`;
       else if(s.tier<rc.h)msg=`Furnace is too weak: this needs a tier ${rc.h} furnace.`;
       else{res={k:rc.o};msg=`Smelts with heat ${rc.h}.`}}}
-  else{const n=s.tier+2;html=tiers(['Tier 1 · 2 slots','Tier 2 · 3 slots (assumed)'],s.tier-1)+`<div class="slots">${Array.from({length:n},(_,i)=>slot(i,s.cells[i])).join('')}</div>`;
+  else{const n=s.tier+1;html=tiers(['Tier 1 · 2 slots','Tier 2 · 3 slots (assumed)'],s.tier-1)+`<div class="slots">${Array.from({length:n},(_,i)=>slot(i,s.cells[i])).join('')}</div>`;
     const ks=s.cells.slice(0,n).filter(Boolean),m=MX.find(x=>x.key===[...ks].sort().join());if(m){res={k:m.o};msg='Mixes in 10 seconds.'}else if(ks.length)msg='No mixing recipe matches yet.'}
   $('m').innerHTML=html+`<div class="out"><div class="slot" id="r">${res?pic(res.k):''}</div><b>${res?esc(nm(res.k)):''}</b><small>${res&&res.b?`+${res.b} bonus`:''}</small></div>`;
   $('h').textContent=msg;
