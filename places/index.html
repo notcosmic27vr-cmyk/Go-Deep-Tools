@@ -19,6 +19,7 @@ iframe{flex:1 1 auto;width:100%;border:0;min-height:0;background:var(--bg)}
 <iframe id="f" title="Places"></iframe>
 <noscript><p style="padding:16px">Open the pages directly: <a href="../locations/">Locations</a> <a href="../daily/">Daily checklist</a></p></noscript>
 <script>
+if(location.hash==="#daily")location.replace("../daily/");else if(!location.hash||location.hash==="#locations")location.replace("../locations/");
 var T=[["locations", "Locations", "../locations/"], ["daily", "Daily checklist", "../daily/"]];var tabs=document.querySelector(".tabs"),f=document.getElementById("f");
 function show(id){var t=T.filter(function(x){return x[0]===id})[0]||T[0];
 f.src=t[2];document.title="Go Deep "+t[1];
