@@ -41,6 +41,11 @@ h1{font:700 clamp(28px,6vw,40px)/1 var(--disp);margin:0}
 .cb{display:flex;flex-direction:column;gap:10px;padding:0 14px 14px}
 .cb>.stats{align-content:flex-start}
 @media (prefers-reduced-motion:reduce){.cd>summary::after{transition:none}}
+.xl{color:inherit;text-decoration:underline;text-decoration-color:var(--mute);text-underline-offset:3px;cursor:pointer}
+.xl:hover,.xl:focus-visible{color:var(--amber);text-decoration-color:var(--amber)}
+.card.flash{animation:fl 1.6s ease-out}
+@keyframes fl{0%,40%{border-color:var(--amber);box-shadow:0 0 0 3px rgba(255,176,46,.35)}100%{border-color:var(--line);box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.card.flash{animation:none;border-color:var(--amber)}}
 .head{display:flex;gap:12px;align-items:center;min-width:0}
 .pic{width:48px;height:48px;flex:none;border-radius:8px;background:var(--panel2);display:grid;place-items:center;overflow:hidden;font:700 20px var(--disp);color:var(--mute)}
 .pic img{width:100%;height:100%;object-fit:contain;image-rendering:auto}
@@ -163,6 +168,24 @@ function fold(li, open) {
   const body = el('div', 'cb'); kids.forEach(k => body.append(k));
   d.append(s, body); li.textContent = ''; li.append(d); return li;
 }
+/* ---------- links from tables to a card ---------- */
+const BYN = {}; DATA.items.forEach(it => { BYN[it.n] = ['i', it.k] }); DATA.mobs.forEach(m => { BYN[m.n] = BYN[m.n] || ['m', m.n] });
+function goTo(kind, id) {
+  $('gq').value = ''; renderSearch();
+  if (kind === 'm') { show('mobs'); $('qm').value = ''; renderMobs() }
+  else { const it = DATA.items.find(x => x.k === id); show('items'); typeSel = it && it.x ? 'Removed' : 'All'; $('qi').value = ''; renderChips(); renderItems() }
+  const li = document.querySelector('li.card[data-k="' + kind + ':' + CSS.escape(id) + '"]'); if (!li) return;
+  const d = li.querySelector('details.cd'); if (d) d.open = true;
+  li.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  li.classList.remove('flash'); void li.offsetWidth; li.classList.add('flash');
+  try { history.replaceState(null, '', '#' + (kind === 'm' ? 'mobs' : 'items')) } catch { }
+}
+function xl(name, label) {
+  const r = BYN[name]; if (!r) return document.createTextNode(label == null ? name : label);
+  const a = el('a', 'xl', label == null ? name : label); a.href = '#' + (r[0] === 'm' ? 'mobs' : 'items');
+  a.addEventListener('click', e => { e.preventDefault(); goTo(r[0], r[1]) }); return a;
+}
+function xcell(name, suffix) { const td = el('td'); td.append(xl(name)); if (suffix) td.append(suffix); return td }
 /* ---------- masonry: independent columns so an opened card pushes only its own column ---------- */
 function flow(g) {
   const items = g._items || (g._items = [...g.querySelectorAll('li.card')].map((li, i) => (li.dataset.i = i, li)));
@@ -184,7 +207,7 @@ function mobAttack(a) {
   return [l, num(dmg(k)) + ' damage'];
 }
 function mobCard(m, open) {
-  const li = el('li', 'card');
+  const li = el('li', 'card'); li.dataset.k = 'm:' + m.n;
   const h = el('div', 'head'); const t = el('div');
   const nm = el('h2', 'name', m.n); if (m.boss) nm.append(el('span', 'badge', 'Boss'));
   t.append(nm, el('div', 'type', m.hp + ' health')); const pc = pic({ k: 'mob_' + m.n, n: m.n }); h.append(pc, t); li.append(h);
@@ -201,8 +224,8 @@ function mobCard(m, open) {
   tb.innerHTML = '<thead><tr><th>Weapon</th><th class="n">Damage</th><th class="n">Hits</th></tr></thead>';
   const bd = el('tbody');
   rows.forEach(r => {
-    const tr = el('tr'); const lab = r.x.n + (opts(r.x).length > 1 ? ' (' + r.o.l.toLowerCase() + ')' : '');
-    tr.append(el('td', '', lab), el('td', 'n', num(r.o.d)), el('td', 'n', String(hits(m.hp, r.o.d)))); bd.append(tr);
+    const tr = el('tr'); const lab = opts(r.x).length > 1 ? ' (' + r.o.l.toLowerCase() + ')' : '';
+    tr.append(xcell(r.x.n, lab), el('td', 'n', num(r.o.d)), el('td', 'n', String(hits(m.hp, r.o.d)))); bd.append(tr);
   });
   tb.append(bd); sc.append(tb); d.append(sc);
   d.append(el('p', 'note', 'Bomb arrows also explode, which is not counted. Explosives are on the Explosives tab.'));
@@ -220,7 +243,7 @@ function renderMobs() {
 const TYPES = ['All', 'Melee', 'Ranged', 'Ammo', 'Explosive', 'Tool', 'Armor', 'Resource', 'Key', 'Token', 'Other', 'Removed'];
 let typeSel = 'All';
 function itemCard(it, open) {
-  const li = el('li', 'card');
+  const li = el('li', 'card'); li.dataset.k = 'i:' + it.k;
   const h = el('div', 'head'); const t = el('div');
   const nm = el('h2', 'name', it.n); if (it.x) nm.append(el('span', 'badge old', 'Removed'));
   t.append(nm, el('div', 'type', it.t)); h.append(pic(it), t); li.append(h);
@@ -242,7 +265,7 @@ function itemCard(it, open) {
     tb.innerHTML = '<thead><tr><th>Mob</th><th class="n">Health</th>' + o.map(x => '<th class="n">' + (o.length > 1 ? x.l : 'Hits') + '</th>').join('') + '</tr></thead>';
     const bd = el('tbody');
     DATA.mobs.slice().sort((a, b) => a.hp - b.hp).forEach(m => {
-      const tr = el('tr'); tr.append(el('td', '', m.n), el('td', 'n', String(m.hp)));
+      const tr = el('tr'); tr.append(xcell(m.n), el('td', 'n', String(m.hp)));
       o.forEach(x => tr.append(el('td', 'n', String(hits(m.hp, x.d))))); bd.append(tr);
     });
     tb.append(bd); sc.append(tb); d.append(sc); li.append(d);
@@ -276,8 +299,8 @@ function renderDamage() {
   const rows = Object.keys(DATA.dm).sort((a, b) => DATA.dm[b] - DATA.dm[a] || a.localeCompare(b));
   const tb = document.querySelector('#td tbody'); tb.textContent = '';
   rows.forEach(k => {
-    const tr = el('tr'); const u = users[k] ? [...new Set(users[k])].join(', ') : 'No matching item or mob found';
-    tr.append(el('td', '', pretty(k)), el('td', '', u), el('td', 'n', num(DATA.dm[k])), el('td', 'n', num(dmg(k)))); tb.append(tr);
+    const tr = el('tr'); const uc = el('td'); if (users[k]) [...new Set(users[k])].forEach((n, i) => { if (i) uc.append(', '); uc.append(xl(n)) }); else uc.textContent = 'No matching item or mob found';
+    tr.append(el('td', '', pretty(k)), uc, el('td', 'n', num(DATA.dm[k])), el('td', 'n', num(dmg(k)))); tb.append(tr);
   });
 }
 
@@ -288,7 +311,7 @@ function renderExplosives() {
   const cols = [...DATA.ex.map(x => ({ l: BLAST[x.dk], k: x.dk, who: [x.n] })), ...DATA.mex.map(x => ({ l: x.n, k: x.dk, who: [x.n] }))];
   const sizes = [];
   DATA.ex.forEach(x => {
-    const tr = el('tr'); const c = el('td', '', x.n); if (x.o) c.append(el('div', 'note', x.o));
+    const tr = el('tr'); const c = el('td'); c.append(xl(x.n)); if (x.o) c.append(el('div', 'note', x.o));
     tr.append(c, el('td', '', BLAST[x.dk]), el('td', 'n', num(x.r)), el('td', 'n', num(dmg(x.dk))), el('td', '', x.f)); tb.append(tr);
     if (!sizes.includes(x.dk)) sizes.push(x.dk);
   });
@@ -297,7 +320,7 @@ function renderExplosives() {
   document.querySelector('#tk thead').innerHTML = '<tr><th>Mob</th><th class="n">Health</th>' + heads.map(h => '<th class="n">' + h.l + ' (' + num(dmg(h.k)) + ')</th>').join('') + '</tr>';
   const kb = document.querySelector('#tk tbody'); kb.textContent = '';
   DATA.mobs.slice().sort((a, b) => a.hp - b.hp).forEach(m => {
-    const tr = el('tr'); tr.append(el('td', '', m.n), el('td', 'n', String(m.hp)));
+    const tr = el('tr'); tr.append(xcell(m.n), el('td', 'n', String(m.hp)));
     heads.forEach(h => tr.append(el('td', 'n', String(hits(m.hp, dmg(h.k)))))); kb.append(tr);
   });
 }
@@ -326,7 +349,7 @@ function renderBlocks() {
   const tb = document.querySelector('#tb tbody'); tb.textContent = '';
   BLK.forEach(b => { const tr = el('tr'); tr.append(el('td', '', b[0]), el('td', 'n', String(b[1])), el('td', 'n', b[2]), el('td', '', LOWEST[b[1]])); tb.append(tr) });
   const tt = document.querySelector('#tt tbody'); tt.textContent = '';
-  TOOLH.forEach(x => { const tr = el('tr'); tr.append(el('td', '', x[0]), el('td', 'n', String(x[2])), el('td', 'n', x[3] ? '+' + x[3] : '-')); tt.append(tr) });
+  TOOLH.forEach(x => { const tr = el('tr'); tr.append(xcell(x[0]), el('td', 'n', String(x[2])), el('td', 'n', x[3] ? '+' + x[3] : '-')); tt.append(tr) });
 }
 
 /* ---------- despawn ---------- */
@@ -343,7 +366,7 @@ const DESPAWN = [
 function fmtT(s) { return s >= 60 ? (s % 60 ? Math.floor(s / 60) + ' min ' + (s % 60) + ' s' : (s / 60) + ' min') : s + ' s' }
 function renderDespawn() {
   const tb = document.querySelector('#tz tbody'); tb.textContent = '';
-  DESPAWN.forEach(r => { const tr = el('tr'); const c = el('td', '', r[0]); if (r[3]) c.append(el('div', 'note', r[3]));
+  DESPAWN.forEach(r => { const tr = el('tr'); const c = el('td'); r[0].split(', ').forEach((n, i) => { if (i) c.append(', '); c.append(xl(n)) }); if (r[3]) c.append(el('div', 'note', r[3]));
     tr.append(c, el('td', 'n', fmtT(r[1])), el('td', '', r[2])); tb.append(tr) });
 }
 
