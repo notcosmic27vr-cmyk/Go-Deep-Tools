@@ -17,9 +17,9 @@ iframe{flex:1 1 auto;width:100%;border:0;min-height:0;background:var(--bg)}
 </style></head><body>
 <div class="bar"><a href="../">&larr; <img class="gd-logo" src="../assets/logo-tight.png" alt="Go Deep" width="34" height="22"> All tools</a><div class="tabs" role="tablist" aria-label="Items"></div></div>
 <iframe id="f" title="Items"></iframe>
-<noscript><p style="padding:16px">Open the pages directly: <a href="../crafting-table/">Crafting table</a> <a href="../how-to-get-it/">How to get it</a> <a href="../calc/">Materials calculator</a></p></noscript>
+<noscript><p style="padding:16px">Open the pages directly: <a href="../crafting-table/">Crafting table</a> <a href="../how-to-get-it/">Item wiki</a> <a href="../calc/">Materials calculator</a></p></noscript>
 <script>
-var T=[["crafting-table", "Crafting table", "../crafting-table/"], ["how-to-get-it", "How to get it", "../how-to-get-it/"], ["calc", "Materials calculator", "../calc/"]];var tabs=document.querySelector(".tabs"),f=document.getElementById("f");
+var T=[["crafting-table", "Crafting table", "../crafting-table/"], ["how-to-get-it", "Item wiki", "../how-to-get-it/"], ["calc", "Materials calculator", "../calc/"]];var tabs=document.querySelector(".tabs"),f=document.getElementById("f");
 function show(id){var t=T.filter(function(x){return x[0]===id})[0]||T[0];
 f.src=t[2];document.title="Go Deep "+t[1];
 [].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.id===t[0])});

@@ -169,6 +169,7 @@ function fold(li, open) {
   d.append(s, body); li.textContent = ''; li.append(d); return li;
 }
 /* ---------- links from tables to a card ---------- */
+const WIKI = 'https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/how-to-get-it/#';
 const BYN = {}; DATA.items.forEach(it => { BYN[it.n] = ['i', it.k] }); DATA.mobs.forEach(m => { BYN[m.n] = BYN[m.n] || ['m', m.n] });
 function goTo(kind, id) {
   $('gq').value = ''; renderSearch();
@@ -182,8 +183,9 @@ function goTo(kind, id) {
 }
 function xl(name, label) {
   const r = BYN[name]; if (!r) return document.createTextNode(label == null ? name : label);
-  const a = el('a', 'xl', label == null ? name : label); a.href = '#' + (r[0] === 'm' ? 'mobs' : 'items');
-  a.addEventListener('click', e => { e.preventDefault(); goTo(r[0], r[1]) }); return a;
+  const a = el('a', 'xl', label == null ? name : label);
+  if (r[0] === 'i') { a.href = WIKI + encodeURIComponent(r[1]); a.title = 'Open the wiki page for ' + name; return a }
+  a.href = '#mobs'; a.addEventListener('click', e => { e.preventDefault(); goTo(r[0], r[1]) }); return a;
 }
 function xcell(name, suffix) { const td = el('td'); td.append(xl(name)); if (suffix) td.append(suffix); return td }
 /* ---------- masonry: independent columns so an opened card pushes only its own column ---------- */
@@ -256,6 +258,7 @@ function itemCard(it, open) {
   if (TH[it.k]) st.append(pill(String(TH[it.k][2]), 'Max hardness'));
   if (!st.children.length) st.append(el('p', 'note', 'No damage, durability or fuel value.'));
   li.append(st);
+  if (!it.x) { const wl = el('p', 'note'); const wa = el('a', 'xl', 'Open the wiki page: recipe and how to get it'); wa.href = WIKI + encodeURIComponent(it.k); wl.append(wa); li.append(wl) }
   if (DATA.note[it.k]) li.append(el('p', 'note', DATA.note[it.k]));
   if (it.x) li.append(el('p', 'note', 'In build 0.0.17, not in 0.1.7.'));
   const o = opts(it);
