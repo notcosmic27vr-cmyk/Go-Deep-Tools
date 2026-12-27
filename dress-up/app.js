@@ -1,4 +1,4 @@
-/* Wardrobe state, controls and pictures. The 3D model code (geo, init, paint, meshes) is inline in index.html and runs first. */
+/* Wardrobe state, controls and pictures. The 3D model code (geo, init, paint, meshes) is in model.js and runs first. */
 const KEY = 'yeep-dress-up';
 const BODY0 = 'bodyColor_blue', EYE0 = 'eyeColor_yellow';
 const TABS = [['sets', 'Outfits'], ['pieces', 'Pieces'], ['hair', 'Hair'], ['color', 'Colours'], ['shop', 'Shop'], ['looks', 'Saved']];
@@ -106,7 +106,7 @@ function shopPanel() {
 
 /* ---------- controls ---------- */
 const card = (attr, img, name, tag) => `<button class="it" ${attr}><img src="${img}" alt=""><b>${esc(name)}</b><small>${esc(tag)}</small></button>`;
-const jpg = t => 'data:image/jpeg;base64,' + t;
+const jpg = t => `data/${t}.jpg`;
 const swatch = (attr, c) => `<button ${attr} style="--c:${c.hex}"><i></i>${esc(c.n)}<small>${c.p ? c.p + ' coins' : 'Free'}</small></button>`;
 function panel() {
   let h = '';
@@ -193,7 +193,7 @@ function digSite() {
 }
 function setScene(on) {
   scene = on; $('scene').setAttribute('aria-pressed', on);
-  if (extras) { extras.visible = on; ctl.maxPolarAngle = on ? 1.62 : Math.PI }
+  if (extras) { extras.visible = on; dirty = true; ctl.maxPolarAngle = on ? 1.62 : Math.PI }
   store();
 }
 
@@ -213,6 +213,10 @@ function shoot(w, h, { bare = false, front = false } = {}) {
   }
   return out;
 }
+/* Pictures wait here until every worn piece has loaded. */
+let picJobs = [];
+function flushPics() { const jobs = picJobs; picJobs = []; jobs.forEach(f => f()) }
+function whenDressed(f) { if (live3d && !waiting()) f(); else picJobs.push(f) }
 function savePicture() {
   const cv = shoot(1600, 2000, { bare: clear });
   cv.toBlob(async b => {
@@ -225,7 +229,10 @@ function saveLook() {
   if (looks.length >= 24) { say('24 looks is the limit. Delete one first.'); return }
   const S = DATA.sets.find(s => setWorn(s) === s.ids.length), base = S ? S.n : 'Look';
   let n = 1, name = S ? base : 'Look 1'; while (looks.some(l => l.name === name)) name = `${base} ${++n}`;
-  looks.push({ ...snap(), name, img: live3d ? shoot(200, 200, { front: true }).toDataURL('image/jpeg', .8) : '' });
+  const L = { ...snap(), name, img: '' }, draw = () => { L.img = shoot(200, 200, { front: true }).toDataURL('image/jpeg', .8) };
+  looks.push(L);
+  if (live3d && !waiting()) draw();
+  else picJobs.push(() => { if (looks.includes(L) && same(L, snap())) { draw(); if (st.tab === 'looks') { panel(); ui() } store() } });
   if (st.tab === 'looks') panel(); ui(); store(); say(`Saved as ${name}`);
 }
 
@@ -233,7 +240,7 @@ function saveLook() {
 const PRESS = {
   rnd: randomLook, mix: () => change(randomColours), undo: () => step(past, next), redo: () => step(next, past),
   clr: () => change(() => { st.slots = {} }), keep: saveLook,
-  spin: () => live3d && spin(!ctl.autoRotate), scene: () => setScene(!scene), shot: () => live3d && downloads && savePicture(),
+  spin: () => live3d && spin(!ctl.autoRotate), scene: () => setScene(!scene), shot: () => live3d && downloads && whenDressed(savePicture),
 };
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
@@ -248,6 +255,11 @@ document.addEventListener('click', e => {
   else if (d.e !== undefined) change(() => { st.eye = d.e || null });
   else if (d.l) change(() => Object.assign(st, tidy(looks[d.l])));
   else if (d.d) { const [gone] = looks.splice(d.d, 1); panel(); ui(); store(); say(`Deleted ${gone.name}`) }
+});
+/* Start fetching a card's meshes as soon as it is pointed at. */
+document.addEventListener('pointerover', e => {
+  const d = e.target.closest('.it')?.dataset; if (!d) return;
+  (d.set ? DATA.sets.find(s => s.id === d.set).ids : d.p ? [d.p] : []).forEach(load);
 });
 $('clear').addEventListener('change', e => { clear = e.target.checked; store() });
 $('tabs').addEventListener('keydown', e => {
@@ -269,11 +281,17 @@ function start(kept) {
   scene = v?.scene !== false; clear = !!v?.clear; $('clear').checked = clear;
   if (kept?.tab && TABS.some(t => t[0] === kept.tab)) st.tab = kept.tab;
   ui();
+  start3d();
+  window.claude?.use?.('downloads').then(d => { downloads = d; showPics() }).catch(() => { });
+}
+const showPics = () => { if (downloads && live3d) document.querySelectorAll('.pic').forEach(x => x.hidden = false) };
+async function start3d() {
+  await Promise.all([domReady, load('base'), ...Object.values(st.slots).map(load)]);
+  if (!raw.base) { $('load').textContent = 'The avatar could not load. Check your connection and reload the page.'; return }
   try {
-    init(); extras = digSite(); sc.add(extras); live3d = true; setScene(scene); sync();
+    init(); extras = digSite(); sc.add(extras); live3d = true; setScene(scene); sync(); showPics();
     new ResizeObserver(size).observe($('cv'));
   } catch (err) { live3d = false; $('load').textContent = '3D view could not start in this browser.'; $('load').hidden = false }
-  window.claude?.use?.('downloads').then(d => { downloads = d; if (d && live3d) document.querySelectorAll('.pic').forEach(x => x.hidden = false) }).catch(() => { });
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ now: snap(), looks, scene, clear, tab: st.tab }));
