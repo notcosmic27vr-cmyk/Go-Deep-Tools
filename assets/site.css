@@ -23,3 +23,4 @@ html body:not(:has(.hero)){padding-left:0;padding-right:0}
 .n.lock{opacity:.72!important}
 .load{padding:24px;text-align:center}
 #out:not(:has(.gp,.head,section)){min-height:100vh}
+.status{min-height:56px}#panel:empty,.right:empty{min-height:80vh}
