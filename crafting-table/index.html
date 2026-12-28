@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Crafting table</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta property="og:title" content="Crafting table"><meta property="og:description" content="Unofficial fan tools for Yeeps Go Deep."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/crafting-table/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<title>Crafting table · Go Deep tools</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><link rel="preload" href="../assets/Quantico-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="../assets/Jaro-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="../assets/site.css"><meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta name="description" content="Every Yeeps Go Deep crafting, furnace, mixing and block cutter recipe on a table you can use."><meta property="og:title" content="Crafting table"><meta property="og:description" content="Every Yeeps Go Deep crafting, furnace, mixing and block cutter recipe on a table you can use."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/crafting-table/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Interactive crafting tools for a block-digging survival game, with tabs for the crafting table (five tiers), furnace, mixing table and block cutter. Drag ingredient icons rendered from the game’s 3D meshes into the slots and the result shows when a recipe matches. A recipe book in the top left lists the recipes for the selected tier and fills the machine when clicked, like the Minecraft recipe book.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>@font-face{font-family:Quantico;src:url(../assets/Quantico-Regular.ttf) format("truetype");font-display:swap}@font-face{font-family:Jaro;src:url(../assets/Jaro-Regular.ttf) format("truetype");font-display:swap}html{font-synthesis:none}.gd-logo{height:22px;width:auto;display:block}</style>
@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 .slot{width:var(--s);height:var(--s);background:var(--slot);border:2px solid var(--slotb);border-radius:3px;display:flex;align-items:center;justify-content:center;padding:3px;position:relative;user-select:none}
 .slot img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .slot.hot{border-color:var(--acc)}
-.tx{font:600 10px/1.1 "Quantico",Quantico,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none}
+.tx{font:600 12px/1.1 "Quantico",Quantico,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none}
 .out{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:130px;text-align:center}
 .out .slot{--s:84px;border-color:var(--res)}
 .out b{font-size:15px;min-height:1.4em}
@@ -38,12 +38,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-of
 input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:4px;padding:9px 12px;width:100%}
 .pal{margin-top:22px}
 .pal h2{font:700 18px/1 Quantico,sans-serif;margin:0 0 10px}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;max-height:360px;overflow:auto;margin-top:10px;padding:2px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;max-height:360px;overflow:auto;margin-top:10px;padding:2px}
 .it .heat{color:var(--res)}
 .sec{grid-column:1/-1;margin:6px 0 0;font:700 15px/1.2 Quantico,sans-serif}
 .it{background:var(--slot);border:2px solid var(--slotb);border-radius:3px;padding:4px 2px 3px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:grab;user-select:none}
 .it img{width:44px;height:44px;object-fit:contain;pointer-events:none}
-.it span{font:600 10px/1.05 "Quantico",Quantico,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none}
+.it span{font:600 12px/1.1 "Quantico",Quantico,sans-serif;text-align:center;overflow-wrap:anywhere;pointer-events:none}
 .it.held{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .ghost{position:fixed;z-index:60;width:56px;height:56px;pointer-events:none;transform:translate(-50%,-50%);opacity:.92}
 .ghost img{width:100%;height:100%;object-fit:contain}
@@ -135,10 +135,10 @@ function view(){
 function pal(){const t=$('q').value.trim().toLowerCase();
   const card=(k,fuel)=>`<div class="it" data-k="${k}" role="button" tabindex="0" aria-label="${esc(nm(k))}${fuel?`, heat ${+FU[k]}`:''}">${IC[k]?pic(k,1):''}<span>${esc(nm(k))}</span>${fuel?`<span class="heat">Heat ${+FU[k]}</span>`:''}</div>`;
   const groups=tab==='furnace'?[['Smelt',[...new Set(CK.map(r=>r.i))].sort(byName)],['Fuel',Object.keys(FU).sort(byName)]]:[['',PAL[tab]||[]]];
-  $('it').innerHTML=groups.map(([h,ks])=>{const m=ks.filter(k=>nm(k).toLowerCase().includes(t));return m.length?(h?`<h3 class="sec">${h}</h3>`:'')+m.map(k=>card(k,h==='Fuel')).join(''):''}).join('')||'<p class="hint">Nothing matches.</p>'}
+  $('it').innerHTML=groups.map(([h,ks])=>{const m=ks.filter(k=>nm(k).toLowerCase().includes(t));return m.length?(h?`<h3 class="sec">${h}</h3>`:'')+m.map(k=>card(k,h==='Fuel')).join(''):''}).join('')||'<p class="hint">No item has that name. Check the spelling or try a shorter word.</p>'}
 function cutter(){const s=st.cut,list=(D.cut[s.mat]||[]).filter(([l,k])=>D.bn[k].toLowerCase().includes(s.q)).sort((a,b)=>a[0]-b[0]||D.bn[a[1]].localeCompare(D.bn[b[1]]));
   $('cutp').innerHTML=`<div class="chips">${Object.entries(MATS).map(([i,l])=>`<button data-mat="${i}" aria-pressed="${+i===s.mat}">${l}</button>`).join('')}</div>`+
-   tiers([1,2,3,4].map(n=>`Cutter tier ${n}`),s.lvl-1)+`<input id="cq" type="search" value="${esc(s.q)}" placeholder="Search blocks" aria-label="Search blocks" style="margin-top:12px"><div class="outs">${list.map(([l,k])=>`<span class="${l>s.lvl?'hi':''}">${esc(D.bn[k])}${l>s.lvl?`<small>needs tier ${l}</small>`:''}</span>`).join('')||'<p class="hint">Nothing matches.</p>'}</div>`;
+   tiers([1,2,3,4].map(n=>`Cutter tier ${n}`),s.lvl-1)+`<input id="cq" type="search" value="${esc(s.q)}" placeholder="Search blocks" aria-label="Search blocks" style="margin-top:12px"><div class="outs">${list.map(([l,k])=>`<span class="${l>s.lvl?'hi':''}">${esc(D.bn[k])}${l>s.lvl?`<small>needs tier ${l}</small>`:''}</span>`).join('')||'<p class="hint">No item has that name. Check the spelling or try a shorter word.</p>'}</div>`;
   $('h').textContent=`${list.length} blocks can be cut from ${MATS[s.mat].toLowerCase()}. Faded ones need a better cutter.`;
   const q=$('cq');q.oninput=()=>{s.q=q.value.trim().toLowerCase();const p=q.selectionStart;cutter();$('cq').focus();$('cq').setSelectionRange(p,p)}}
 function show(){const c=tab==='cut';$('m').hidden=c;$('cutp').hidden=!c;$('pal').hidden=c;$('clr').hidden=c;$('bk').hidden=c;if(c){setBook(false);cutter()}else{view();pal();book()}
@@ -149,7 +149,7 @@ function book(){const t=$('bq').value.trim().toLowerCase();let rows=[];
   if(tab==='mix')rows=MX.map((r,i)=>r.i.length<=st.mix.tier+1&&{i,k:r.o,n:nm(r.o),s:r.i.map(nm).join(', ')}).filter(Boolean);
   const tl=tab==='craft'?`${TI[st.craft.tier][0]}×${TI[st.craft.tier][1]}`:tab==='furnace'?`Tier ${st.furnace.tier}`:tab==='mix'?`Tier ${st.mix.tier}`:'';
   $('pn').querySelector('h2').textContent=`${tl} recipes (${rows.length})`;
-  $('ls').innerHTML=rows.filter(r=>(r.n+' '+r.s).toLowerCase().includes(t)).map(r=>`<button class="rw" data-r="${r.i}">${pic(r.k,1)}<div><b>${esc(r.n)}</b><small>${esc(r.s)}</small>${NA.has(r.k)?'<span class="na">Not obtainable</span>':''}</div></button>`).join('')||'<p class="hint">No recipes match.</p>'}
+  $('ls').innerHTML=rows.filter(r=>(r.n+' '+r.s).toLowerCase().includes(t)).map(r=>`<button class="rw" data-r="${r.i}">${pic(r.k,1)}<div><b>${esc(r.n)}</b><small>${esc(r.s)}</small>${NA.has(r.k)?'<span class="na">Not obtainable</span>':''}</div></button>`).join('')||'<p class="hint">No recipe has that name. Check the spelling or try a shorter word.</p>'}
 function setBook(o){$('pn').classList.toggle('open',o);$('bk').setAttribute('aria-expanded',o)}
 $('bk').onclick=()=>setBook(!$('pn').classList.contains('open'));$('cx').onclick=()=>setBook(false);
 $('ls').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;const i=+b.dataset.r,s=st[tab];held=null;

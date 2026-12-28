@@ -1,0 +1,25 @@
+/* Shared look for every page: one palette, one width, one heading style. */
+:root:root:root{--bg:#0b1117;--card:#121b24;--panel:#121b24;--slot:#203040;--panel2:#18232e;--line:#26364a;--slotb:#3a4f67;--ink:#e7eff6;--mute:#93a6b8;--acc:#ffb02e;--res:#ffb02e;--amber:#ffb02e;--ok:#5fd0c0;--b0:#2c2a20;--b1:#262c31;--b2:#33291f;--b3:#202b37;--b4:#1c313a;--w:1040px;color-scheme:dark}
+:root{scrollbar-color:#3a4f67 #0b1117}
+body{background:var(--bg)}
+/* header bar: runs edge to edge, its content lines up with the page below */
+body>.gd-back,body>.bar:first-child{padding-left:max(16px,env(safe-area-inset-left,0px),calc((100vw - var(--w))/2))!important;padding-right:max(16px,env(safe-area-inset-right,0px),calc((100vw - var(--w))/2))!important}
+html body:has(>.gd-back){padding-top:0;padding-left:0;padding-right:0}
+html body>.gd-back{margin-bottom:20px}
+html body:not(:has(>main>.hero))>main{max-width:calc(var(--w) + 32px);margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));box-sizing:border-box}
+html body h1{font:700 clamp(28px,6vw,40px)/1.05 Jaro,"Arial Narrow",Arial,sans-serif;letter-spacing:.01em;color:var(--ink);text-wrap:balance}
+html body h2{font-family:Jaro,"Arial Narrow",Arial,sans-serif}
+p{text-wrap:pretty}
+/* nothing smaller than 12px */
+.badge,.bd,span.b{font-size:12px!important}
+/* wide tables fit a phone */
+@media (max-width:560px){.tab th,.tab td{padding-left:8px!important;padding-right:8px!important}.tab th{letter-spacing:0!important}.tab td.nm{min-width:6.5em!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+/* logo and "All tools" sit with a gap on the tabbed pages */
+body>.bar:first-child>a{gap:8px}
+html body:not(:has(.hero)){padding-left:0;padding-right:0}
+.gd-logo{flex:none}
+/* locked research stays readable */
+.n.lock{opacity:.72!important}
+.load{padding:24px;text-align:center}
+#out:not(:has(.gp,.head,section)){min-height:100vh}

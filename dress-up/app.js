@@ -1,7 +1,7 @@
 /* Wardrobe state, controls and pictures. The 3D model code (geo, init, paint, meshes) is in model.js and runs first. */
 const KEY = 'yeep-dress-up';
 const BODY0 = 'bodyColor_blue', EYE0 = 'eyeColor_yellow';
-const TABS = [['sets', 'Outfits'], ['pieces', 'Pieces'], ['hair', 'Hair'], ['color', 'Colours'], ['shop', 'Shop'], ['looks', 'Saved']];
+const TABS = [['sets', 'Outfits'], ['pieces', 'Pieces'], ['hair', 'Hair'], ['color', 'Colors'], ['shop', 'Shop'], ['looks', 'Saved']];
 const PIECE_SLOTS = [...CLOTH, 'zipper'];
 const NO_PRICE = 'Not on the tree';
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -58,7 +58,7 @@ function randomLook() {
     randomColours();
   });
 }
-/* Cost of the look: whole priced outfits, priced single items and colours. */
+/* Cost of the look: whole priced outfits, priced single items and colors. */
 function price() {
   let total = 0, cash = 0; const covered = new Set(), parts = [], lines = [];
   for (const S of DATA.sets) {
@@ -69,8 +69,8 @@ function price() {
   let unpriced = 0;
   for (const id of Object.values(st.slots)) { if (covered.has(id)) continue; const c = coins(PC[id].tag); if (c !== null) { total += c; lines.push(`${PC[id].n} ${c.toLocaleString()}`) } else if (!/free/i.test(PC[id].tag || '')) unpriced++ }
   const bc = DATA.colors.body.find(c => c.id === st.body), ec = DATA.colors.eye.find(c => c.id === st.eye);
-  if (bc?.p) { total += bc.p; lines.push(`${bc.n} body colour ${bc.p.toLocaleString()}`) }
-  if (ec?.p) { total += ec.p; lines.push(`${ec.n} eye colour ${ec.p.toLocaleString()}`) }
+  if (bc?.p) { total += bc.p; lines.push(`${bc.n} body color ${bc.p.toLocaleString()}`) }
+  if (ec?.p) { total += ec.p; lines.push(`${ec.n} eye color ${ec.p.toLocaleString()}`) }
   return { total, cash, unpriced, parts, lines };
 }
 
@@ -84,7 +84,7 @@ function shopPanel() {
   DATA.sets.forEach(s => { const c = coins(s.tag); if (c !== null) rows.push([s.n, 'Outfit', c, s.ids.length + ' pieces']) });
   DATA.pieces.forEach(p => { if (setOf(p.id)) return; const c = coins(p.tag); if (c !== null) rows.push([p.n, SLOTS[p.slot], c, '']) });
   let csum = 0;
-  [['Fabric colours', DATA.colors.body], ['Eye colours', DATA.colors.eye]].forEach(([l, a]) => { const L = a.filter(c => c.p); if (L.length) { csum += L.reduce((t, c) => t + c.p, 0); rows.push([l, L.length + ' colours', L[0].p, L.map(c => c.n).join(', '), 1]) } });
+  [['Fabric colors', DATA.colors.body], ['Eye colors', DATA.colors.eye]].forEach(([l, a]) => { const L = a.filter(c => c.p); if (L.length) { csum += L.reduce((t, c) => t + c.p, 0); rows.push([l, L.length + ' colors', L[0].p, L.map(c => c.n).join(', '), 1]) } });
   const sum = rows.filter(r => !r[4]).reduce((t, r) => t + r[2], 0) + csum;
   const none = [...DATA.sets.filter(s => usd(s.tag) === null && coins(s.tag) === null).map(s => [s.n, 'Outfit', s.ids.length + ' pieces']),
     ...DATA.pieces.filter(p => !setOf(p.id) && !priceOf(p)).map(p => [p.n, SLOTS[p.slot], ''])];
@@ -118,7 +118,7 @@ function panel() {
   }
   else if (st.tab === 'hair') h = `<div class="grid">${DATA.pieces.filter(p => p.slot === 'hair').map(p => card(`data-p="${p.id}"`, jpg(p.t), p.n, p.tag || NO_PRICE)).join('')}</div><p class="note" style="margin-top:10px">Hair and hats share the head spot, so wearing one takes off the other, like in the game.</p>`;
   else if (st.tab === 'shop') h = shopPanel();
-  else if (st.tab === 'color') h = `<h3>Fabric</h3><div class="sw">${DATA.colors.body.map(c => swatch(`data-b="${c.id}"`, c)).join('')}</div><h3>Eyes</h3><div class="sw">${DATA.colors.eye.map(c => swatch(`data-e="${c.id}"`, c)).join('')}<button data-e="" style="--c:#1d3a9e"><i></i>Raw model<small>No eye colour</small></button></div>`;
+  else if (st.tab === 'color') h = `<h3>Fabric</h3><div class="sw">${DATA.colors.body.map(c => swatch(`data-b="${c.id}"`, c)).join('')}</div><h3>Eyes</h3><div class="sw">${DATA.colors.eye.map(c => swatch(`data-e="${c.id}"`, c)).join('')}<button data-e="" style="--c:#1d3a9e"><i></i>Raw model<small>No eye color</small></button></div>`;
   else h = looks.length ? `<div class="grid big">${looks.map((l, i) => `<div class="look">${card(`data-l="${i}"`, l.img, l.name, '')}<button class="del" data-d="${i}" aria-label="Delete ${esc(l.name)}">×</button></div>`).join('')}</div>`
     : `<p class="empty">No saved looks yet. Dress your Yeep, then press <b>Save look</b> to keep it here.</p>`;
   $('panel').innerHTML = h;
@@ -147,8 +147,8 @@ function ui() {
   const ids = [...PIECE_SLOTS, 'hair'].map(s => st.slots[s]).filter(Boolean);
   $('worn').innerHTML = ids.length ? ids.map(id => `<button class="chip" data-x="${id}" aria-label="Take off ${esc(PC[id].n)}">${esc(PC[id].n)}<span aria-hidden="true">×</span></button>`).join('') : '<span class="bare">Nothing on yet. Tap an outfit to start.</span>';
   const bc = DATA.colors.body.find(c => c.id === st.body), ec = DATA.colors.eye.find(c => c.id === st.eye);
-  if (bc?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="body" aria-label="Back to the free body colour">${esc(bc.n)} body colour<span aria-hidden="true">×</span></button>`);
-  if (ec?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="eye" aria-label="Back to the free eye colour">${esc(ec.n)} eye colour<span aria-hidden="true">×</span></button>`);
+  if (bc?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="body" aria-label="Back to the free body color">${esc(bc.n)} body color<span aria-hidden="true">×</span></button>`);
+  if (ec?.p) $('worn').insertAdjacentHTML('beforeend', `<button class="chip" data-xc="eye" aria-label="Back to the free eye color">${esc(ec.n)} eye color<span aria-hidden="true">×</span></button>`);
 }
 let sayT; function say(t) { $('say').textContent = t; clearTimeout(sayT); sayT = setTimeout(() => $('say').textContent = '', 3500) }
 function tab(k, focus) { st.tab = k; panel(); ui(); if (focus) $('tab-' + k).focus() }
@@ -291,7 +291,7 @@ async function start3d() {
   try {
     init(); extras = digSite(); sc.add(extras); live3d = true; setScene(scene); sync(); showPics();
     new ResizeObserver(size).observe($('cv'));
-  } catch (err) { live3d = false; $('load').textContent = '3D view could not start in this browser.'; $('load').hidden = false }
+  } catch (err) { live3d = false; $('load').textContent = 'The 3D view could not load. Check your connection and refresh, or try another browser. Everything else on this page still works.'; $('load').hidden = false }
 }
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ now: snap(), looks, scene, clear, tab: st.tab }));
