@@ -24,3 +24,10 @@ html body:not(:has(.hero)){padding-left:0;padding-right:0}
 .load{padding:24px;text-align:center}
 #out:not(:has(.gp,.head,section)){min-height:100vh}
 .status{min-height:56px}#panel:empty,.right:empty{min-height:80vh}
+
+/* sound buttons */
+.sb{flex:none;width:44px;height:44px;padding:0;display:inline-grid;place-items:center;border:2px solid var(--line);border-radius:10px;background:var(--slot);color:var(--ink);cursor:pointer}
+.sb svg{fill:currentColor;display:block}.sb .st{display:none}.sb:hover{border-color:var(--acc)}.sb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.sb.on{background:var(--acc);border-color:var(--acc);color:#0b1117}.sb.on[data-loop] .pl{display:none}.sb.on[data-loop] .st{display:block}.sb.bad{border-color:#e0604c}
+.snds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:8px}
+.snd{display:flex;align-items:center;gap:10px;min-width:0}.snd>div{min-width:0}.snd b{display:block;font-weight:700;line-height:1.25;overflow-wrap:anywhere}.snd small{color:var(--mute);font-size:13px}

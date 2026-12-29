@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sound effects · Go Deep tools</title><link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48.png"><link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png"><link rel="icon" sizes="any" href="../assets/favicon.ico"><link rel="apple-touch-icon" href="../assets/apple-touch-icon.png"><meta name="theme-color" content="#0b1117"><link rel="preload" href="../assets/Quantico-Regular.ttf" as="font" type="font/ttf" crossorigin><link rel="preload" href="../assets/Jaro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<meta property="og:site_name" content="Go Deep tools"><meta property="og:type" content="website"><meta name="description" content="Play all 1,672 sound effects from Yeeps Go Deep: mobs, weapons, blocks, machines, caves and menus."><meta property="og:title" content="Sound effects"><meta property="og:description" content="Play all 1,672 sound effects from Yeeps Go Deep: mobs, weapons, blocks, machines, caves and menus."><meta property="og:url" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/sounds/"><meta property="og:image" content="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/assets/og.png"><meta name="twitter:card" content="summary_large_image">
+<style>.gd-back{margin-bottom:12px;display:flex;align-items:center;min-height:44px;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));background:#0b1117;border-bottom:2px solid #26364a;font:700 15px/1 Jaro,"Arial Narrow",Arial,sans-serif}.gd-back a{color:#e7eff6;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-right:12px}.gd-back a:hover{color:#ffb02e}.gd-back a:focus-visible{outline:3px solid #ffb02e;outline-offset:-3px}</style>
+<style>
+@font-face{font-family:Quantico;src:url(../assets/Quantico-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:Jaro;src:url(../assets/Jaro-Regular.ttf) format("truetype");font-display:swap}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 16px/1.45 Quantico,"Helvetica Neue",Arial,sans-serif;padding-bottom:56px}
+h1{margin:0 0 8px}.sub{margin:0 0 16px;color:var(--mute);max-width:62ch}
+#q{width:100%;min-height:48px;padding:8px 14px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px}
+#q:focus-visible,.ch:focus-visible,summary:focus-visible,.v:focus-visible,.us a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ch{min-height:40px;padding:4px 14px;font:inherit;font-size:15px;color:var(--ink);background:var(--slot);border:2px solid var(--line);border-radius:999px;cursor:pointer}
+.ch:hover{border-color:var(--acc)}.ch[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#0b1117;font-weight:700}
+.cnt{margin:12px 0 0;color:var(--mute);font-size:14px}
+h2{font-weight:400;font-size:28px;line-height:1.1;margin:30px 0 4px}h3{font-size:15px;margin:18px 0 8px;color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;align-items:start}
+.c{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.c details{margin-top:6px}.c summary{cursor:pointer;color:var(--mute);font-size:14px;min-height:32px;display:flex;align-items:center}.c summary::before{content:"+";width:1em;font-weight:700;color:var(--acc)}.c details[open] summary::before{content:"\2212"}
+.vs{display:flex;flex-wrap:wrap;gap:6px}.vs .sb{width:40px;height:40px}.vs .sb svg{display:none}.vs .sb::before{content:attr(data-n);font:700 14px/1 Quantico,Arial,sans-serif}
+.us{margin:8px 0 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}.us a{color:var(--ink)}
+</style><link rel="stylesheet" href="../assets/site.css"></head><body><nav class="gd-back" aria-label="Site"><a href="../">&larr; <img class="gd-logo" src="../assets/logo-tight.png" alt="Go Deep" width="34" height="22"> All tools</a></nav>
+<main><h1>Sound effects</h1>
+<p class="sub">Every sound effect in Go Deep 0.1.7. Many have several versions, and the game picks one each time. Press play again to hear the next one.</p>
+<label for="q" hidden>Search sounds</label><input id="q" type="search" placeholder="Search sounds, like musket or frog" aria-label="Search sounds" autocomplete="off">
+<div class="chs" id="chs" role="group" aria-label="Sound type"></div>
+<p class="cnt" id="cnt" role="status"></p><div id="out"></div></main>
+<script src="../assets/sounds.js"></script><script src="used.js"></script>
+<script>
+var G=SND.g,O=['Mobs','Weapons','Items','Blocks','Machines','Player','Ambience','Menus'],$=function(i){return document.getElementById(i)},cat='Mobs',KEYS=Object.keys(G),
+esc=function(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+$('chs').innerHTML=['All'].concat(O).map(function(c){return '<button type="button" class="ch" data-c="'+c+'">'+c+'</button>'}).join('');
+function card(k){var g=G[k],c=SND.clips([k]),u=USED[k];
+return '<div class="c"><div class="snd">'+SND.btn(c,esc(g[0]),g[4])+'<div><b>'+esc(g[0])+'</b><small data-of>'+(c.length>1?c.length+' versions':'1 sound')+'</small></div></div>'+
+(u?'<p class="us">Used by '+u.slice(0,4).map(function(x){return '<a href="../how-to-get-it/#'+encodeURIComponent(x[0])+'">'+esc(x[1])+'</a>'}).join(', ')+(u.length>4?' and '+(u.length-4)+' more':'')+'</p>':'')+
+(c.length>1?'<details data-k="'+k+'"><summary>Pick a version</summary><div class="vs"></div></details>':'')+'</div>'}
+function draw(){SND.stop();var q=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean),n=0,f=0,h='';
+var hit=KEYS.filter(function(k){var g=G[k];if(!q.length)return cat==='All'||g[1]===cat;var t=(g[0]+' '+g[1]+' '+g[2]+' '+k+' '+(USED[k]||[]).map(function(x){return x[1]}).join(' ')).toLowerCase();return q.every(function(w){return t.indexOf(w)>=0})});
+O.forEach(function(c){var l=hit.filter(function(k){return G[k][1]===c});if(!l.length)return;h+='<section><h2>'+c+'</h2>';
+var subs=[];l.forEach(function(k){if(subs.indexOf(G[k][2])<0)subs.push(G[k][2])});subs.sort();
+subs.forEach(function(s){h+=(s?'<h3>'+s+'</h3>':'')+'<div class="g">'+l.filter(function(k){return G[k][2]===s}).map(card).join('')+'</div>'});h+='</section>'});
+hit.forEach(function(k){n++;f+=G[k][3]});
+$('out').innerHTML=h;$('cnt').textContent=n?n+' sound'+(n>1?'s':'')+', '+f+' with every version':'No sounds match that. Try a shorter word.';
+[].forEach.call($('chs').children,function(b){b.setAttribute('aria-pressed',!q.length&&b.dataset.c===cat)})}
+$('chs').addEventListener('click',function(e){var b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;$('q').value='';try{history.replaceState(null,'','#'+cat.toLowerCase())}catch(x){}draw()});
+$('q').addEventListener('input',draw);
+$('out').addEventListener('toggle',function(e){var d=e.target,v=d.querySelector&&d.querySelector('.vs');if(!v||!d.open||v.innerHTML)return;
+v.innerHTML=SND.clips([d.dataset.k]).map(function(c,i){return SND.btn([c],'version '+(i+1),0).replace('<button','<button data-n="'+(i+1)+'"')}).join('')},true);
+function hash(){var h=location.hash.slice(1).toLowerCase();['All'].concat(O).forEach(function(c){if(c.toLowerCase()===h)cat=c});draw()}
+window.addEventListener('hashchange',hash);hash();
+</script></body></html>
