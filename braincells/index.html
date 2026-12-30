@@ -64,7 +64,7 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 </style>
 <main>
 <h1>Braincell guide</h1>
-<p class="sub">Braincells are the research currency used to unlock things. Here is every source I found in the game files, from build 0.1.7 (79).</p>
+<p class="sub">Braincells are the research currency used to unlock things. Here is every source I found in the game files, from build 0.1.8 (80).</p>
 <h2 class="sec">Random drops</h2>
 <p class="note"><b>Chance</b> is the base chance per action. The game also applies a cooldown and a time-based adjustment that I could not read (see Cooldowns below), so real rates may be lower. <b>Average</b> is chance times the middle of the range.</p>
 <div class="tabw"><table class="tab" id="g"><thead><tr><th>Source</th><th>Chance</th><th>Braincells</th><th>Average</th></tr></thead><tbody></tbody></table></div>
@@ -82,7 +82,7 @@ summary .n{margin-left:auto;color:var(--mute);font-weight:500;font-size:13px}
 <p class="foot">Know a source I missed or an amount I got wrong? Tell me through the suggestions form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeHecy677NZkT0ajQ5gcx1EuJlhmVWM_3mvn86rvoMBWDzu-w/viewform">suggest a change</a>.</p>
 </main>
 <script>
-const G=[["Place any block", 0.1, 1, 1], ["Farm crop", 0.1, 1, 1], ["Small natural block", 0.25, 1, 1], ["Medium natural block", 0.35, 1, 2], ["Large natural block", 0.5, 1, 3], ["Ore, hardness 2", 0.5, 2, 4], ["Ore, hardness 3", 0.66, 3, 5], ["Ore, hardness 4", 0.75, 4, 6], ["Pot", 0.33, 2, 3], ["Fallen log", 0.25, 1, 2], ["Fallen mushroom tree", 0.25, 1, 3], ["Chicken", 0.35, 1, 1], ["Alpaca", 0.35, 2, 3], ["Frog", 0.35, 2, 3], ["Jellyfish", 0.35, 1, 2], ["Crab", 0.1, 1, 1], ["Bear (boss)", 1, 10, 20], ["Shark (boss)", 1, 15, 25]];
+const G=[["Place any block", 0.1, 1, 1], ["Farm crop", 0.1, 1, 1], ["Small natural block", 0.25, 1, 1], ["Medium natural block", 0.35, 1, 2], ["Large natural block", 0.5, 1, 3], ["Ore, hardness 2", 0.5, 2, 4], ["Ore, hardness 3", 0.66, 3, 5], ["Ore, hardness 4", 0.75, 4, 6], ["Pot", 0.33, 2, 3], ["Fallen log", 0.25, 1, 2], ["Fallen mushroom tree", 0.25, 1, 3], ["Chicken", 0.35, 1, 1], ["Alpaca", 0.35, 2, 3], ["Frog", 0.35, 2, 3], ["Jellyfish", 0.35, 1, 2], ["Bear (boss)", 1, 10, 20], ["Shark (boss)", 1, 15, 25]];
 const A=[[10, "Craft your first pickaxe"], [10, "Smash your first wood and stone (3)"], [25, "Reach the Stone Age"], [25, "Chop down a big tree"], [25, "Store an item in a chest"], [25, "Place 10 Wood Blocks"], [75, "Make 5 different shapes in a Block Cutter"], [75, "Kill 5 Alpacas"], [25, "Smelt Wood to make Charcoal"], [100, "Discover Copper Ore"], [100, "Smelt Copper Ore in a furnace"], [50, "Reach the Bronze Age"], [25, "Discover Clay"], [25, "Discover Sand"], [100, "Discover Iron Ore"], [25, "Place 100 blocks in your base"], [25, "Open all 3 types of Loot Crates"], [25, "Revive another Yeep"], [50, "Harvest 10 Wheat"], [100, "Defeat the Bear"], [100, "Smelt Iron Ore in the Tier 2 Furnace"], [75, "Reach the Iron Age"], [25, "Discover Lead Ore"], [25, "Discover Sulfur Ore"], [25, "Shoot 10 Squid Missiles out of the air"], [100, "Defeat the Shark"], [25, "Store an item in Smart Storage"], [50, "Mix Sulfur and Charcoal together"]];
 const K='gd-bc';let done=new Set();
 try{done=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
