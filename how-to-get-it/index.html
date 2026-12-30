@@ -73,7 +73,9 @@ D.m.forEach(m=>{if(m.k==='craft')m.g.flat().forEach(a=>au(a,m.o));else if(m.k===
 const need=m=>{const k=m.k;if(k==='craft')return m.g.flat().filter(Boolean);if(k==='smelt')return [m.i];if(k==='mix')return m.i;if(k==='tool'||k==='grow'||k==='other')return m.from?[m.from]:[];if(k==='drop')return m.sid?[m.sid]:[];return []};
 const okS=new Set();for(let ch=true;ch;){ch=false;for(const o in by){if(okS.has(o)||(E[o]&&E[o].nr))continue;if(by[o].some(m=>m.k!=='unlock'&&need(m).every(r=>okS.has(r)))){okS.add(o);ch=true}}}
 const blk=id=>{const b=new Set();(by[id]||[]).forEach(m=>{if(m.k!=='unlock')need(m).forEach(r=>{if(!okS.has(r)&&E[r])b.add(r)})});return [...b]};
-const gone=id=>!E[id].w&&(!!E[id].nr||!okS.has(id)&&(!by[id]||blk(id).length>0));
+const goneM=new Map(),gone=id=>{let v=goneM.get(id);if(v===undefined){v=!E[id].w&&(!!E[id].nr||!okS.has(id)&&(!by[id]||blk(id).length>0));goneM.set(id,v)}return v};
+const COL=new Intl.Collator(undefined,{numeric:true}).compare,later=(ids,f)=>`<div class="g" data-ids="${ids.join(' ')}"></div>`;
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.querySelector)return;const g=d.querySelector(':scope>[data-ids]');if(!g||g.firstChild)return;g.innerHTML=g.dataset.ids.split(' ').map(id=>`<button data-go="${id}">${ico(id)}<span class="t">${nm(id)}</span></button>`).join('')},true);
 const ico=id=>IC[id]?`<img src="../assets/i/${IC[id]}" alt="" loading="lazy" decoding="async">`:`<span class="sq">${esc(E[id].n[0])}</span>`;
 const nm=id=>esc(E[id].n),lk=(id,n)=>`<button class="lk" data-go="${id}">${ico(id)}${n>1?n+'× ':''}${nm(id)}</button>`;
 const naBox=id=>{if(E[id].rm)return `<div class="na"><b>Removed from Go Deep</b><div>${esc(E[id].rm)}</div></div>`;if(E[id].nr)return `<div class="na"><b>Not obtainable in Go Deep</b><div>${(by[id]||[]).some(m=>m.k==='craft')?'The game files have a recipe for it, but it':'It is named in the game files, but it'} was never added to the game’s ${E[id].t==='Block'?'block':'item'} list, so nothing in the game can give it to you.</div></div>`;const b=blk(id);return `<div class="na"><b>Currently not able to be gotten in Go Deep</b>${b.length?`<div>Every way to make it needs something that can’t currently be gotten either:</div><div class="row">${b.slice(0,6).map(x=>lk(x)).join('')}</div>`:'<div>Nothing in the game files gives this item.</div>'}</div>`};
@@ -167,7 +169,6 @@ document.addEventListener('click',e=>{const ro=e.target.closest('.ro');if(ro){e.
   if(e.target.closest('#bk')){const p=hist.pop();if(p){cur=p;page(p);scrollTo({top:0})}if(!hist.length&&!cur)home()}});
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details.dt')||!d.open)return;const n=d.querySelector(':scope>.nest');if(n.dataset.f)return;n.dataset.f=1;
   const id=d.dataset.id,h=sections(id,+d.dataset.d+1,false);n.innerHTML=(gone(id)?'<div class="none"><b>Currently not able to be gotten in Go Deep.</b></div>':'')+(h||(gone(id)?'':'<div class="none">No way to get this was found in the data.</div>'))+`<button class="lk" data-go="${id}">Open full page</button>`},true);
-home();
 </script>
 </body>
 </html>
@@ -221,7 +222,7 @@ window.addEventListener('hashchange',()=>{const h=fromHash();if(h&&E[h]&&h!==cur
 const deco=()=>document.querySelectorAll('#out details.dt>summary:not([data-pg])').forEach(sm=>{sm.dataset.pg=1;const id=sm.parentNode.dataset.id;if(!E[id])return;const x=document.createElement('a');x.className='pg';x.href='#'+encodeURIComponent(id);x.dataset.go=id;x.textContent='Open page';x.title='Open the page for '+E[id].n;sm.append(x)});
 new MutationObserver(deco).observe($('out'),{childList:true,subtree:true});
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a.pg');if(!a)return;e.preventDefault();e.stopPropagation();go(a.dataset.go)},true);
-const h0=fromHash();if(h0&&E[h0])go(h0,false);
+
 })();
 </script>
 <style id="wiki-dark">
@@ -231,7 +232,7 @@ h1,h2,h3{font-family:Jaro,"Arial Narrow",Arial,sans-serif;letter-spacing:.01em}
 h1{color:var(--ink)}
 .find input,.find .bar input{background:var(--card);color:var(--ink);border-color:var(--slotb)}
 .cb{background:var(--acc)!important;color:#1b1303!important;border-color:var(--acc)!important}
-#wiki-browse{display:grid;gap:18px;margin-top:6px}
+#wiki-browse{display:grid;gap:6px;margin-top:6px}
 #wiki-browse h2{font-size:20px;margin:0 0 8px;color:var(--ink)}
 #wiki-browse .ct{color:var(--mute);font-family:Quantico,sans-serif;font-size:13px;margin-left:6px}
 #wiki-browse .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
@@ -246,12 +247,10 @@ h1{color:var(--ink)}
 const TY={"arrow_bomb":"Ammo","arrow_grappling":"Ammo","arrow_iron":"Ammo","arrow_stone":"Ammo","assaultRifle":"Ranged","assaultRifleMagazine":"Ammo","axe_bronze":"Tool","axe_iron":"Tool","axe_stone":"Tool","boomshroomBomb":"Explosive","bow":"Ranged","bucket_bronze":"Other","club_wooden":"Melee","craftingHammer_tier0":"Other","craftingHammer_tier1":"Other","craftingHammer_tier2":"Other","craftingHammer_tier3":"Other","craftingHammer_tier4":"Other","crossbow":"Ranged","explosiveGrenade":"Explosive","explosiveKeg":"Explosive","handheldRadio":"Other","hoe_bronze":"Tool","InGameCamera":"Other","key_lootCrate_bear":"Key","key_newPlayerSupplyCrate":"Key","keycard_green":"Key","marshmallow":"Other","meritToken_tier0":"Token","meritToken_tier1":"Token","meritToken_tier2":"Token","meritToken_tier3":"Token","meritToken_tier4":"Token","musket":"Ranged","musketball":"Ammo","pickaxe_bronze":"Tool","pickaxe_bronze_colony":"Tool","pickaxe_iron":"Tool","pickaxe_stone":"Tool","pickaxe_wooden":"Tool","playerHead":"Other","playerHeart":"Other","resource_blackPowder":"Resource","resource_brick":"Resource","resource_charcoal":"Resource","resource_clay":"Resource","resource_cloth":"Resource","resource_coal":"Resource","resource_glass":"Resource","resource_ingot_bronze":"Resource","resource_ingot_iron":"Resource","resource_ingot_lead":"Resource","resource_nugget_iron":"Resource","resource_nugget_lead":"Resource","resource_ore_copper":"Resource","resource_ore_iron":"Resource","resource_ore_lead":"Resource","resource_ore_sulfur":"Resource","resource_sand":"Resource","resource_smelted_sulfur":"Resource","resource_smoothStone":"Resource","resource_soil":"Resource","resource_stick":"Resource","resource_stone":"Resource","resource_string":"Resource","resource_wheat":"Resource","resource_wood":"Resource","rifleRound":"Ammo","skewerStick":"Melee","sledgeHammer":"Tool","spear_bronze":"Melee","spear_bronze_mineStaff":"Melee","spear_stone":"Melee","spear_wooden":"Melee","sword_bronze":"Melee","sword_iron":"Melee","tagFlag":"Other","armor_bronze_arms":"Armor","armor_bronze_chest":"Armor","armor_bronze_head":"Armor","minersHelmet":"Other","longsword_steel":"Melee","pistol":"Ranged","pumpShotgun":"Ranged","buckshotShell":"Ammo","pistolMagazine":"Ammo","pistolRound":"Ammo","arrow_flaming":"Ammo","resource_gunpowder":"Resource","resource_ingot_steel":"Resource","resource_concrete":"Resource","resource_quartz":"Resource","resource_nugget_steel":"Resource","resource_ore_steel":"Resource","resource_lime":"Resource","resource_sparkPowder":"Resource","VoxelGun":"Tool","opMiningLaser":"Tool","flashlight":"Other","lidarScanner":"Other","blockItem":"Other","cosmeticItem":"Other","grenadePin":"Other","stackItem":"Other"};const cats={};Object.keys(E).forEach(id=>{const sd=TY[id]?{t:TY[id]}:null;const c=E[id].w?E[id].w:E[id].rm?'Removed':E[id].t==='Block'?'Blocks':E[id].t==='Cosmetic'?'Cosmetics':(sd&&sd.t)||'Materials';(cats[c]=cats[c]||[]).push(id)});
 const order=Object.keys(cats).filter(c=>c!=='Blocks'&&c!=='Materials').sort().concat(cats.Materials?['Materials']:[]);
 const cell=id=>`<button data-go="${id}">${ico(id)}<span class="t">${nm(id)}</span></button>`;
-const srt=a=>a.slice().sort((x,y)=>E[x].n.localeCompare(E[y].n));
+const srt=a=>a.slice().sort((x,y)=>COL(E[x].n,E[y].n));
 home=function(){
   $('out').innerHTML=`<p class="try">Try: ${['resource_wheat','resource_soil','resource_ingot_iron','crossbow','resource_gunpowder','key_newPlayerSupplyCrate'].filter(i=>E[i]).map(i=>`<button data-go="${i}">${esc(E[i].n)}</button>`).join('')}</p>`+
-  `<div id="wiki-browse">`+order.map(c=>`<section><h2>${esc(c)}<span class="ct">${cats[c].length}</span></h2><div class="g">${srt(cats[c]).map(cell).join('')}</div></section>`).join('')+
-  (cats.Blocks?`<details><summary>Blocks<span class="ct">${cats.Blocks.length}</span></summary><div class="g">${srt(cats.Blocks).map(cell).join('')}</div></details>`:'')+`</div>`};
-if(!location.hash||location.hash==='#')home();
+  `<div id="wiki-browse"><h2>Browse by type</h2>`+order.concat(cats.Blocks?['Blocks']:[]).map(c=>`<details><summary>${esc(c)}<span class="ct">${cats[c].length}</span></summary>${later(srt(cats[c]))}</details>`).join('')+`</div>`};
 })();
 </script>
 <style id="wiki-groups-css">
@@ -331,7 +330,7 @@ const G=[
 ['blocks','b:stone_1x1','All blocks','Every block, grouped by family.',B],
 ['unobtainable','',"Unobtainable",'Things you can’t get in the game right now, sorted by why.',id=>gone(id)||!!E[id].no,'',null,UN]
 ];
-const members=g=>Object.keys(E).filter(id=>g[4](id)).sort((a,b)=>E[a].n.localeCompare(E[b].n,undefined,{numeric:true}));
+const members=g=>Object.keys(E).filter(id=>g[4](id)).sort((a,b)=>COL(E[a].n,E[b].n));
 const cell=id=>`<button data-go="${id}">${ico(id)}<span class="t">${nm(id)}</span></button>`;
 const hs=s=>'#g-'+s;
 let cache=null;const all=()=>cache||(cache=G.map(g=>({g,m:members(g)})).filter(x=>x.m.length));
@@ -347,7 +346,7 @@ function groupPage(slug){
   }else if(sp){
     const f={};m.forEach(id=>(f[sp(id)]=f[sp(id)]||[]).push(id));
     if(!g[6])for(const k of Object.keys(f))if(f[k].length<3&&k!=='Other'){(f.Other=f.Other||[]).push(...f[k]);delete f[k]}
-    body=Object.keys(f).sort((a,b)=>(a==='Other')-(b==='Other')||a.localeCompare(b)).map(k=>`<details${g[6]||Object.keys(f).length===1?' open':''}><summary>${esc(k)}<span class="ct">${f[k].length}</span></summary>${gridHtml(f[k])}</details>`).join('');
+    body=Object.keys(f).sort((a,b)=>(a==='Other')-(b==='Other')||a.localeCompare(b)).map(k=>`<details${g[6]||Object.keys(f).length===1?' open':''}><summary>${esc(k)}<span class="ct">${f[k].length}</span></summary>${g[6]||Object.keys(f).length===1?gridHtml(f[k]):later(f[k])}</details>`).join('');
   }else body=gridHtml(m);
   $('res').hidden=true;
   $('out').innerHTML=`<div class="gp"><a class="top" href="#">← All groups</a><h2>${esc(g[2])}<span class="ct">${m.length}</span></h2><p class="bl">${esc(g[3])}</p>${g[5]||''}${body}</div>`;
@@ -388,7 +387,7 @@ const pageW=page;page=function(id){if(E[id].w)return worldPage(id);pageW(id);
   if(E[id].nt)document.querySelector('#out .na').insertAdjacentHTML('beforeend',`<div>${esc(E[id].nt)}</div>`);
   const c=/^b:(lootCrate|newPlayer|pot_|natural_ore)/.test(id)&&inside(id);if(c){const s=document.querySelector('#out .sec'),t=sec(/crate/i.test(id)||/pot_/.test(id)?'What’s inside':'What it drops',c);s?s.insertAdjacentHTML('beforebegin',t):$('out').insertAdjacentHTML('beforeend',t)}
   const at=Object.keys(E).filter(p=>E[p].cr&&E[p].cr.some(x=>x[0]===id));if(at.length){const n=document.getElementById('snds');const t=sec('Where to find it',btns(at.map(x=>[x])));n?n.insertAdjacentHTML('beforebegin',t):$('out').insertAdjacentHTML('beforeend',t)}};
-{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}if(E[h]&&!h.startsWith('g:')){hist.length=0;page(h)}}
+{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}if(E[h]&&!h.startsWith('g:')&&!E[h].u){hist.length=0;cur=h;page(h);if(document.getElementById('cp'))fillCp()}}
 const route=()=>{const h=location.hash;if(h.startsWith('#g-')){groupPage(h.slice(3))}else if(!h||h==='#'){home()}};
 window.addEventListener('hashchange',route);
 if(location.hash.startsWith('#g-'))groupPage(location.hash.slice(3));
