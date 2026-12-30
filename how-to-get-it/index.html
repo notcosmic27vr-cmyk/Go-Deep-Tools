@@ -58,6 +58,7 @@ button:focus-visible,input:focus-visible,.n:focus-visible{outline:3px solid var(
 <h1>Go Deep wiki</h1>
 <p class="sub">Search any item, block, mob, place or group. Tap any ingredient to open its page. Every page has its own link you can share.</p>
 <form id="fm" class="find" role="search" action="javascript:void(0)"><div class="bar"><input id="q" type="search" enterkeyhint="search" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Try bear, wheat, armor…" aria-label="Search the wiki" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="res"><button type="submit" id="sb" class="cb">Search</button></div><div id="res" class="res" role="listbox" hidden></div></form>
+<button type="button" id="wb" hidden>← Back</button>
 <div id="out"></div><noscript><p class="none"><b>Search isn’t running.</b> This page needs JavaScript, and the viewer you opened it in (a chat app, Files or Quick Look preview) has it turned off. Open the file in Safari or Chrome instead (Share → Open in Safari / Chrome), or use the online version: <a href="https://notcosmic27vr-cmyk.github.io/Go-Deep-Tools/how-to-get-it/">the Go Deep tools site</a></p></noscript>
 <p class="note">Chances and counts come from the game’s loot tables. “Capped at N a day” is a daily limit stored with the loot table. It is shared by every source that uses that table (all iron deposits, all frogs, all pots of that kind), and the data doesn’t say whether it is per player or per world, or whether it counts drops or items. Plain terrain you dig isn’t covered, because the data doesn’t list what it gives. Shops in the game only sell research and bundles, so none are listed. “Currently not able to be gotten” means the game files have no source for the item, or every way to make it needs something that has none. “Tier” for crafting tables is the in-game tier.</p>
 </main>
@@ -145,7 +146,7 @@ function fillCp(){const r=route(cur),ta=$('cp');if(!ta)return;
 async function copyCp(){const ta=$('cp');try{await navigator.clipboard.writeText(ta.value);$('cps').textContent='Copied'}catch(e){ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}$('cps').textContent=ok?'Copied':'Select the text and copy it'}}
 const CPH='<div class="sec"><h3>Copy and paste</h3><div class="seg" role="group" aria-label="Format"><button data-fmt="one" aria-pressed="true">One line</button><button data-fmt="steps" aria-pressed="false">Steps</button></div><textarea id="cp" readonly rows="3" aria-label="Copyable text for how to get this"></textarea><div class="row"><button class="cb" id="cpb">Copy</button><span id="cps" role="status"></span></div></div>';
 function page0(id){const e=E[id],u=[...(use[id]||[])].sort((a,b)=>E[a].n.localeCompare(E[b].n)),body=sections(id,0,true);
-  $('out').innerHTML=(hist.length?'<button class="back" id="bk">← Back</button>':'')+`<div class="head">${ico(id)}<div><h2>${esc(e.n)}</h2><span class="tag">${e.t}</span>${e.sz?` <span class="tag">size ${e.sz.replace(/x/g," × ")}</span>`:''}</div></div>`+(gone(id)||e.no?naBox(id):'')+CPH+
+  $('out').innerHTML=`<div class="head">${ico(id)}<div><h2>${esc(e.n)}</h2><span class="tag">${e.t}</span>${e.sz?` <span class="tag">size ${e.sz.replace(/x/g," × ")}</span>`:''}</div></div>`+(gone(id)||e.no?naBox(id):'')+CPH+
   (by[id]?body:(gone(id)?'':'<p class="none">No way to get this was found in the data. It may be given to you by the game, or come from something I couldn’t trace.</p>'))+
   (u.length?`<div class="sec"><h3>Used to make</h3><div class="row">${u.slice(0,14).map(x=>lk(x)).join('')}</div>${u.length>14?`<details class="more"><summary>Show ${u.length-14} more</summary><div class="row">${u.slice(14).map(x=>lk(x)).join('')}</div></details>`:''}</div>`:'')}
 function page(id){page0(id);fillCp()}
@@ -215,8 +216,9 @@ page=function(id){oldPage(id);const h=statsHtml(id);if(!h)return;const out=$('ou
 const sndHtml=id=>{const S=window.SND,r=S&&S.s[S.u[id]];if(!r)return '';
   return `<div class="sec" id="snds"><h3>Sounds</h3><div class="snds">${r.map(([l,g])=>{const c=S.clips(g);return `<div class="snd">${S.btn(c,l,g.length===1&&S.g[g[0]][4])}<div><b>${l}</b><small data-of>${c.length>1?c.length+' versions':'1 sound'}</small></div></div>`}).join('')}</div><p class="mm"><a href="../sounds/" target="_top">All sound effects</a></p></div>`};
 const sndPage=page;page=function(id){if(window.SND)SND.stop();sndPage(id);$('out').insertAdjacentHTML('beforeend',sndHtml(id))};
+const NAV=window.NAV={d:(history.state&&history.state.d)||0,y:{},show(){$('wb').hidden=!location.hash||location.hash==='#'}};
 const oldGo=go;
-go=function(id,push){oldGo(id,push);if(E[id]){try{history.replaceState(null,'','#'+encodeURIComponent(id))}catch(e){}}};
+go=function(id,push){oldGo(id,push);if(E[id]&&fromHash()!==id){try{history.pushState({d:(NAV.d+=1)},'','#'+encodeURIComponent(id))}catch(e){}NAV.show()}};
 const fromHash=()=>{let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}return h};
 window.addEventListener('hashchange',()=>{const h=fromHash();if(h&&E[h]&&h!==cur)oldGo(h,true)});
 const deco=()=>document.querySelectorAll('#out details.dt>summary:not([data-pg])').forEach(sm=>{sm.dataset.pg=1;const id=sm.parentNode.dataset.id;if(!E[id])return;const x=document.createElement('a');x.className='pg';x.href='#'+encodeURIComponent(id);x.dataset.go=id;x.textContent='Open page';x.title='Open the page for '+E[id].n;sm.append(x)});
@@ -254,7 +256,7 @@ home=function(){
 })();
 </script>
 <style id="wiki-groups-css">
-#out .mm a{color:var(--acc)}.wt{margin:0 0 8px;max-width:65ch}.wf{margin:0;padding-left:1.2em;max-width:65ch}.wf li{margin:4px 0}.pl{margin:0 0 12px}.pl img{display:block;width:100%;max-width:620px;height:auto;border:2px solid var(--line);border-radius:12px}#wiki-stats td a{color:var(--ink)}
+#wb{position:sticky;top:8px;z-index:5;min-height:44px;margin:0 0 12px;padding:6px 16px;font:700 15px/1 Quantico,Arial,sans-serif;color:var(--ink);background:var(--slot);border:2px solid var(--line);border-radius:8px;cursor:pointer}#wb:hover{border-color:var(--acc)}#wb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}#out .mm a{color:var(--acc)}.wt{margin:0 0 8px;max-width:65ch}.wf{margin:0;padding-left:1.2em;max-width:65ch}.wf li{margin:4px 0}.pl{margin:0 0 12px}.pl img{display:block;width:100%;max-width:620px;height:auto;border:2px solid var(--line);border-radius:12px}#wiki-stats td a{color:var(--ink)}
 main:has(.us){max-width:1180px}
 .us{background:rgba(255,255,255,.025);border:2px solid var(--line);border-radius:12px;padding:14px 16px 4px;margin-bottom:14px}
 .us h3{font:700 20px/1.2 Jaro,"Arial Narrow",Arial,sans-serif;margin:0}
@@ -382,14 +384,20 @@ function worldPage(id){const e=E[id];if(window.SND)SND.stop();let h='';
     h+=`<figure class="pl"><img src="../assets/locations/${e.img}.webp" alt="${esc(e.n)}, drawn from the game files with the ceiling cut away" loading="lazy"></figure><p class="wt">${esc(e.one)}</p>`;
     h+=sec('Mobs here',btns(e.mb.map(x=>[x])))+sec('Crates here',btns(e.cr));
     h+=sec('Good to know','<ul class="wf">'+e.f.map(f=>`<li>${f[0]==='p'?'<b>From a player:</b> ':''}${esc(f[1])}</li>`).join('')+'</ul>')+'<p class="mm"><a href="../locations/" target="_top">All locations</a></p>'}
-  $('out').innerHTML=(hist.length?'<button class="back" id="bk">← Back</button>':'')+`<div class="head">${ico(id)}<div><h2>${esc(e.n)}</h2><span class="tag">${e.t}</span> <span class="tag">${esc(e.s)}</span></div></div><div class="ingp">In groups: <a href="#g-${e.w.toLowerCase()}">${e.w}</a></div>`+h}
+  $('out').innerHTML=`<div class="head">${ico(id)}<div><h2>${esc(e.n)}</h2><span class="tag">${e.t}</span> <span class="tag">${esc(e.s)}</span></div></div><div class="ingp">In groups: <a href="#g-${e.w.toLowerCase()}">${e.w}</a></div>`+h}
 const pageW=page;page=function(id){if(E[id].w)return worldPage(id);pageW(id);
   if(E[id].nt)document.querySelector('#out .na').insertAdjacentHTML('beforeend',`<div>${esc(E[id].nt)}</div>`);
   const c=/^b:(lootCrate|newPlayer|pot_|natural_ore)/.test(id)&&inside(id);if(c){const s=document.querySelector('#out .sec'),t=sec(/crate/i.test(id)||/pot_/.test(id)?'What’s inside':'What it drops',c);s?s.insertAdjacentHTML('beforebegin',t):$('out').insertAdjacentHTML('beforeend',t)}
   const at=Object.keys(E).filter(p=>E[p].cr&&E[p].cr.some(x=>x[0]===id));if(at.length){const n=document.getElementById('snds');const t=sec('Where to find it',btns(at.map(x=>[x])));n?n.insertAdjacentHTML('beforebegin',t):$('out').insertAdjacentHTML('beforeend',t)}};
 {let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}if(E[h]&&!h.startsWith('g:')&&!E[h].u){hist.length=0;cur=h;page(h);if(document.getElementById('cp'))fillCp()}}
-const route=()=>{const h=location.hash;if(h.startsWith('#g-')){groupPage(h.slice(3))}else if(!h||h==='#'){home()}};
+const route=()=>{const h=location.hash;if(!h||h==='#'||h.startsWith('#g-')){cur=null;if(window.SND)SND.stop()}if(h.startsWith('#g-')){groupPage(h.slice(3))}else if(!h||h==='#'){home()}};
 window.addEventListener('hashchange',route);
+/* back button: steps back through what you opened here, or to the wiki front page if you came in by a link */
+try{if(!history.state)history.replaceState({d:0},'')}catch(e){}
+addEventListener('scroll',()=>{NAV.y[NAV.d]=scrollY},{passive:true});
+window.addEventListener('hashchange',()=>{const s=history.state,b=s&&s.d<NAV.d;if(s)NAV.d=s.d;else{NAV.d++;try{history.replaceState({d:NAV.d},'')}catch(e){}}
+  NAV.show();if(b){const y=NAV.y[NAV.d]||0;requestAnimationFrame(()=>scrollTo(0,y))}});
+$('wb').addEventListener('click',()=>{if(NAV.d>0)history.back();else location.hash='#'});NAV.show();
 if(location.hash.startsWith('#g-'))groupPage(location.hash.slice(3));
 else if(!location.hash||location.hash==='#'){home()}
 })();
