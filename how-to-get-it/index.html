@@ -346,7 +346,7 @@ function groupPage(slug){
   }else if(sp){
     const f={};m.forEach(id=>(f[sp(id)]=f[sp(id)]||[]).push(id));
     if(!g[6])for(const k of Object.keys(f))if(f[k].length<3&&k!=='Other'){(f.Other=f.Other||[]).push(...f[k]);delete f[k]}
-    body=Object.keys(f).sort((a,b)=>(a==='Other')-(b==='Other')||a.localeCompare(b)).map(k=>`<details${g[6]||Object.keys(f).length===1?' open':''}><summary>${esc(k)}<span class="ct">${f[k].length}</span></summary>${g[6]||Object.keys(f).length===1?gridHtml(f[k]):later(f[k])}</details>`).join('');
+    body=Object.keys(f).sort((a,b)=>/^(Other|Not in the game yet)$/.test(a)-/^(Other|Not in the game yet)$/.test(b)||a.localeCompare(b)).map(k=>`<details${g[6]||Object.keys(f).length===1?' open':''}><summary>${esc(k)}<span class="ct">${f[k].length}</span></summary>${g[6]||Object.keys(f).length===1?gridHtml(f[k]):later(f[k])}</details>`).join('');
   }else body=gridHtml(m);
   $('res').hidden=true;
   $('out').innerHTML=`<div class="gp"><a class="top" href="#">← All groups</a><h2>${esc(g[2])}<span class="ct">${m.length}</span></h2><p class="bl">${esc(g[3])}</p>${g[5]||''}${body}</div>`;
