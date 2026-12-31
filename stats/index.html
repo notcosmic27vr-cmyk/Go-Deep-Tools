@@ -358,7 +358,7 @@ function renderBlocks() {
   const tb = document.querySelector('#tb tbody'); tb.textContent = '';
   BLK.forEach(b => { const tr = el('tr'); tr.append(el('td', '', b[0]), el('td', 'n', String(b[1])), el('td', 'n', b[2]), el('td', '', LOWEST[b[1]])); tb.append(tr) });
   const tt = document.querySelector('#tt tbody'); tt.textContent = '';
-  TOOLH.forEach(x => { const tr = el('tr'); tr.append(xcell(x[0]), el('td', 'n', String(x[2])), el('td', 'n', x[3] ? '+' + x[3] : '-')); tt.append(tr) });
+  TOOLH.filter(x => !RESKIN[x[1]]).forEach(x => { const tr = el('tr'); const c = xcell(x[0]); (ALSO[x[1]] || []).forEach(n => c.append(' / ', ...xcell(n).childNodes)); tr.append(c, el('td', 'n', String(x[2])), el('td', 'n', x[3] ? '+' + x[3] : '-')); tt.append(tr) });
 }
 
 /* ---------- despawn ---------- */
