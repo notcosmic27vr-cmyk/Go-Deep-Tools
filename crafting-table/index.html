@@ -72,10 +72,13 @@ input{font:inherit;color:var(--ink);background:var(--card);border:2px solid var(
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .chips button{background:var(--slot);border:2px solid var(--slotb);border-radius:4px;padding:5px 11px}
 .chips button[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);font-weight:700}
-.outs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;max-height:380px;overflow:auto}
-.outs span{background:var(--slot);border:2px solid var(--slotb);border-radius:3px;padding:3px 8px;font-size:13px}
-.outs span.hi{opacity:.45}
-.outs small{color:var(--res);margin-left:4px}
+.ctop{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:10px}.ctop>*{margin:0!important}.ctop>div{flex:0 1 auto;width:auto}.ctop input{flex:1 1 200px;width:auto;min-width:0}
+.outs{columns:2 360px;column-gap:28px;margin-top:12px}.outs>.hint{column-span:all}
+.cr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;align-items:center;padding:4px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.cr b{font-size:14px;line-height:1.2}.cr>div{display:flex;flex-wrap:wrap;gap:4px}
+.outs span{background:var(--slot);border:1px solid var(--slotb);border-radius:3px;padding:1px 7px;font-size:13px;line-height:1.5}
+.outs .hi span,.outs span.hi{opacity:.5}
+.outs small{display:block;color:var(--res);font-weight:400;font-size:12px}
 </style>
 </head>
 <body>
@@ -136,10 +139,31 @@ function pal(){const t=$('q').value.trim().toLowerCase();
   const card=(k,fuel)=>`<div class="it" data-k="${k}" role="button" tabindex="0" aria-label="${esc(nm(k))}${fuel?`, heat ${+FU[k]}`:''}">${IC[k]?pic(k,1):''}<span>${esc(nm(k))}</span>${fuel?`<span class="heat">Heat ${+FU[k]}</span>`:''}</div>`;
   const groups=tab==='furnace'?[['Smelt',[...new Set(CK.map(r=>r.i))].sort(byName)],['Fuel',Object.keys(FU).sort(byName)]]:[['',PAL[tab]||[]]];
   $('it').innerHTML=groups.map(([h,ks])=>{const m=ks.filter(k=>nm(k).toLowerCase().includes(t));return m.length?(h?`<h3 class="sec">${h}</h3>`:'')+m.map(k=>card(k,h==='Fuel')).join(''):''}).join('')||'<p class="hint">No item has that name. Check the spelling or try a shorter word.</p>'}
-function cutter(){const s=st.cut,list=(D.cut[s.mat]||[]).filter(([l,k])=>D.bn[k].toLowerCase().includes(s.q)).sort((a,b)=>a[0]-b[0]||D.bn[a[1]].localeCompare(D.bn[b[1]]));
+/* block cutter: one row per shape, sizes as chips; the in-game name is the tooltip and is searchable */
+const ORDC=['Full block','Pane','Half slab','Quarter slab','Tall slab','Stair','Slant','Slant in','Slant out','Wedge in','Wedge out','Log','Post','Wall','Chain','Plank pile','Palette','Boxes and crates','Beam stack','Wire','Poster','Radio tower','Other'];
+function shape(k){const r=k.replace(/^(smoothStone|ironBeams|glassPane|[a-z]+)/,''),h=(k.match(/_(\d[\d.]*(?:x\d[\d.]*)+)/)||[,''])[1],d=h.split('x'),z=d[2],sz=d[0]+'x'+d[1],n=(k.match(/x[\d.]+_(\d)$/)||[])[1];
+  if(/^glassPane/.test(k))return['Pane',sz];
+  if(/^(wood|stone|glass|concrete|brick|smoothStone|iron)_\d/.test(k)){if(d[0]==='0.5')return['Half slab','1x1 half'];return[z==='0.25'?'Quarter slab':z==='0.5'?'Half slab':z==='0.75'?'Tall slab':'Full block',z==='2'?h:sz]}
+  let m=r.match(/_stair(\d)_(\w+?)_\d/);if(m)return['Stair',sz+(m[1]==='4'?' thin':m[2]==='cornerIn'?' in':m[2]==='cornerOut'?' out':'')];
+  m=r.match(/_slope_(\w+?)_\d/);if(m)return[{straight:'Slant',cornerIn:'Slant in',cornerOut:'Slant out',pyramid:'Wedge out',cornerPyramid:'Wedge in'}[m[1]],z==='0.5'?sz+' half':z==='2'?(d[0]==='2'&&d[1]==='2'?h:sz+' tall'):sz];
+  if(/^log_/.test(k))return['Log',sz];
+  m=k.match(/(?:^|_)(post|wall|chain)_(?:(\w+?)_)?\d/);if(m)return[m[1][0].toUpperCase()+m[1].slice(1),m[2]?m[2]:sz];
+  if(/plankPile/.test(k))return['Plank pile',/1x1x2/.test(k)?'leaning':D.bn[k].match(/\d+$/)[0]];
+  if(/palettePile/.test(k))return['Palette',/Boxes/.test(k)?'with boxes':/4x2x1/.test(k)?'stack and lean':/1x1x2/.test(k)?'leaning':/0\.5/.test(k)?'single':/2x2x1/.test(k)?'medium stack':'tall stack'];
+  if(/^cardboard/.test(k))return['Boxes and crates','Cardboard '+h];
+  if(/crate|rations/.test(k))return['Boxes and crates',(/crate/.test(k)?'Crate ':'Rations ')+(/open/.test(k)?'open':'closed')];
+  if(/^iron_beamPile|^ironBeams/.test(k))return['Beam stack',D.bn[k].replace('Iron Beam ','').replace(' Stack','').toLowerCase()];
+  if(/wire/.test(k))return['Wire',/Pile/.test(k)?'loose':/1x1/.test(k)?'small spool':'large spool'];
+  if(/poster/.test(k))return['Poster',D.bn[k].match(/\d+$/)[0]];if(/radioTower/.test(k))return['Radio tower',String(+n+1)];
+  return['Other',D.bn[k].replace(/^\d\S* /,'').replace(new RegExp('^('+Object.values(MATS).join('|')+') ','i'),'')]}
+function cutter(){const s=st.cut,g={};let c=0;
+  (D.cut[s.mat]||[]).forEach(([l,k])=>{const[a,b]=shape(k);if(s.q&&!(D.bn[k]+' '+a+' '+b).toLowerCase().includes(s.q))return;c++;(g[a]=g[a]||[]).push([l,b,D.bn[k],k])});
+  const num=x=>x[1].match(/^\d/)?x[1].split(' ')[0].split('x').reduce((a,b)=>a*100+ +b,0):1e9;
+  const rows=ORDC.filter(a=>g[a]).map(a=>{const v=g[a].sort((x,y)=>num(x)-num(y)||x[1].length-y[1].length),t=Math.min(...v.map(x=>x[0]));
+    return `<div class="cr${t>s.lvl?' hi':''}"><b>${a}${t>s.lvl?`<small>needs tier ${t}</small>`:''}</b><div>${v.map(x=>`<span title="${esc(x[2])}"${x[0]>s.lvl&&t<=s.lvl?' class="hi"':''}>${esc(x[1])}</span>`).join('')}</div></div>`}).join('');
   $('cutp').innerHTML=`<div class="chips">${Object.entries(MATS).map(([i,l])=>`<button data-mat="${i}" aria-pressed="${+i===s.mat}">${l}</button>`).join('')}</div>`+
-   tiers([1,2,3,4].map(n=>`Cutter tier ${n}`),s.lvl-1)+`<input id="cq" type="search" value="${esc(s.q)}" placeholder="Search blocks" aria-label="Search blocks" style="margin-top:12px"><div class="outs">${list.map(([l,k])=>`<span class="${l>s.lvl?'hi':''}">${esc(D.bn[k])}${l>s.lvl?`<small>needs tier ${l}</small>`:''}</span>`).join('')||'<p class="hint">No item has that name. Check the spelling or try a shorter word.</p>'}</div>`;
-  $('h').textContent=`${list.length} blocks can be cut from ${MATS[s.mat].toLowerCase()}. Faded ones need a better cutter.`;
+   `<div class="ctop">${tiers([1,2,3,4].map(n=>`Cutter tier ${n}`),s.lvl-1)}<input id="cq" type="search" value="${esc(s.q)}" placeholder="Search blocks" aria-label="Search blocks"></div><div class="outs">${rows||'<p class="hint">No block has that name. Check the spelling or try a shorter word.</p>'}</div>`;
+  $('h').textContent=`${c} blocks can be cut from ${MATS[s.mat].toLowerCase()}. Faded ones need a better cutter.`;
   const q=$('cq');q.oninput=()=>{s.q=q.value.trim().toLowerCase();const p=q.selectionStart;cutter();$('cq').focus();$('cq').setSelectionRange(p,p)}}
 function show(){const c=tab==='cut';$('m').hidden=c;$('cutp').hidden=!c;$('pal').hidden=c;$('clr').hidden=c;$('bk').hidden=c;if(c){setBook(false);cutter()}else{view();pal();book()}
   $('tabs').innerHTML=Object.entries(TABS).map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${l}</button>`).join('')}
